@@ -11,6 +11,7 @@ import {
   FiPackage,
   FiFileText,
   FiImage,
+  FiSettings,
 } from "react-icons/fi";
 import { FaEnvelope, FaTerminal, FaUbuntu } from "react-icons/fa";
 import { BsFolder2Open, BsSearch, BsFiletypePdf } from "react-icons/bs";
@@ -23,6 +24,7 @@ const apps: { id: AppId; icon: React.ReactElement; label: string }[] = [
   { id: "projects", icon: <BsFolder2Open size={15} />, label: "Files" },
   { id: "skills", icon: <FiFileText size={15} />, label: "technologies.html" },
   { id: "contact", icon: <FaEnvelope size={15} />, label: "Contact" },
+  { id: "settings", icon: <FiSettings size={15} />, label: "Settings" },
 ];
 
 export default function Taskbar() {
@@ -67,12 +69,12 @@ export default function Taskbar() {
 
   return (
     <>
-      <div className="h-14 w-full bg-[#2c001e]/85 backdrop-blur-xl border-t border-[#E95420]/25 flex flex-row items-center px-4 z-50 text-white relative select-none">
+      <div className="h-14 w-full bg-[#2c001e]/85 backdrop-blur-xl border-t border-[#E95420]/25 flex flex-row items-center px-2 sm:px-4 z-50 text-white relative select-none">
         {/* Left side: empty so we can properly center the middle section */}
-        <div className="flex-[1] flex items-center justify-start"></div>
+        <div className="hidden sm:flex flex-[1] items-center justify-start"></div>
 
         {/* Middle: centered app icons with Ubuntu Menu Launcher at the start */}
-        <div className="flex-[2] flex items-center justify-center space-x-2">
+        <div className="flex-1 sm:flex-[2] flex items-center justify-center gap-1 sm:gap-2 min-w-0">
           {/* Ubuntu Menu Launcher */}
           <button
             type="button"
@@ -106,6 +108,7 @@ export default function Taskbar() {
                 className={clsx(
                   "group relative w-11 h-11 flex items-center justify-center rounded-md cursor-pointer transition-all duration-200",
                   "hover:bg-white/10 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                  !["resume", "about", "projects", "contact"].includes(app.id) && "hidden sm:flex",
                   isOpen ? "bg-white/5" : "",
                 )}
                 title={app.label}
@@ -184,7 +187,7 @@ export default function Taskbar() {
         </div>
 
         {/* Right side: System Tray */}
-        <div className="flex-[1] flex items-center justify-end space-x-2 pr-2">
+        <div className="hidden sm:flex flex-[1] items-center justify-end space-x-2 pr-2">
           <button
             type="button"
             aria-label="Search applications"

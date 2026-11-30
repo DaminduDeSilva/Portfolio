@@ -10,6 +10,12 @@ interface OutputLine {
   text: React.ReactNode;
 }
 
+const Prompt = () => (
+  <span className="select-none font-bold">
+    <span className="text-[#8ae234]">damindu@portfolio</span><span className="text-white">:</span><span className="text-[#729fcf]">~</span><span className="text-white">$ </span>
+  </span>
+);
+
 export default function TerminalApp() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState<OutputLine[]>([
@@ -27,15 +33,6 @@ export default function TerminalApp() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [output]);
-
-  const Prompt = () => (
-    <span className="select-none font-bold">
-      <span className="text-[#8ae234]">damindu@portfolio</span>
-      <span className="text-white">:</span>
-      <span className="text-[#729fcf]">~</span>
-      <span className="text-white">$ </span>
-    </span>
-  );
 
   const handleCommand = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -104,9 +101,11 @@ export default function TerminalApp() {
             id: Date.now() + 1,
             text: (
               <div className="flex gap-4 font-bold">
-                <span className="text-[#729fcf]">Projects</span>
-                <span className="text-white">Resume.pdf</span>
-                <span className="text-white">about.txt</span>
+                <span className="text-[#729fcf]">Desktop/</span>
+                <span className="text-[#729fcf]">Projects/</span>
+                <span className="text-[#729fcf]">Documents/</span>
+                <span className="text-white">Damindu_De_Silva_CV.pdf</span>
+                <span className="text-white">README.md</span>
               </div>
             ),
           });
@@ -120,10 +119,10 @@ export default function TerminalApp() {
         default:
           if (command.startsWith("cat ")) {
             const file = command.split(" ")[1];
-            if (file === "about.txt") {
+            if (file === "readme.md") {
               newOutput.push({
                 id: Date.now() + 1,
-                text: "Hi, I'm Damindu! A passionate developer...",
+                text: "Damindu De Silva — cybersecurity, DevOps, and backend development. Based in Kuliyapitiya, Sri Lanka.",
               });
             } else {
               newOutput.push({
@@ -136,7 +135,7 @@ export default function TerminalApp() {
             if (dir === "projects") {
               newOutput.push({
                 id: Date.now() + 1,
-                text: "bash: cd: projects: Permission denied in demo mode",
+                text: "Projects: use the 'projects' command to list work, or open Files from the taskbar to browse it.",
               });
             } else {
               newOutput.push({

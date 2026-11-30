@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from "react";
 import Window from "../desktop/Window";
 import { useWindowContext } from "@/contexts/WindowContext";
-import Image from "next/image";
 import { FiRotateCw, FiZoomIn, FiZoomOut } from "react-icons/fi";
 
 export default function ImageViewerApp() {
@@ -16,8 +15,8 @@ export default function ImageViewerApp() {
 
   // Reset state when new image opens
   useEffect(() => {
-    setRotation(0);
-    setScale(1);
+    const frame = requestAnimationFrame(() => { setRotation(0); setScale(1); });
+    return () => cancelAnimationFrame(frame);
   }, [link]);
 
   if (!windows.imageviewer?.isOpen) return null;
@@ -26,9 +25,9 @@ export default function ImageViewerApp() {
     <Window id="imageviewer" defaultSize={{ width: 800, height: 600 }}>
       <div className="h-full w-full bg-[#1e1e1e] flex flex-col text-gray-200">
         {/* Toolbar */}
-        <div className="h-12 border-b border-gray-700 flex items-center justify-between px-4 bg-[#323639] z-10 shrink-0">
-          <div className="text-sm font-medium truncate">{name}</div>
-          <div className="flex items-center space-x-3">
+        <div className="min-h-12 border-b border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-3 py-2 bg-[#323639] z-10 shrink-0">
+          <div className="text-sm font-medium break-words">{name}</div>
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <button 
               onClick={() => setScale(prev => Math.max(0.1, prev - 0.25))}
               className="p-1.5 hover:bg-gray-600 rounded mb-1"

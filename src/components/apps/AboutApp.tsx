@@ -4,8 +4,6 @@ import React, { useState, useEffect } from "react";
 import {
   FiPackage,
   FiCheckCircle,
-  FiTerminal,
-  FiMonitor,
 } from "react-icons/fi";
 import { useWindowContext } from "@/contexts/WindowContext";
 import Window from "../desktop/Window";
@@ -19,11 +17,10 @@ export default function AboutApp() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (windows["about"]?.isOpen) {
-      setStep(1);
-      setProgress(0);
-    }
-  }, [windows["about"]?.isOpen]);
+    if (!windows.about.isOpen) return;
+    const frame = requestAnimationFrame(() => { setStep(1); setProgress(0); });
+    return () => cancelAnimationFrame(frame);
+  }, [windows.about.isOpen]);
 
   // Keep the transition brief so visitors can continue to the portfolio.
   useEffect(() => {
@@ -70,7 +67,8 @@ export default function AboutApp() {
             return (
               <li
                 key={num}
-                className={`flex items-center cursor-pointer group transition-all p-2 -mx-2 rounded-lg ${isActive ? "bg-white/10" : "hover:bg-white/5"}`}
+              ><button type="button" aria-current={isActive ? "step" : undefined}
+                className={`w-full flex items-center text-left cursor-pointer group transition-all p-2 -mx-2 rounded-lg focus-visible:outline-2 focus-visible:outline-[#E95420] ${isActive ? "bg-white/10" : "hover:bg-white/5"}`}
                 onClick={() => {
                   if (num === 7) setProgress(0);
                   setStep(num);
@@ -92,7 +90,7 @@ export default function AboutApp() {
                 >
                   {label}
                 </span>
-              </li>
+              </button></li>
             );
           })}
         </ul>
@@ -242,7 +240,7 @@ export default function AboutApp() {
                   IESL Robogames (2024/2025)
                 </p>
                 <p className="text-gray-600 text-sm">
-                  Member of logistics team for Sri Lanka's largest robotics
+                  Member of logistics team for Sri Lanka&apos;s largest robotics
                   competition.
                 </p>
               </div>
@@ -356,7 +354,12 @@ export default function AboutApp() {
       <div className="font-ubuntu flex w-full h-full bg-[#f7f5f2]">
         {renderSidebar()}
 
-        <div className="flex-1 min-w-0 flex flex-col px-6 py-5 sm:px-8 sm:py-7 overflow-hidden">
+        <div className="flex-1 min-w-0 flex flex-col px-4 py-4 sm:px-8 sm:py-7 overflow-hidden">
+          <label className="md:hidden flex items-center gap-2 mb-3 text-sm font-semibold text-[#300a24]">Section
+            <select aria-label="About section" value={step} onChange={(event) => setStep(Number(event.target.value))} className="min-w-0 flex-1 rounded-md border border-[#cfc5bf] bg-white px-2 py-2 text-[#300a24]">
+              {steps.map((label, index) => <option value={index + 1} key={label}>{index + 1}. {label}</option>)}
+            </select>
+          </label>
           <div className="flex-1 min-h-0 overflow-y-auto pr-2 pb-2">
             {renderContent()}
           </div>

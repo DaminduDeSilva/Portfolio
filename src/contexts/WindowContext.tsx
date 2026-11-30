@@ -13,18 +13,25 @@ export type AppId =
   | "imageviewer"
   | "markdownviewer";
 
+type WindowParams = {
+  initialPath?: string;
+  link?: string;
+  name?: string;
+  content?: string;
+};
+
 export interface WindowData {
   id: AppId;
   title: string;
   isOpen: boolean;
   isMinimized: boolean;
   zIndex: number;
-  params?: any;
+  params?: WindowParams;
 }
 
 interface WindowContextType {
   windows: Record<AppId, WindowData>;
-  openWindow: (id: AppId, params?: any) => void;
+  openWindow: (id: AppId, params?: WindowParams) => void;
   closeWindow: (id: AppId) => void;
   minimizeWindow: (id: AppId) => void;
   focusWindow: (id: AppId) => void;
@@ -102,7 +109,7 @@ const WindowContext = createContext<WindowContextType | undefined>(undefined);
 export function WindowProvider({ children }: { children: ReactNode }) {
   const [windows, setWindows] =
     useState<Record<AppId, WindowData>>(defaultWindows);
-  const [zIndexCounter, setZIndexCounter] = useState(20);
+  const [, setZIndexCounter] = useState(20);
   const [focusedWindow, setFocusedWindow] = useState<AppId | null>(null);
 
   const focusWindow = (id: AppId) => {
@@ -117,7 +124,7 @@ export function WindowProvider({ children }: { children: ReactNode }) {
     setFocusedWindow(id);
   };
 
-  const openWindow = (id: AppId, params?: any) => {
+  const openWindow = (id: AppId, params?: WindowParams) => {
     setZIndexCounter((prevZ) => {
       const nextZ = prevZ + 1;
       setWindows((prev) => ({

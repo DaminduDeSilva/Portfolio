@@ -94,12 +94,12 @@ export default function LoginScreen() {
             <FiArrowRight />
           </button>
         </form>
-        <p
+        <button type="button"
           className="text-white/60 text-sm text-center mt-6 tracking-wide hover:text-white/90 transition-colors cursor-pointer"
           onClick={() => login()}
         >
           Log in as Guest
-        </p>
+        </button>
       </div>
 
       {/* Click anywhere hint */}

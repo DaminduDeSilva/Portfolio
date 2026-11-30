@@ -4,14 +4,15 @@ import React, { createContext, useContext, useState, ReactNode } from "react";
 
 export const Wallpapers = {
   ubuntuDefault: "/wallpapers/ubuntu-aurora.svg",
-  ubuntuPurple: "/wallpapers/ubuntu-aurora.svg",
-  darkminimal: "/wallpapers/ubuntu-aurora.svg",
+  ubuntuPurple: "/wallpapers/ubuntu-purple.svg",
+  darkminimal: "/wallpapers/ubuntu-dark.svg",
 };
 
 type WallpaperKey = keyof typeof Wallpapers;
 
 interface SystemContextType {
   wallpaper: string;
+  wallpaperKey: WallpaperKey;
   setWallpaper: (key: WallpaperKey) => void;
   isLoggedIn: boolean;
   login: () => void;
@@ -29,6 +30,7 @@ export function SystemProvider({ children }: { children: ReactNode }) {
     <SystemContext.Provider
       value={{
         wallpaper: Wallpapers[wallpaperKey],
+        wallpaperKey,
         setWallpaper: setWallpaperKey,
         isLoggedIn,
         login: () => setIsLoggedIn(true),

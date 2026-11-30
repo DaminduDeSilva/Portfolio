@@ -45,19 +45,19 @@ export default function DesktopIcons() {
   };
 
   return (
-    <div className="absolute inset-0 z-0 overflow-x-auto overflow-y-hidden p-2 sm:p-4 grid grid-flow-col grid-rows-[repeat(auto-fill,96px)] auto-cols-[96px] content-start justify-start gap-2 sm:gap-4">
+    <div id="desktop-icons" className="absolute inset-0 z-0 overflow-x-auto overflow-y-hidden p-2 sm:p-4 grid grid-flow-col grid-rows-[repeat(auto-fill,108px)] auto-cols-[112px] content-start justify-start gap-2 sm:gap-4">
       {icons.map((icon) => (
         <button
           key={icon.id}
           type="button"
           aria-label={`Open ${icon.label}`}
-          className="relative flex-none flex flex-col items-center justify-center w-24 h-24 rounded-lg hover:bg-white/10 cursor-pointer transition-colors group select-none focus-visible:outline-2 focus-visible:outline-[#E95420]"
+          className="relative flex-none flex flex-col items-center justify-center w-28 h-26 rounded-lg hover:bg-white/10 cursor-pointer transition-colors group select-none focus-visible:outline-2 focus-visible:outline-[#E95420]"
           onClick={() => openIcon(icon.id)}
         >
           <div className="text-white drop-shadow-md group-hover:scale-105 transition-transform">
             {icon.icon}
           </div>
-          <span className="mt-1 text-xs text-white drop-shadow-md text-center max-w-[86px] leading-tight font-medium px-1 rounded bg-black/20 [overflow-wrap:anywhere]">
+          <span className="mt-1 text-xs text-white drop-shadow-md text-center max-w-[108px] leading-tight font-medium px-1 rounded bg-black/20 break-words">
             {icon.label}
           </span>
         </button>

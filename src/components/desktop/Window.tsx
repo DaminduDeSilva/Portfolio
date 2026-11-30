@@ -42,9 +42,12 @@ export default function Window({
       };
 
       if (!mounted) {
-        setPosition(getInitialPos());
-        if (window.innerWidth <= 768) setIsMaximized(true);
-        setMounted(true);
+        const frame = requestAnimationFrame(() => {
+          setPosition(getInitialPos());
+          if (window.innerWidth <= 768) setIsMaximized(true);
+          setMounted(true);
+        });
+        return () => cancelAnimationFrame(frame);
       }
 
       const handleResize = () => {
@@ -176,6 +179,10 @@ export default function Window({
 
   return (
     <motion.div
+      role="dialog"
+      aria-label={windowData.title}
+      aria-hidden={windowData.isMinimized}
+      inert={windowData.isMinimized}
       ref={windowRef}
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{
@@ -209,7 +216,7 @@ export default function Window({
         }}
         onDoubleClick={() => toggleMaximize()}
       >
-        <span className="text-sm font-medium tracking-wide text-gray-100 absolute left-1/2 -translate-x-1/2">
+        <span className="text-xs sm:text-sm font-medium tracking-wide text-gray-100 absolute left-2 sm:left-1/2 sm:-translate-x-1/2 max-w-[calc(100%-120px)] truncate">
           {windowData.title}
         </span>
 
@@ -221,7 +228,7 @@ export default function Window({
               e.preventDefault();
               minimizeWindow(id);
             }}
-            className="w-5 h-5 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-all"
+            className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-all"
             title="Minimize"
           >
             <FiMinus size={12} className="text-white" />
@@ -233,7 +240,7 @@ export default function Window({
               e.preventDefault();
               toggleMaximize();
             }}
-            className="w-5 h-5 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-all"
+            className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-all"
             title={isMaximized ? "Restore" : "Maximize"}
           >
             {isMaximized ? (
@@ -259,7 +266,7 @@ export default function Window({
               e.preventDefault();
               closeWindow(id);
             }}
-            className="w-5 h-5 rounded-full bg-[#E95420] hover:bg-red-500 shadow-md flex items-center justify-center transition-all"
+            className="w-7 h-7 rounded-full bg-[#E95420] hover:bg-red-500 shadow-md flex items-center justify-center transition-all"
             title="Close"
           >
             <FiX size={12} className="text-white" />
@@ -270,7 +277,7 @@ export default function Window({
       {/* Content Area */}
       <div
         className="flex-1 overflow-auto relative bg-[#2c001e]/70"
-        onPointerDown={(e) => {
+        onPointerDown={() => {
           focusWindow(id);
         }}
       >

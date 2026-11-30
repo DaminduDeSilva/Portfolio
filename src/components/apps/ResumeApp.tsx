@@ -9,7 +9,8 @@ export default function ResumeApp() {
       <div className="h-full w-full bg-[#323639] flex flex-col text-gray-200">
         {/* PDF viewer header */}
         <div className="h-12 border-b border-gray-700 flex items-center justify-between px-4 sticky top-0 bg-[#323639] z-10 shrink-0">
-          <div className="text-sm font-medium">Damindu_De_Silva_CV.pdf</div>
+          <div className="hidden sm:block text-sm font-medium truncate mr-2">Damindu_De_Silva_CV.pdf</div>
+          <a href="/resume.pdf" className="text-sm underline text-white whitespace-nowrap mr-3" target="_blank" rel="noopener noreferrer">Open PDF</a>
           <a
             href="/resume.pdf"
             download="Damindu_De_Silva_CV.pdf"
@@ -21,13 +22,19 @@ export default function ResumeApp() {
         </div>
         {/* PDF Frame */}
         <div className="flex-1 w-full relative overflow-hidden bg-[#525659]">
+          <div className="md:hidden h-full flex flex-col items-center justify-center gap-4 p-6 text-center bg-[#323639]">
+            <div className="text-5xl" aria-hidden="true">📄</div>
+            <h2 className="text-xl font-semibold">Damindu De Silva CV</h2>
+            <p className="max-w-sm text-sm text-gray-300">Open the PDF in your browser&apos;s document viewer, or download a copy.</p>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#E95420] px-5 py-3 font-semibold text-white">Open CV PDF</a>
+          </div>
           <object
             data="/resume.pdf#view=FitH"
             type="application/pdf"
-            className="absolute inset-0 w-full h-full"
+            className="hidden md:block absolute inset-0 w-full h-full"
           >
             <div className="flex flex-col items-center justify-center p-8 h-full bg-[#323639] text-center">
-              <p className="mb-4">It appears your browser doesn\'t support embedded PDFs.</p>
+              <p className="mb-4">This browser cannot display the PDF here.</p>
               <a
                 href="/resume.pdf"
                 target="_blank"
@@ -38,6 +45,7 @@ export default function ResumeApp() {
               </a>
             </div>
           </object>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="hidden md:block absolute bottom-3 right-3 rounded bg-[#323639] px-3 py-2 text-xs text-white underline shadow">PDF blank? Open directly</a>
         </div>
       </div>
     </Window>

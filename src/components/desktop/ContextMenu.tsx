@@ -14,7 +14,7 @@ export default function ContextMenu() {
       // Prevent custom menu if clicking on an interactive element (like a window)
       // A simple check is to see if we clicked right on the desktop background
       const target = e.target as HTMLElement;
-      if (target.id === "desktop-wallpaper") {
+      if (target.id === "desktop-wallpaper" || target.id === "desktop-icons") {
         e.preventDefault();
         setPosition({ x: e.pageX, y: e.pageY });
         setVisible(true);
@@ -44,7 +44,7 @@ export default function ContextMenu() {
       style={{ left: position.x, top: position.y }}
     >
       <button
-        onClick={() => openWindow("settings")}
+        onClick={() => { openWindow("settings"); setVisible(false); }}
         className="w-full text-left px-4 py-2 text-sm text-white hover:bg-blue-500 transition-colors flex items-center space-x-3"
       >
         <FiImage />
@@ -52,18 +52,18 @@ export default function ContextMenu() {
       </button>
       <div className="h-[1px] bg-white/10 my-1 mx-2" />
       <button
-        onClick={() => openWindow("terminal")}
+        onClick={() => { openWindow("terminal"); setVisible(false); }}
         className="w-full text-left px-4 py-2 text-sm text-white hover:bg-blue-500 transition-colors flex items-center space-x-3"
       >
         <FiTerminal />
         <span>Open Terminal</span>
       </button>
       <button
-        onClick={() => openWindow("projects")}
+        onClick={() => { openWindow("projects"); setVisible(false); }}
         className="w-full text-left px-4 py-2 text-sm text-white hover:bg-blue-500 transition-colors flex items-center space-x-3"
       >
         <FiCode />
-        <span>View Source Code</span>
+        <span>Open Files</span>
       </button>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -19,15 +19,15 @@ function DataNodes({ count = 3000 }) {
 
     for (let i = 0; i < count; i++) {
       // Spread nodes across the screen
-      positions[i * 3] = (Math.random() - 0.5) * 40;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 40;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+      positions[i * 3] = (pseudoRandom(i * 4) - 0.5) * 40;
+      positions[i * 3 + 1] = (pseudoRandom(i * 4 + 1) - 0.5) * 40;
+      positions[i * 3 + 2] = (pseudoRandom(i * 4 + 2) - 0.5) * 20;
 
       // Assign a random speed/offset multiplier
-      randoms[i] = Math.random();
+      randoms[i] = pseudoRandom(i * 4 + 3);
 
       // Blend between Ubuntu colors randomly
-      const mixedColor = baseColor1.clone().lerp(baseColor2, Math.random());
+      const mixedColor = baseColor1.clone().lerp(baseColor2, pseudoRandom(i * 7));
 
       colors[i * 3] = mixedColor.r;
       colors[i * 3 + 1] = mixedColor.g;
@@ -120,15 +120,35 @@ function DataNodes({ count = 3000 }) {
   );
 }
 
+function pseudoRandom(seed: number) {
+  const value = Math.sin(seed * 127.1 + 42.7) * 43758.5453;
+  return value - Math.floor(value);
+}
+
 export default function UbuntuCyberWallpaper() {
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setAnimate(window.innerWidth > 768 && !motionQuery.matches && !document.hidden);
+    update();
+    window.addEventListener("resize", update);
+    document.addEventListener("visibilitychange", update);
+    motionQuery.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      document.removeEventListener("visibilitychange", update);
+      motionQuery.removeEventListener("change", update);
+    };
+  }, []);
+  if (!animate) return null;
   return (
     <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
-      <Canvas camera={{ position: [0, 0, 10], fov: 60 }} dpr={[1, 2]}>
+      <Canvas camera={{ position: [0, 0, 10], fov: 60 }} dpr={1}>
         {/* Deep tech background */}
         <color attach="background" args={["#220018"]} />
         <ambientLight intensity={0.45} />
 
-        <DataNodes count={4000} />
+        <DataNodes count={1200} />
       </Canvas>
     </div>
   );

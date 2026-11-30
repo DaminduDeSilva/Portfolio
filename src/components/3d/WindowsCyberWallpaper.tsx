@@ -19,15 +19,15 @@ function DataNodes({ count = 3000 }) {
 
     for (let i = 0; i < count; i++) {
       // Spread nodes across the screen
-      positions[i * 3] = (Math.random() - 0.5) * 40;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 40;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+      positions[i * 3] = (pseudoRandom(i * 4) - 0.5) * 40;
+      positions[i * 3 + 1] = (pseudoRandom(i * 4 + 1) - 0.5) * 40;
+      positions[i * 3 + 2] = (pseudoRandom(i * 4 + 2) - 0.5) * 20;
 
       // Assign a random speed/offset multiplier
-      randoms[i] = Math.random();
+      randoms[i] = pseudoRandom(i * 4 + 3);
 
       // Blend between base colors randomly
-      const mixedColor = baseColor1.clone().lerp(baseColor2, Math.random());
+      const mixedColor = baseColor1.clone().lerp(baseColor2, pseudoRandom(i * 7));
 
       colors[i * 3] = mixedColor.r;
       colors[i * 3 + 1] = mixedColor.g;
@@ -113,6 +113,11 @@ function DataNodes({ count = 3000 }) {
       </points>
     </group>
   );
+}
+
+function pseudoRandom(seed: number) {
+  const value = Math.sin(seed * 127.1 + 42.7) * 43758.5453;
+  return value - Math.floor(value);
 }
 
 export default function WindowsCyberWallpaper() {

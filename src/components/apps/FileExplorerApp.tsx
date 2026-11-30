@@ -11,15 +11,13 @@ import {
   FiHome,
   FiSearch,
   FiClock,
-  FiExternalLink,
   FiX,
   FiPackage,
+  FiMenu,
 } from "react-icons/fi";
 import { BsFiletypePdf } from "react-icons/bs";
 import {
   FcFolder,
-  FcDatabase,
-  FcGlobe,
   FcApproval,
   FcDocument,
 } from "react-icons/fc";
@@ -84,7 +82,7 @@ const VFS: Record<string, FileNode[]> = {
       name: "README.md",
       path: "/",
       content:
-        "# System Navigator\n\nWelcome to my professional workspace navigation engine.\n\nYou can explore my work history, technical projects, and certifications through this file system.",
+        "# Portfolio Files\n\nBrowse my projects, achievements, certifications, and CV. Select a file and choose Open to read it.",
       size: "1 KB",
       date: "Today",
       icon: <FcDocument size={44} className="drop-shadow mb-2" />,
@@ -112,7 +110,7 @@ const VFS: Record<string, FileNode[]> = {
       name: "technologies.html",
       path: "/Desktop",
       content:
-        "### Tech Stack Config\n\nA JSON configuration file containing my full technology stack proficiency.",
+        "### Technologies\n\nOpen the Skills app to browse my technical experience.",
       size: "12 KB",
       date: "Recent",
       icon: <FiFileText size={44} className="text-cyan-500 mb-2" />,
@@ -265,18 +263,52 @@ export default function FileExplorerApp() {
   const [currentPath, setCurrentPath] = useState<string>("/");
   const [selectedFile, setSelectedFile] = useState<FileNode | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [recentItems, setRecentItems] = useState<FileNode[]>([]);
+  const [recentItems, setRecentItems] = useState<FileNode[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const saved = JSON.parse(localStorage.getItem("portfolio-recent-files") || "[]") as { path: string; name: string }[];
+      return saved.flatMap(({ path, name }) => {
+        const node = Object.values(VFS).flat().find((item) => item.path === path && item.name === name);
+        return node ? [node] : [];
+      });
+    } catch { return []; }
+  });
+  const [showMobileLocations, setShowMobileLocations] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem("portfolio-recent-files", JSON.stringify(recentItems.map(({ path, name }) => ({ path, name }))));
+  }, [recentItems]);
+
+  const openFile = (item: FileNode) => {
+    if (item.type === "folder") { openPath(item.path); return; }
+    if (item.name.toLowerCase().endsWith(".md") || item.name === "README.md") {
+      const source = item.link ? `\n\n[View source](${item.link})` : "";
+      openWindow("markdownviewer", { content: `${item.content || "Empty file"}${source}`, name: item.name });
+    } else if (/\.(png|jpe?g|gif|webp)$/i.test(item.name) && item.link) {
+      openWindow("imageviewer", { link: item.link, name: item.name });
+    } else if (item.name === "Damindu_De_Silva_CV.pdf") {
+      openWindow("resume");
+    } else if (item.name === "About_me.deb") {
+      openWindow("about");
+    } else if (item.name === "technologies.html") {
+      openWindow("skills");
+    } else if (item.link) {
+      openWindow("markdownviewer", { content: `${item.content || ""}\n\n[View document or source](${item.link})`, name: item.name });
+    } else {
+      openWindow("markdownviewer", { content: item.content || "No preview available.", name: item.name });
+    }
+  };
 
   // Sync with window params for deep-linking (e.g. from Desktop shortcuts)
+  const initialPath = windows.projects.params?.initialPath;
   useEffect(() => {
-    const params = windows["projects"]?.params;
-    if (params?.initialPath) {
-      setCurrentPath(params.initialPath);
-      setSelectedFile(null);
+    if (initialPath) {
+      const timer = setTimeout(() => { setCurrentPath(initialPath); setSelectedFile(null); }, 0);
+      return () => clearTimeout(timer);
       // We don't delete from the context directly here to avoid mutation issues,
       // the openWindow call handles the update.
     }
-  }, [windows["projects"]?.params]);
+  }, [initialPath]);
 
   const openPath = (path: string) => {
     if (path !== "/" && path !== "recent" && VFS[path]) {
@@ -286,6 +318,7 @@ export default function FileExplorerApp() {
     setCurrentPath(path);
     setSelectedFile(null);
     setSearchQuery("");
+    setShowMobileLocations(false);
   };
 
   const handleItemClick = (item: FileNode) => {
@@ -350,6 +383,7 @@ export default function FileExplorerApp() {
         <main className="flex-1 flex flex-col min-w-0">
           {/* Toolbar */}
           <header className="h-12 bg-white flex items-center px-4 border-b border-[#d5ddeb] space-x-2 shrink-0">
+            <button type="button" className="md:hidden rounded p-2 text-slate-700" aria-label="Browse locations" aria-expanded={showMobileLocations} onClick={() => setShowMobileLocations(!showMobileLocations)}><FiMenu /></button>
             <nav className="flex items-center space-x-1">
               {getBreadcrumbs().map((crumb, idx, arr) => (
                 <React.Fragment key={idx}>
@@ -392,6 +426,10 @@ export default function FileExplorerApp() {
             </div>
           </header>
 
+          {showMobileLocations && <nav aria-label="Locations" className="md:hidden flex flex-wrap gap-2 bg-white border-b border-[#d5ddeb] p-2">
+            {[["Home", "/"], ["Desktop", "/Desktop"], ["Documents", "/Documents"], ["Recent", "recent"], ["Security Hub", "/Projects/Cyber_Security"], ["Binaries", "/Downloads"]].map(([label, path]) => <button type="button" key={path} onClick={() => openPath(path)} className="rounded-md bg-slate-100 px-3 py-2 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-[#E95420]">{label}</button>)}
+          </nav>}
+
           <section className="flex-1 flex overflow-hidden relative">
             <div className="flex-1 p-4 overflow-y-auto bg-[#f8fbff]">
               {currentPath === "/Desktop/Achievements" && (
@@ -412,7 +450,7 @@ export default function FileExplorerApp() {
                       <span className="min-w-0">
                         <strong className="block text-sm text-[#2c001e]">{achievement.title}</strong>
                         <span className="block text-xs text-slate-600 mt-1">{achievement.organizer} · {achievement.year}</span>
-                        <span className="block text-xs font-semibold text-[#b3441d] mt-2">View certificate</span>
+                        <span className="block text-xs font-semibold text-[#b3441d] mt-2">{"certificateLabel" in achievement ? achievement.certificateLabel : "View certificate"}</span>
                       </span>
                     </button>
                   ))}
@@ -432,46 +470,7 @@ export default function FileExplorerApp() {
                           : "border-transparent hover:bg-white hover:border-[#d7deea]",
                       )}
                       onClick={() => handleItemClick(item)}
-                      onDoubleClick={() => {
-                        if (item.type === "folder") {
-                          handleItemClick(item);
-                        } else if (item.type === "file") {
-                          if (item.name.toLowerCase().endsWith(".md")) {
-                            // Extract just the raw content by removing markdown headings that might be from our VFS structure
-                            // Or let it stay with the heading. Let's just pass the content.
-                            // The VFS has a special content property. Let's process the content a bit or just pass it directly.
-                            let mkdwn = item.content || "Empty file";
-                            if (
-                              item.link &&
-                              mkdwn.includes(item.link) === false
-                            ) {
-                              mkdwn += `\n\n[Link to source](${item.link})`;
-                            }
-                            openWindow("markdownviewer", {
-                              content: mkdwn,
-                              name: item.name,
-                            });
-                          } else if (
-                            item.name
-                              .toLowerCase()
-                              .match(/\.(png|jpe?g|gif|webp)$/i)
-                          ) {
-                            // If it has a link to an image in public folder
-                            if (item.link) {
-                              openWindow("imageviewer", {
-                                link: item.link,
-                                name: item.name,
-                              });
-                            }
-                          } else if (item.name === "Damindu_De_Silva_CV.pdf") {
-                            openWindow("resume");
-                          } else if (item.name === "About_me.deb") {
-                            openWindow("about");
-                          } else if (item.name === "technologies.html") {
-                            openWindow("skills");
-                          }
-                        }
-                      }}
+                      onDoubleClick={() => openFile(item)}
                     >
                       {item.icon ? (
                         item.icon
@@ -542,15 +541,8 @@ export default function FileExplorerApp() {
                   <h3 className="font-bold text-xl text-slate-900 text-center mb-1 leading-tight">
                     {selectedFile.name.replace(/_/g, " ")}
                   </h3>
-                  <div className="flex justify-center space-x-3 text-[10px] font-bold text-slate-400 uppercase tracking-tighter mb-8">
-                    <span className="bg-slate-100 px-2 py-0.5 rounded-full">
-                      {selectedFile.size}
-                    </span>
-                    <span>•</span>
-                    <span className="bg-slate-100 px-2 py-0.5 rounded-full">
-                      {selectedFile.date}
-                    </span>
-                  </div>
+                  <button type="button" onClick={() => openFile(selectedFile)} className="mt-4 mb-5 w-full rounded-lg bg-[#E95420] px-4 py-3 font-semibold text-white hover:bg-[#c74617] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E95420]">{selectedFile.name === "Damindu_De_Silva_CV.pdf" ? "Open PDF" : selectedFile.name.toLowerCase().endsWith(".pdf") ? "View report" : "Open file"}</button>
+                  {selectedFile.date && !["Today", "Recent"].includes(selectedFile.date) && <p className="mb-5 text-center text-xs text-slate-500">{selectedFile.date}</p>}
 
                   <div
                     className="text-sm text-slate-700 leading-relaxed bg-[#f8fbff] p-5 rounded-xl border border-blue-50 shadow-sm min-h-[100px] overflow-auto

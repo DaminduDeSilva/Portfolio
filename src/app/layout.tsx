@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Ubuntu } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/geist.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
-const ubuntu = Ubuntu({
+const ubuntu = localFont({
+  src: [
+    { path: "./fonts/ubuntu-regular.woff2", weight: "400" },
+    { path: "./fonts/ubuntu-medium.woff2", weight: "500" },
+    { path: "./fonts/ubuntu-bold.woff2", weight: "700" },
+  ],
   variable: "--font-ubuntu",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {

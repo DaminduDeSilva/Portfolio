@@ -4,7 +4,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useWindowContext, AppId } from "@/contexts/WindowContext";
 import { useSystemContext, WALLPAPER_CHROME } from "@/contexts/SystemContext";
-import { FiX, FiMinus, FiSquare } from "react-icons/fi";
+import { FiX, FiMinus, FiSquare, FiArrowLeft } from "react-icons/fi";
 import { clsx } from "clsx";
 
 interface WindowProps {
@@ -282,13 +282,37 @@ export default function Window({
         isMaximized ? "rounded-none" : "rounded-xl",
       )}
     >
-      {/* Title Bar - Drag Handle */}
+      {/* Android Mobile Top Bar (< sm) */}
       <div
         style={{
           backgroundColor: chrome.titleBarBg,
           borderColor: chrome.edgeBorder,
         }}
-        className="relative h-10 w-full flex items-center justify-end px-3 cursor-grab active:cursor-grabbing select-none text-white shrink-0 border-b transition-colors duration-300"
+        className="sm:hidden relative h-12 w-full flex items-center gap-2 px-3 select-none text-white shrink-0 border-b transition-colors duration-300"
+      >
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            closeWindow(id);
+          }}
+          aria-label="Back to home"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-white/15 active:scale-90 transition-all"
+        >
+          <FiArrowLeft size={19} className="text-white" />
+        </button>
+        <span className="text-sm font-semibold tracking-wide text-white truncate">
+          {windowData.title}
+        </span>
+      </div>
+
+      {/* Desktop Title Bar - Drag Handle (>= sm) */}
+      <div
+        style={{
+          backgroundColor: chrome.titleBarBg,
+          borderColor: chrome.edgeBorder,
+        }}
+        className="hidden sm:flex relative h-10 w-full items-center justify-end px-3 cursor-grab active:cursor-grabbing select-none text-white shrink-0 border-b transition-colors duration-300"
         onPointerDown={(e) => {
           focusWindow(id);
           startDrag(e);

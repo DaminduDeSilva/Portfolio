@@ -1,51 +1,88 @@
 "use client";
+
 import React from "react";
 import Window from "../desktop/Window";
+import { useSystemContext, WALLPAPER_HERO } from "@/contexts/SystemContext";
+import { FiDownload, FiExternalLink, FiFileText } from "react-icons/fi";
 
 export default function ResumeApp() {
+  const { wallpaperKey } = useSystemContext();
+  const heroTheme = WALLPAPER_HERO[wallpaperKey] ?? WALLPAPER_HERO.ubuntuDefault;
+
   return (
     <Window id="resume" defaultSize={{ width: 850, height: 900 }}>
-      {/* Resume Viewer Container */}
-      <div className="h-full w-full bg-[#323639] flex flex-col text-gray-200">
-        {/* PDF viewer header */}
-        <div className="h-12 border-b border-gray-700 flex items-center justify-between px-4 sticky top-0 bg-[#323639] z-10 shrink-0">
-          <div className="hidden sm:block text-sm font-medium truncate mr-2">Damindu_De_Silva_CV.pdf</div>
-          <a href="/resume.pdf" className="text-sm underline text-white whitespace-nowrap mr-3" target="_blank" rel="noopener noreferrer">Open PDF</a>
-          <a
-            href="/resume.pdf"
-            download="Damindu_De_Silva_CV.pdf"
-            className="flex items-center space-x-2 bg-[#E95420] hover:bg-[#E95420]/80 text-white px-4 py-1.5 rounded text-sm transition-colors shadow"
-          >
-            <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="15" width="15" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>Download</span>
-          </a>
-        </div>
-        {/* PDF Frame */}
-        <div className="flex-1 w-full relative overflow-hidden bg-[#525659]">
-          <div className="md:hidden h-full flex flex-col items-center justify-center gap-4 p-6 text-center bg-[#323639]">
-            <div className="text-5xl" aria-hidden="true">📄</div>
-            <h2 className="text-xl font-semibold">Damindu De Silva CV</h2>
-            <p className="max-w-sm text-sm text-gray-300">Open the PDF in your browser&apos;s document viewer, or download a copy.</p>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#E95420] px-5 py-3 font-semibold text-white">Open CV PDF</a>
+      <div className="font-ubuntu h-full w-full bg-[#f7f5f2] flex flex-col text-[#2c001e]">
+        {/* Wallpaper-synced PDF viewer header */}
+        <header
+          style={{ background: heroTheme.heroGradient }}
+          className="h-12 border-b border-white/10 flex items-center justify-between gap-2 px-4 sticky top-0 text-white z-10 shrink-0"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <FiFileText size={15} className="shrink-0 text-[#E95420]" />
+            <span className="text-xs sm:text-sm font-semibold truncate">
+              Damindu_De_Silva_CV.pdf
+            </span>
           </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-white/10"
+            >
+              <span>Open PDF</span>
+              <FiExternalLink size={12} />
+            </a>
+            <a
+              href="/resume.pdf"
+              download="Damindu_De_Silva_CV.pdf"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#E95420] hover:bg-[#cb4213] text-white px-3.5 py-1 text-xs font-semibold transition-colors shadow"
+            >
+              <FiDownload size={12} />
+              <span>Download</span>
+            </a>
+          </div>
+        </header>
+
+        {/* PDF / Mobile Image Frame */}
+        <div
+          className="flex-1 w-full relative overflow-y-auto bg-[#f7f5f2]"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(44, 0, 30, 0.045) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        >
+          {/* Mobile inline CV page render */}
+          <div className="md:hidden p-3 pb-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/resume-page-1.png"
+              alt="Damindu De Silva CV"
+              className="w-full h-auto rounded-xl border border-[#e4ddd8] shadow-xl bg-white"
+            />
+          </div>
+
+          {/* Desktop native PDF viewer */}
           <object
             data="/resume.pdf#view=FitH"
             type="application/pdf"
             className="hidden md:block absolute inset-0 w-full h-full"
           >
-            <div className="flex flex-col items-center justify-center p-8 h-full bg-[#323639] text-center">
-              <p className="mb-4">This browser cannot display the PDF here.</p>
+            <div className="flex flex-col items-center justify-center p-8 h-full text-center">
+              <p className="mb-4 text-sm text-[#4b4248]">
+                This browser cannot display the PDF inline.
+              </p>
               <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#E95420] hover:bg-[#E95420]/80 text-white px-6 py-2 rounded transition-colors shadow"
+                className="rounded-full bg-[#E95420] hover:bg-[#cb4213] text-white px-6 py-2 text-sm font-semibold transition-colors shadow"
               >
-                Click here to view it directly
+                Open CV PDF
               </a>
             </div>
           </object>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="hidden md:block absolute bottom-3 right-3 rounded bg-[#323639] px-3 py-2 text-xs text-white underline shadow">PDF blank? Open directly</a>
         </div>
       </div>
     </Window>

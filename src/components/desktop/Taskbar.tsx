@@ -31,6 +31,9 @@ export default function Taskbar() {
   const { openWindow, windows, focusedWindow } = useWindowContext();
   const { logout, wallpaperKey } = useSystemContext();
   const chrome = WALLPAPER_CHROME[wallpaperKey] ?? WALLPAPER_CHROME.ubuntuDefault;
+  const hasOpenMobileWindow = Object.values(windows).some(
+    (w) => w.isOpen && !w.isMinimized,
+  );
   const [time, setTime] = useState("");
   const [date, setDate] = useState("");
   const [showMenu, setShowMenu] = useState(false);
@@ -70,8 +73,9 @@ export default function Taskbar() {
 
   return (
     <>
-      {/* ANDROID MOBILE FLOATING DOCK + GESTURE BAR (< sm) */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 flex flex-col items-center px-3 pb-2 pointer-events-none select-none">
+      {/* ANDROID MOBILE FLOATING DOCK + GESTURE BAR (< sm, hidden while an app is open) */}
+      {(!hasOpenMobileWindow || showMenu) && (
+        <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 flex flex-col items-center px-3 pb-2 pointer-events-none select-none">
         <div
           style={{
             backgroundColor: chrome.barBg,
@@ -128,7 +132,8 @@ export default function Taskbar() {
           aria-hidden="true"
           className="mt-2 h-1 w-28 rounded-full bg-white/45"
         />
-      </div>
+        </div>
+      )}
 
       {/* DESKTOP TASKBAR (>= sm) */}
       <div

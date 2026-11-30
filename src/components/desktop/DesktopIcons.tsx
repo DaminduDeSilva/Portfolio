@@ -13,6 +13,7 @@ import {
   FiWifi,
   FiBattery,
   FiArrowUpRight,
+  FiX,
 } from "react-icons/fi";
 import { FaTerminal } from "react-icons/fa";
 import { FcApproval, FcFolder } from "react-icons/fc";
@@ -57,6 +58,7 @@ export default function DesktopIcons() {
 
   const [time, setTime] = useState("");
   const [dateStr, setDateStr] = useState("");
+  const [mobileSearch, setMobileSearch] = useState("");
 
   useEffect(() => {
     const update = () => {
@@ -157,13 +159,21 @@ export default function DesktopIcons() {
     if (id === "files") openWindow("projects", { initialPath: "/" });
   };
 
+  const query = mobileSearch.trim().toLowerCase();
+  const filteredMobileIcons = icons.filter((icon) =>
+    `${icon.mobileLabel} ${icon.label}`.toLowerCase().includes(query),
+  );
+  const filteredMobileExtras = mobileExtras.filter((extra) =>
+    `${extra.label} ${extra.id}`.toLowerCase().includes(query),
+  );
+
   return (
     <>
       {/* MODERN ANDROID 15 / MATERIAL YOU HOME SCREEN (< sm) */}
-      <div className="sm:hidden font-ubuntu absolute inset-0 z-0 flex flex-col justify-between px-4 pt-2 pb-24 overflow-y-auto select-none">
+      <div className="sm:hidden font-ubuntu absolute inset-0 z-0 flex flex-col justify-between px-4 pt-2 pb-28 overflow-y-auto select-none">
         <div>
           {/* Android 15 Status Bar */}
-          <div className="flex items-center justify-between px-1.5 pb-3 text-xs font-medium text-white/90">
+          <div className="flex items-center justify-between px-1.5 pb-2.5 text-xs font-medium text-white/90">
             <span>{time}</span>
             <div className="flex items-center gap-2 text-white/85">
               <span className="text-[10px] font-semibold tracking-tight">
@@ -182,21 +192,21 @@ export default function DesktopIcons() {
               backgroundColor: m3.widgetBg,
               borderColor: m3.widgetBorder,
             }}
-            className="w-full rounded-[28px] border p-4 text-left backdrop-blur-2xl shadow-xl active:scale-[0.99] transition-transform"
+            className="w-full rounded-[24px] border p-3.5 text-left backdrop-blur-2xl shadow-xl active:scale-[0.99] transition-transform"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[11px] font-medium text-white/70">
                   {dateStr}
                 </p>
-                <h2 className="mt-0.5 text-xl font-bold tracking-tight text-white truncate">
+                <h2 className="mt-0.5 text-lg font-bold tracking-tight text-white truncate">
                   Damindu De Silva
                 </h2>
                 <p className="text-xs text-white/75 truncate">
                   Cybersecurity · DevOps · UoM CSE
                 </p>
               </div>
-              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-white/20 shadow-md">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-white/20 shadow-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/me.jpeg"
@@ -208,7 +218,7 @@ export default function DesktopIcons() {
           </button>
 
           {/* Material You 2-Column Quick Widget Row */}
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={() => openWindow("showcase")}
@@ -216,18 +226,18 @@ export default function DesktopIcons() {
                 backgroundColor: m3.widgetBg,
                 borderColor: m3.widgetBorder,
               }}
-              className="flex flex-col justify-between rounded-[24px] border p-3.5 text-left backdrop-blur-2xl shadow-lg active:scale-95 transition-transform"
+              className="flex flex-col justify-between rounded-[22px] border p-3 text-left backdrop-blur-2xl shadow-lg active:scale-95 transition-transform"
             >
               <div className="flex items-center justify-between">
                 <span
                   style={{ backgroundColor: m3.accentPill }}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-white"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-white"
                 >
-                  <FiLayers size={15} />
+                  <FiLayers size={14} />
                 </span>
-                <FiArrowUpRight size={15} className="text-white/60" />
+                <FiArrowUpRight size={14} className="text-white/60" />
               </div>
-              <div className="mt-3">
+              <div className="mt-2">
                 <p className="text-sm font-bold text-white">Projects</p>
                 <p className="text-[11px] text-white/65">10 builds</p>
               </div>
@@ -240,56 +250,74 @@ export default function DesktopIcons() {
                 backgroundColor: m3.widgetBg,
                 borderColor: m3.widgetBorder,
               }}
-              className="flex flex-col justify-between rounded-[24px] border p-3.5 text-left backdrop-blur-2xl shadow-lg active:scale-95 transition-transform"
+              className="flex flex-col justify-between rounded-[22px] border p-3 text-left backdrop-blur-2xl shadow-lg active:scale-95 transition-transform"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white">
-                  <FiMail size={15} />
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white">
+                  <FiMail size={14} />
                 </span>
-                <FiArrowUpRight size={15} className="text-white/60" />
+                <FiArrowUpRight size={14} className="text-white/60" />
               </div>
-              <div className="mt-3">
+              <div className="mt-2">
                 <p className="text-sm font-bold text-white">Contact</p>
                 <p className="text-[11px] text-white/65">Get in touch</p>
               </div>
             </button>
           </div>
 
-          {/* Pixel Pill Search Bar */}
-          <button
-            type="button"
-            onClick={() => openWindow("skills")}
+          {/* Real Pixel Search Bar */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (filteredMobileIcons.length > 0) {
+                openIcon(filteredMobileIcons[0].id);
+              } else if (filteredMobileExtras.length > 0) {
+                openWindow(filteredMobileExtras[0].id);
+              }
+            }}
             style={{
               backgroundColor: m3.pillBg,
               borderColor: m3.widgetBorder,
             }}
-            className="mt-3 mb-5 flex w-full items-center justify-between rounded-full border px-4 py-3 text-left text-xs text-white/75 backdrop-blur-xl active:scale-[0.99] transition-transform"
+            className="mt-2.5 mb-4 flex w-full items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs text-white backdrop-blur-xl focus-within:border-[#E95420] transition-colors"
           >
-            <span className="flex items-center gap-2.5">
-              <BsSearch size={13} className="text-[#E95420]" />
-              <span>Browse technologies &amp; apps...</span>
-            </span>
-            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold text-white">
-              Stack
-            </span>
-          </button>
+            <BsSearch size={13} className="shrink-0 text-[#E95420]" />
+            <input
+              type="search"
+              value={mobileSearch}
+              onChange={(e) => setMobileSearch(e.target.value)}
+              placeholder="Search apps (Resume, Projects, Contact...)"
+              aria-label="Search apps"
+              className="w-full min-w-0 bg-transparent text-xs text-white placeholder:text-white/55 outline-none"
+            />
+            {mobileSearch && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setMobileSearch("")}
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-white/80 hover:bg-white/25"
+              >
+                <FiX size={12} />
+              </button>
+            )}
+          </form>
 
           {/* 4-Column Material You Tonal App Grid */}
-          <div className="grid grid-cols-4 gap-x-3 gap-y-4">
-            {icons.map((icon) => (
+          <div className="grid grid-cols-4 gap-x-2.5 gap-y-3">
+            {filteredMobileIcons.map((icon) => (
               <button
                 key={icon.id}
                 type="button"
                 aria-label={`Open ${icon.mobileLabel}`}
                 onClick={() => openIcon(icon.id)}
-                className="flex flex-col items-center gap-1.5 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                className="flex flex-col items-center gap-1 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
               >
                 <div
                   style={{
                     backgroundColor: m3.tileBg,
                     borderColor: m3.widgetBorder,
                   }}
-                  className="flex h-14 w-14 items-center justify-center rounded-[20px] border shadow-md backdrop-blur-xl"
+                  className="flex h-13 w-13 items-center justify-center rounded-[18px] border shadow-md backdrop-blur-xl"
                 >
                   {icon.mobileIcon}
                 </div>
@@ -299,20 +327,20 @@ export default function DesktopIcons() {
               </button>
             ))}
 
-            {mobileExtras.map((extra) => (
+            {filteredMobileExtras.map((extra) => (
               <button
                 key={extra.id}
                 type="button"
                 aria-label={`Open ${extra.label}`}
                 onClick={() => openWindow(extra.id)}
-                className="flex flex-col items-center gap-1.5 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                className="flex flex-col items-center gap-1 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
               >
                 <div
                   style={{
                     backgroundColor: m3.tileBg,
                     borderColor: m3.widgetBorder,
                   }}
-                  className="flex h-14 w-14 items-center justify-center rounded-[20px] border shadow-md backdrop-blur-xl"
+                  className="flex h-13 w-13 items-center justify-center rounded-[18px] border shadow-md backdrop-blur-xl"
                 >
                   {extra.icon}
                 </div>
@@ -322,6 +350,13 @@ export default function DesktopIcons() {
               </button>
             ))}
           </div>
+
+          {filteredMobileIcons.length === 0 &&
+            filteredMobileExtras.length === 0 && (
+              <p className="mt-4 text-center text-xs text-white/70">
+                No apps matching &ldquo;{mobileSearch}&rdquo;
+              </p>
+            )}
         </div>
       </div>
 

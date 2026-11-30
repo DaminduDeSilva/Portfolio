@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useDragControls } from "framer-motion";
+import { motion } from "framer-motion";
 import { useWindowContext, AppId } from "@/contexts/WindowContext";
 import { FiX, FiMinus, FiSquare } from "react-icons/fi";
 import { clsx } from "clsx";
@@ -25,26 +25,24 @@ export default function Window({
     useWindowContext();
   const windowData = windows[id];
   const windowRef = useRef<HTMLDivElement>(null);
-  const dragControls = useDragControls();
 
   const [isMaximized, setIsMaximized] = useState(defaultMaximized);
   const [mounted, setMounted] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const sizeRef = useRef<{ width: string; height: string } | null>(null);
-  const [windowDimensions, setWindowDimensions] = useState({ width: 1000, height: 800 });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const getInitialPos = () => {
         if (defaultPosition) return defaultPosition;
-        const x = Math.max(0, (window.innerWidth - defaultSize.width) / 2);
-        const y = Math.max(0, (window.innerHeight - defaultSize.height) / 2);
+        const desktop = document.getElementById("main-desktop-area");
+        const x = Math.max(0, ((desktop?.clientWidth ?? window.innerWidth) - defaultSize.width) / 2);
+        const y = Math.max(0, ((desktop?.clientHeight ?? window.innerHeight) - defaultSize.height) / 2);
         return { x, y };
       };
 
       if (!mounted) {
         setPosition(getInitialPos());
-        setWindowDimensions({ width: window.innerWidth, height: window.innerHeight });
         if (window.innerWidth <= 768) setIsMaximized(true);
         setMounted(true);
       }
@@ -52,8 +50,6 @@ export default function Window({
       const handleResize = () => {
         requestAnimationFrame(() => {
           const newWidth = window.innerWidth;
-          const newHeight = window.innerHeight;
-          setWindowDimensions({ width: newWidth, height: newHeight });
 
           // Auto-maximize on small screens
           if (newWidth <= 768 && !isMaximized) {
@@ -61,14 +57,17 @@ export default function Window({
           }
 
           // Clamp position to new viewport
+          if (isMaximized) return;
           setPosition((prev) => {
             if (!windowRef.current) return prev;
+            const desktop = windowRef.current.parentElement;
+            if (!desktop) return prev;
             const currentWidth = windowRef.current.offsetWidth || defaultSize.width;
             const currentHeight = windowRef.current.offsetHeight || defaultSize.height;
 
             return {
-              x: Math.min(prev.x, Math.max(0, newWidth - currentWidth)),
-              y: Math.min(prev.y, Math.max(0, newHeight - currentHeight)),
+              x: Math.min(prev.x, Math.max(0, desktop.clientWidth - currentWidth)),
+              y: Math.min(prev.y, Math.max(0, desktop.clientHeight - currentHeight)),
             };
           });
         });
@@ -90,8 +89,8 @@ export default function Window({
         windowRef.current.style.height = sizeRef.current.height;
       } else {
         // Use min to prevent exceeding viewport
-        windowRef.current.style.width = `min(${defaultSize.width}px, 100vw)`;
-        windowRef.current.style.height = `min(${defaultSize.height}px, 100vh)`;
+        windowRef.current.style.width = `min(${defaultSize.width}px, 100%)`;
+        windowRef.current.style.height = `min(${defaultSize.height}px, 100%)`;
       }
     }
   }, [isMaximized, windowData.isOpen, mounted, defaultSize]);
@@ -104,6 +103,34 @@ export default function Window({
       };
     }
     setIsMaximized(!isMaximized);
+  };
+
+  const startDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isMaximized || !windowRef.current || e.button !== 0) return;
+    const desktop = windowRef.current.parentElement;
+    if (!desktop) return;
+
+    e.preventDefault();
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startLeft = windowRef.current.offsetLeft;
+    const startTop = windowRef.current.offsetTop;
+    const width = windowRef.current.offsetWidth;
+    const height = windowRef.current.offsetHeight;
+
+    const onPointerMove = (moveEvent: PointerEvent) => {
+      setPosition({
+        x: Math.max(0, Math.min(startLeft + moveEvent.clientX - startX, desktop.clientWidth - width)),
+        y: Math.max(0, Math.min(startTop + moveEvent.clientY - startY, desktop.clientHeight - height)),
+      });
+    };
+    const onPointerUp = () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+    };
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
   };
 
   const startResize = (e: React.PointerEvent) => {
@@ -150,39 +177,21 @@ export default function Window({
   return (
     <motion.div
       ref={windowRef}
-      initial={{ opacity: 0, scale: 0.95, x: 0, y: 0 }}
+      initial={{ opacity: 0, scale: 0.95 }}
       animate={{
         opacity: windowData.isMinimized ? 0 : 1,
         scale: windowData.isMinimized ? 0.95 : 1,
         pointerEvents: windowData.isMinimized ? "none" : "auto",
-        x: isMaximized ? 0 : undefined,
-        y: isMaximized ? 0 : undefined,
       }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      drag={!isMaximized}
-      dragListener={false}
-      dragControls={dragControls}
-      dragMomentum={false}
-      dragConstraints={{
-        left: 0,
-        top: 0,
-        right: windowDimensions.width - (windowRef.current?.offsetWidth || defaultSize.width),
-        bottom: windowDimensions.height - (windowRef.current?.offsetHeight || defaultSize.height),
-      }}
       onPointerDown={() => focusWindow(id)}
-      onDragEnd={(_, info) => {
-        setPosition({
-          x: position.x + info.offset.x,
-          y: position.y + info.offset.y,
-        });
-      }}
       style={{
         position: "absolute",
         left: isMaximized ? 0 : position.x,
         top: isMaximized ? 0 : position.y,
-        maxWidth: "100vw",
-        maxHeight: "100vh",
+        maxWidth: "100%",
+        maxHeight: "100%",
         zIndex: windowData.zIndex,
       }}
       className={clsx(
@@ -196,9 +205,7 @@ export default function Window({
         className="relative h-10 w-full flex items-center justify-end px-3 cursor-grab active:cursor-grabbing select-none text-white shrink-0 border-b border-[#E95420]/20 bg-[#3a0f2c]/80"
         onPointerDown={(e) => {
           focusWindow(id);
-          if (!isMaximized) {
-            dragControls.start(e);
-          }
+          startDrag(e);
         }}
         onDoubleClick={() => toggleMaximize()}
       >

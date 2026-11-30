@@ -23,7 +23,7 @@ const SystemContext = createContext<SystemContextType | undefined>(undefined);
 export function SystemProvider({ children }: { children: ReactNode }) {
   const [wallpaperKey, setWallpaperKey] =
     useState<WallpaperKey>("ubuntuDefault");
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   return (
     <SystemContext.Provider

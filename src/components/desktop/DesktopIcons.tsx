@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion } from "framer-motion";
 import { useWindowContext } from "@/contexts/WindowContext";
 import { BsFiletypePdf } from "react-icons/bs";
-import { FiPackage, FiFolder, FiFileText } from "react-icons/fi";
+import { FiPackage, FiFileText } from "react-icons/fi";
 import { FcFolder, FcApproval } from "react-icons/fc";
 
 export default function DesktopIcons() {
   const { openWindow } = useWindowContext();
-  const constraintsRef = useRef(null);
 
   const icons = [
     {
@@ -39,31 +36,31 @@ export default function DesktopIcons() {
     },
   ];
 
+  const openIcon = (id: string) => {
+    if (id === "about_me") openWindow("about");
+    if (id === "resume") openWindow("resume");
+    if (id === "projects") openWindow("projects", { initialPath: "/Projects" });
+    if (id === "achievements") openWindow("projects", { initialPath: "/Desktop/Achievements" });
+    if (id === "skills") openWindow("skills");
+  };
+
   return (
-    <div ref={constraintsRef} className="absolute inset-0 z-0 p-6 pb-20 flex flex-col flex-wrap gap-4 w-full h-full pointer-events-none">
+    <div className="absolute inset-0 z-0 overflow-x-auto overflow-y-hidden p-2 sm:p-4 grid grid-flow-col grid-rows-[repeat(auto-fill,96px)] auto-cols-[96px] content-start justify-start gap-2 sm:gap-4">
       {icons.map((icon) => (
-        <motion.div
+        <button
           key={icon.id}
-          layout
-          drag
-          dragConstraints={constraintsRef}
-          dragMomentum={false}
-          className="relative pointer-events-auto flex flex-col items-center justify-center w-24 h-24 rounded-lg hover:bg-white/10 cursor-pointer transition-colors active:cursor-grabbing group select-none"
-          onDoubleClick={() => {
-            if (icon.id === "about_me") openWindow("about");
-            if (icon.id === "resume") openWindow("resume");
-            if (icon.id === "projects") openWindow("projects", { initialPath: "/Projects" });
-            if (icon.id === "achievements") openWindow("projects", { initialPath: "/Desktop/Achievements" });
-            if (icon.id === "skills") openWindow("skills");
-          }}
+          type="button"
+          aria-label={`Open ${icon.label}`}
+          className="relative flex-none flex flex-col items-center justify-center w-24 h-24 rounded-lg hover:bg-white/10 cursor-pointer transition-colors group select-none focus-visible:outline-2 focus-visible:outline-[#E95420]"
+          onClick={() => openIcon(icon.id)}
         >
           <div className="text-white drop-shadow-md group-hover:scale-105 transition-transform">
             {icon.icon}
           </div>
-          <span className="mt-1 text-xs text-white drop-shadow-md text-center max-w-[86px] leading-tight font-medium px-1 rounded bg-black/20">
+          <span className="mt-1 text-xs text-white drop-shadow-md text-center max-w-[86px] leading-tight font-medium px-1 rounded bg-black/20 [overflow-wrap:anywhere]">
             {icon.label}
           </span>
-        </motion.div>
+        </button>
       ))}
     </div>
   );

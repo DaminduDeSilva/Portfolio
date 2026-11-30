@@ -18,6 +18,10 @@ body {
   user-select: none; /* Prevent accidental text selection of UI */
 }
 
+.font-ubuntu {
+  font-family: var(--font-ubuntu), Arial, sans-serif;
+}
+
 /* Scrollbar styling for windows */
 ::-webkit-scrollbar {
   width: 8px;
@@ -26,9 +30,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.5); /* Blue-500 transparent */
+  background: rgba(119, 33, 111, 0.45);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(59, 130, 246, 0.8);
+  background: rgba(233, 84, 32, 0.75);
 }

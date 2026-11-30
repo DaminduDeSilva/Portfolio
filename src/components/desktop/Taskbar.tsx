@@ -12,8 +12,8 @@ import {
   FiFileText,
   FiImage,
 } from "react-icons/fi";
-import { FaEnvelope, FaTerminal, FaUserCircle, FaUbuntu } from "react-icons/fa";
-import { BsFolder2Open, BsCpu, BsSearch, BsFiletypePdf } from "react-icons/bs";
+import { FaEnvelope, FaTerminal, FaUbuntu } from "react-icons/fa";
+import { BsFolder2Open, BsSearch, BsFiletypePdf } from "react-icons/bs";
 import { clsx } from "clsx";
 
 const apps: { id: AppId; icon: React.ReactElement; label: string }[] = [
@@ -31,6 +31,7 @@ export default function Taskbar() {
   const [time, setTime] = useState("");
   const [date, setDate] = useState("");
   const [showMenu, setShowMenu] = useState(false);
+  const [appSearch, setAppSearch] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -73,10 +74,13 @@ export default function Taskbar() {
         {/* Middle: centered app icons with Ubuntu Menu Launcher at the start */}
         <div className="flex-[2] flex items-center justify-center space-x-2">
           {/* Ubuntu Menu Launcher */}
-          <div
+          <button
+            type="button"
+            aria-label="Open applications"
+            aria-expanded={showMenu}
             onClick={() => setShowMenu(!showMenu)}
             className={clsx(
-              "w-11 h-11 flex items-center justify-center rounded-md transition-all duration-200 hover:bg-white/10 active:scale-95 cursor-pointer",
+              "w-11 h-11 flex items-center justify-center rounded-md transition-all duration-200 hover:bg-white/10 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E95420]",
               showMenu && "bg-white/10",
             )}
             title="Applications"
@@ -84,7 +88,7 @@ export default function Taskbar() {
             <div className="w-9 h-9 rounded-md flex items-center justify-center text-[#E95420]">
               <FaUbuntu size={24} />
             </div>
-          </div>
+          </button>
 
           <div className="w-[1px] h-6 bg-white/10 mx-1" />
 
@@ -94,12 +98,14 @@ export default function Taskbar() {
             const isActive = focusedWindow === app.id;
 
             return (
-              <div
+              <button
+                type="button"
+                aria-label={`Open ${app.label}`}
                 key={app.id}
                 onClick={() => openWindow(app.id)}
                 className={clsx(
                   "group relative w-11 h-11 flex items-center justify-center rounded-md cursor-pointer transition-all duration-200",
-                  "hover:bg-white/10 active:scale-95",
+                  "hover:bg-white/10 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#E95420]",
                   isOpen ? "bg-white/5" : "",
                 )}
                 title={app.label}
@@ -112,9 +118,7 @@ export default function Taskbar() {
                       : "text-gray-200 bg-white/5",
                   )}
                 >
-                  {React.cloneElement(app.icon as React.ReactElement<any>, {
-                    size: 18,
-                  })}
+                  {app.icon}
                 </div>
 
                 {isOpen && (
@@ -127,7 +131,7 @@ export default function Taskbar() {
                     )}
                   />
                 )}
-              </div>
+              </button>
             );
           })}
 
@@ -145,12 +149,14 @@ export default function Taskbar() {
               const label = windows[id].title;
 
               return (
-                <div
+                <button
+                  type="button"
+                  aria-label={`Open ${label}`}
                   key={id}
                   onClick={() => openWindow(id)}
                   className={clsx(
                     "group relative w-11 h-11 flex items-center justify-center rounded-md cursor-pointer transition-all duration-200",
-                    "hover:bg-white/10 active:scale-95 bg-white/5",
+                    "hover:bg-white/10 active:scale-95 bg-white/5 focus-visible:outline-2 focus-visible:outline-[#E95420]",
                   )}
                   title={label}
                 >
@@ -172,20 +178,22 @@ export default function Taskbar() {
                         : "w-1.5 opacity-50",
                     )}
                   />
-                </div>
+                </button>
               );
             })}
         </div>
 
         {/* Right side: System Tray */}
         <div className="flex-[1] flex items-center justify-end space-x-2 pr-2">
-          <div
+          <button
+            type="button"
+            aria-label="Search applications"
             onClick={() => setShowMenu(!showMenu)}
             className="w-10 h-10 flex items-center justify-center rounded-md hover:bg-white/10 cursor-pointer text-gray-200 transition-colors"
             title="Search"
           >
             <BsSearch size={16} />
-          </div>
+          </button>
           <div className="flex items-center space-x-3 px-3 py-1.5 hover:bg-white/10 rounded-md cursor-pointer transition-colors text-gray-200">
             <FiWifi size={16} />
             <FiVolume2 size={16} />
@@ -201,14 +209,17 @@ export default function Taskbar() {
       {showMenu && (
         <div
           ref={menuRef}
-          className="absolute bottom-16 left-1/2 -translate-x-1/2 w-[520px] h-[500px] bg-[#2c001e]/95 backdrop-blur-2xl border border-[#E95420]/30 rounded-xl shadow-2xl flex flex-col p-6 z-40 text-white"
+          className="absolute bottom-16 left-1/2 -translate-x-1/2 w-[min(520px,calc(100vw-24px))] max-h-[calc(100dvh-80px)] overflow-y-auto bg-[#2c001e]/95 backdrop-blur-2xl border border-[#E95420]/30 rounded-xl shadow-2xl flex flex-col p-4 sm:p-6 z-40 text-white"
         >
           <div className="w-full h-11 bg-black/25 rounded-md border border-[#E95420]/25 flex items-center px-4 mb-6 shadow-inner">
             <BsSearch size={14} className="text-gray-400 mr-2" />
             <input
               autoFocus
               type="text"
-              placeholder="Search apps, settings, files..."
+              placeholder="Search apps..."
+              aria-label="Search apps"
+              value={appSearch}
+              onChange={(event) => setAppSearch(event.target.value)}
               className="bg-transparent border-none outline-none text-sm text-gray-200 w-full placeholder:text-gray-400"
             />
           </div>
@@ -216,44 +227,38 @@ export default function Taskbar() {
           <h3 className="text-sm font-semibold mb-4 px-2 text-gray-100">
             Pinned
           </h3>
-          <div className="grid grid-cols-5 gap-3">
-            {apps.map((app) => (
-              <div
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
+            {apps.filter((app) => app.label.toLowerCase().includes(appSearch.trim().toLowerCase())).map((app) => (
+              <button
+                type="button"
+                aria-label={`Open ${app.label}`}
                 key={app.id}
                 onClick={() => {
                   openWindow(app.id);
                   setShowMenu(false);
                 }}
-                className="flex flex-col items-center justify-center space-y-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer transition-all"
+                className="min-w-0 flex flex-col items-center justify-center space-y-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-[#E95420]"
               >
                 <div className="w-11 h-11 bg-white/10 text-[#ffb59a] rounded-md flex items-center justify-center shadow-lg border border-[#E95420]/25">
                   {app.icon}
                 </div>
-                <span className="text-xs text-gray-300">{app.label}</span>
-              </div>
+                <span className="text-xs text-gray-300 break-words text-center">{app.label}</span>
+              </button>
             ))}
           </div>
 
-          <h3 className="text-sm font-semibold mt-6 mb-3 px-2 text-gray-100">
-            Recent
-          </h3>
-          <div className="space-y-2 px-2">
-            <div className="h-10 rounded-lg bg-white/5 border border-[#E95420]/20 flex items-center px-3 text-sm text-gray-200">
-              Resume.pdf
-            </div>
-            <div className="h-10 rounded-lg bg-white/5 border border-[#E95420]/20 flex items-center px-3 text-sm text-gray-200">
-              My Story.txt
-            </div>
-          </div>
+          {apps.every((app) => !app.label.toLowerCase().includes(appSearch.trim().toLowerCase())) && <p className="text-sm text-gray-300">No apps found.</p>}
 
-          <div className="mt-auto h-16 border-t border-white/10 flex items-center justify-between px-2 pt-4">
+          <div className="mt-6 h-16 border-t border-white/10 flex items-center justify-between px-2 pt-4">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-gradient-to-tr from-[#E95420] to-[#77216F] rounded-full flex items-center justify-center shadow-inner">
                 <FiUser size={16} />
               </div>
               <span className="text-sm text-gray-200">Guest User</span>
             </div>
-            <div
+            <button
+              type="button"
+              aria-label="Log out and show OS login"
               onClick={logout}
               className="w-8 h-8 rounded hover:bg-white/10 flex items-center justify-center cursor-pointer text-gray-300 hover:text-red-400 transition-colors"
               title="Log Out"
@@ -271,7 +276,7 @@ export default function Taskbar() {
                 <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
                 <line x1="12" y1="2" x2="12" y2="12"></line>
               </svg>
-            </div>
+            </button>
           </div>
         </div>
       )}

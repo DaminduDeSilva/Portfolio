@@ -26,6 +26,7 @@ import {
 import { clsx } from "clsx";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { achievements } from "@/data/achievements";
 
 interface FileNode {
   type: "folder" | "file";
@@ -239,68 +240,14 @@ const VFS: Record<string, FileNode[]> = {
       date: "2026",
     },
   ],
-  "/Desktop/Achievements": [
-    {
-      type: "file",
-      name: "Cybershield_4.0_Finalist.png",
-      path: "/Desktop/Achievements",
-      content:
-        "### Cybershield 4.0 Finalist\n\nOrganized by IEEE Computer Society of SLIIT in collaboration with Hashx\nYear: 2025",
-      link: "/certificates/cybershield.png",
-      size: "701 KB",
-      date: "2025",
-    },
-    {
-      type: "file",
-      name: "CryptX_Finalist.png",
-      path: "/Desktop/Achievements",
-      content:
-        "### CryptX Finalist\n\nOrganized by Faculty of Technology, University of Sri Jayewardenepura\nYear: 2025",
-      link: "/certificates/cryptx.png",
-      size: "470 KB",
-      date: "2025",
-    },
-    {
-      type: "file",
-      name: "Cypher_3.0.jpg",
-      path: "/Desktop/Achievements",
-      content:
-        "### Cypher 3.0 - Inside a Hacker's Mind\n\nOrganized by IEEE Student Branch of KDU\nYear: 2025",
-      link: "/certificates/cypher.jpg",
-      size: "326 KB",
-      date: "2025",
-    },
-    {
-      type: "file",
-      name: "Devthon_3.0_Runner_Up.jpg",
-      path: "/Desktop/Achievements",
-      content:
-        "### DEV{thon} 3.0 2nd Runners Up\n\nOrganized by Rotaract Club of University of Moratuwa\nYear: 2026",
-      link: "/certificates/devthon.jpg",
-      size: "281 KB",
-      date: "2026",
-    },
-    {
-      type: "file",
-      name: "Gencipher_Runner_Up.jpg",
-      path: "/Desktop/Achievements",
-      content:
-        "### GENZIPHER Hackathon 1st Runner Up\n\nOrganized by CSSL GENZ Chapter of UCSC\nYear: 2026",
-      link: "/certificates/genzipher.jpg",
-      size: "175 KB",
-      date: "2026",
-    },
-    {
-      type: "file",
-      name: "CircraCTF_Runner_Up.jpg",
-      path: "/Desktop/Achievements",
-      content:
-        "### Capture The Flag (CTF) Competition 1st Runner Up\n\nOrganized by CICRA Holdings / Daily FT\nYear: 2025",
-      link: "/certificates/cicra.jpg",
-      size: "301 KB",
-      date: "2025",
-    },
-  ],
+  "/Desktop/Achievements": achievements.map((achievement) => ({
+    type: "file",
+    name: achievement.filename,
+    path: "/Desktop/Achievements",
+    content: `### ${achievement.title}\n\n${achievement.organizer}\n\nYear: ${achievement.year}`,
+    link: achievement.certificate,
+    date: achievement.year,
+  })),
   "/Downloads": [
     {
       type: "file",
@@ -359,7 +306,7 @@ export default function FileExplorerApp() {
     currentPath === "recent" ? recentFiles : VFS[currentPath] || [];
 
   const filteredFiles = currentFiles.filter((f) =>
-    f.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    `${f.name} ${f.content || ""}`.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const getBreadcrumbs = () => {
@@ -503,8 +450,28 @@ export default function FileExplorerApp() {
             </div>
           </header>
 
-          <section className="flex-1 flex overflow-hidden">
+          <section className="flex-1 flex overflow-hidden relative">
             <div className="flex-1 p-4 overflow-y-auto bg-[#f8fbff]">
+              {currentPath === "/Desktop/Achievements" && (
+                <div className="mb-5">
+                  <h2 className="text-xl font-bold text-[#2c001e]">Awards & Achievements</h2>
+                  <p className="text-sm text-slate-600">Select an achievement to view its certificate.</p>
+                </div>
+              )}
+              {currentPath === "/Desktop/Achievements" ? (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  {achievements.filter((achievement) => `${achievement.title} ${achievement.organizer} ${achievement.year}`.toLowerCase().includes(searchQuery.toLowerCase())).map((achievement) => (
+                    <button key={achievement.certificate} type="button" onClick={() => openWindow("imageviewer", { link: achievement.certificate, name: achievement.title })} className="flex w-full gap-4 rounded-xl border border-[#e8e2dd] bg-white p-4 text-left shadow-sm transition-colors hover:border-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]">
+                      <FcApproval size={34} className="shrink-0" />
+                      <span className="min-w-0">
+                        <strong className="block text-sm text-[#2c001e]">{achievement.title}</strong>
+                        <span className="block text-xs text-slate-600 mt-1">{achievement.organizer} · {achievement.year}</span>
+                        <span className="block text-xs font-semibold text-[#b3441d] mt-2">View certificate</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
               <div className="grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-4">
                 {filteredFiles.map((item, idx) => {
                   const isSelected = selectedFile?.name === item.name;
@@ -589,6 +556,7 @@ export default function FileExplorerApp() {
                   );
                 })}
               </div>
+              )}
 
               {filteredFiles.length === 0 && (
                 <div className="text-slate-400 text-center w-full mt-20 flex flex-col items-center">
@@ -599,14 +567,17 @@ export default function FileExplorerApp() {
             </div>
 
             {selectedFile && (
-              <aside className="w-80 bg-white border-l border-[#d5ddeb] flex flex-col animate-in slide-in-from-right-8 duration-300">
+              <aside aria-label={`${selectedFile.name} details`} className="absolute inset-0 z-10 w-full bg-white flex flex-col animate-in slide-in-from-right-8 duration-300 md:static md:w-80 md:border-l border-[#d5ddeb]">
                 <div className="h-12 border-b border-[#d5ddeb] flex items-center justify-between px-4 bg-slate-50/50">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                  <button type="button" onClick={() => setSelectedFile(null)} className="md:hidden text-sm font-semibold text-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]">← Back to files</button>
+                  <span className="hidden md:inline text-xs font-bold text-slate-400 uppercase tracking-widest">
                     Metadata
                   </span>
                   <button
+                    type="button"
+                    aria-label="Close file details"
                     onClick={() => setSelectedFile(null)}
-                    className="text-slate-400 hover:text-red-500 rounded-full p-1.5 transition-colors"
+                    className="hidden md:block text-slate-400 hover:text-red-500 rounded-full p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
                   >
                     <FiX />
                   </button>

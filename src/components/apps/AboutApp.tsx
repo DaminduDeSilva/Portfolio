@@ -9,9 +9,10 @@ import {
 } from "react-icons/fi";
 import { useWindowContext } from "@/contexts/WindowContext";
 import Window from "../desktop/Window";
+import { achievements } from "@/data/achievements";
 
 export default function AboutApp() {
-  const { windows, closeWindow } = useWindowContext();
+  const { windows, closeWindow, openWindow } = useWindowContext();
   const [step, setStep] = useState(1);
   const [progress, setProgress] = useState(0);
   const [projectTab, setProjectTab] = useState<
@@ -25,24 +26,23 @@ export default function AboutApp() {
     }
   }, [windows["about"]?.isOpen]);
 
-  // Install animation
+  // Keep the transition brief so visitors can continue to the portfolio.
   useEffect(() => {
-    if (step === 7) {
-      const interval = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= 100) {
-            clearInterval(interval);
-            setTimeout(() => setStep(8), 500);
-            return 100;
-          }
-          return prev + Math.floor(Math.random() * 10) + 5;
-        });
-      }, 400);
-      return () => clearInterval(interval);
-    }
+    if (step !== 7) return;
+    const interval = setInterval(() => {
+      setProgress((prev) => Math.min(100, prev + 20));
+    }, 100);
+    const complete = setTimeout(() => setStep(8), 650);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(complete);
+    };
   }, [step]);
 
-  const handleNext = () => setStep((prev) => (prev >= 6 ? 7 : prev + 1));
+  const handleNext = () => {
+    if (step === 6) setProgress(0);
+    setStep((prev) => (prev >= 6 ? 7 : prev + 1));
+  };
   const handleBack = () => setStep((prev) => Math.max(prev - 1, 1));
   const handleCancel = () => closeWindow("about");
 
@@ -58,14 +58,13 @@ export default function AboutApp() {
   ];
 
   const renderSidebar = () => (
-    <div className="hidden md:flex w-1/3 bg-[#300a24] text-white p-8 flex-col justify-between border-r border-[#E95420]/30">
-      <div>
-        <div className="flex items-center space-x-3 mb-10">
+    <aside className="hidden md:flex w-1/3 min-h-0 bg-[#300a24] text-white p-5 flex-col border-r border-[#E95420]/30">
+        <div className="flex items-center space-x-3 mb-4 shrink-0">
           <FiPackage size={48} className="text-[#E95420]" />
           <h1 className="text-2xl font-bold font-ubuntu">About_me.deb</h1>
         </div>
 
-        <ul className="space-y-5">
+        <ul className="min-h-0 overflow-y-auto space-y-1 pr-2">
           {steps.map((label, i) => {
             const num = i + 1;
             const isActive = step === num;
@@ -73,7 +72,10 @@ export default function AboutApp() {
               <li
                 key={num}
                 className={`flex items-center cursor-pointer group transition-all p-2 -mx-2 rounded-lg ${isActive ? "bg-white/10" : "hover:bg-white/5"}`}
-                onClick={() => setStep(num)}
+                onClick={() => {
+                  if (num === 7) setProgress(0);
+                  setStep(num);
+                }}
               >
                 <div
                   className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
@@ -95,56 +97,71 @@ export default function AboutApp() {
             );
           })}
         </ul>
-      </div>
-    </div>
+    </aside>
   );
 
   const renderContent = () => {
     switch (step) {
       case 1: // INTRO
         return (
-          <div className="flex flex-col items-center justify-center h-full text-center">
-            <img
-              src="https://ui-avatars.com/api/?name=Damindu+De+Silva&background=E95420&color=fff&size=256"
-              className="w-32 h-32 rounded-full mb-6 shadow-lg object-cover"
-              alt="Damindu De Silva"
-            />
-            <h2 className="text-3xl font-bold mb-2 text-gray-800">
-              Damindu De Silva
-            </h2>
-            <p className="text-gray-600 font-medium">
-              Cybersecurity & Full-stack Developer
-            </p>
+          <div className="space-y-6 text-[#2c001e]">
+            <div className="flex items-center gap-4 border-b border-[#e8e2dd] pb-5">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#E95420] text-3xl font-bold text-white shadow-sm" aria-hidden="true">DS</div>
+              <div className="min-w-0">
+                <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[#a94a25]">Step 01 / 08</p>
+                <h2 className="text-2xl font-bold leading-tight sm:text-3xl">Damindu De Silva</h2>
+                <p className="mt-1 text-sm text-[#59524e]">Cybersecurity &amp; Full-stack Developer</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-bold">Building secure, useful software.</h3>
+              <p className="mt-2 max-w-xl leading-relaxed text-[#514b47]">I work across cybersecurity, full-stack development, and system architecture, with a strong interest in Linux and open-source tools.</p>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                ["Focus", "Cybersecurity"],
+                ["Building", "Full-stack tools"],
+                ["Based in", "Colombo, Sri Lanka"],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-xl border border-[#e8e2dd] bg-white px-4 py-3 shadow-sm">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#a94a25]">{label}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#2c001e]">{value}</p>
+                </div>
+              ))}
+            </div>
           </div>
         );
 
       case 2: // ABOUT
         return (
-          <div className="text-gray-800">
-            <h2 className="text-2xl font-bold mb-4 text-[#E95420]">About Me</h2>
-            <div className="space-y-4 leading-relaxed bg-gray-50 p-4 border border-gray-200 rounded">
-              <p>
-                Hello! I am an ambitious undergraduate pursuing my BSc (Hons) in
-                Computer Science & Engineering at the University of Moratuwa.
-              </p>
-              <p>
-                I specialize in Cybersecurity, Full-Stack Development, and
-                System Architecture. I have a deep passion for open-source
-                software, Linux environments, and creating tools that solve
-                complex problems efficiently and securely.
-              </p>
+          <div className="space-y-5 text-[#2c001e]">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#a94a25]">Step 02 / 08</p>
+              <h2 className="mt-1 text-2xl font-bold">About me</h2>
+              <p className="mt-2 text-[#59524e]">My background and the work I care about.</p>
+            </div>
+            <div className="rounded-xl border border-[#e8e2dd] bg-white p-5 shadow-sm">
+              <h3 className="font-bold text-[#2c001e]">Current path</h3>
+              <p className="mt-2 leading-relaxed text-[#514b47]">I am pursuing a BSc (Hons) in Computer Science &amp; Engineering at the University of Moratuwa.</p>
+            </div>
+            <div className="rounded-xl border border-[#e8e2dd] bg-white p-5 shadow-sm">
+              <h3 className="font-bold text-[#2c001e]">What I enjoy building</h3>
+              <p className="mt-2 leading-relaxed text-[#514b47]">I focus on cybersecurity, full-stack development, and system architecture. I enjoy Linux environments, open-source software, and tools that solve complex problems efficiently and securely.</p>
             </div>
           </div>
         );
 
       case 3: // EDUCATION
         return (
-          <div className="text-gray-800">
-            <h2 className="text-2xl font-bold mb-4 text-[#E95420]">
+          <div className="text-[#2c001e]">
+            <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[#a94a25]">Step 03 / 08</p>
+            <h2 className="text-2xl font-bold mb-4 text-[#2c001e]">
               Education
             </h2>
             <div className="space-y-6">
-              <div className="bg-gray-50 p-4 border border-gray-200 rounded">
+              <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm">
                 <p className="font-bold text-lg">
                   BSc. Engineering (Hons) in Computer Science and Engineering
                 </p>
@@ -155,7 +172,7 @@ export default function AboutApp() {
                   Current GPA: 3.55 (3rd Year)
                 </p>
               </div>
-              <div className="bg-gray-50 p-4 border border-gray-200 rounded">
+              <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm">
                 <p className="font-bold text-lg">
                   G.C.E. Advanced Level Examination
                 </p>
@@ -175,12 +192,13 @@ export default function AboutApp() {
 
       case 4: // EXPERIENCE
         return (
-          <div className="text-gray-800">
-            <h2 className="text-2xl font-bold mb-4 text-[#E95420]">
+          <div className="text-[#2c001e]">
+            <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[#a94a25]">Step 04 / 08</p>
+            <h2 className="text-2xl font-bold mb-4 text-[#2c001e]">
               Experience
             </h2>
             <div className="space-y-6">
-              <div className="bg-gray-50 p-4 border border-gray-200 rounded">
+              <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm">
                 <p className="font-bold text-lg border-b pb-2 mb-2">
                   Intern DevOps Engineer (Dec 2025 - May 2026)
                 </p>
@@ -199,11 +217,11 @@ export default function AboutApp() {
               </div>
             </div>
 
-            <h2 className="text-2xl font-bold mt-6 mb-4 text-[#E95420]">
+            <h2 className="text-xl font-bold mt-6 mb-4 text-[#2c001e]">
               Volunteering
             </h2>
             <div className="space-y-4">
-              <div className="bg-gray-50 p-3 border border-gray-200 rounded">
+              <div className="bg-white p-4 border border-[#e8e2dd] rounded-xl shadow-sm">
                 <p className="font-bold text-md text-gray-900">
                   Cyber Rush Dev Team (2025)
                 </p>
@@ -211,7 +229,7 @@ export default function AboutApp() {
                   Designed interactive cryptography CTF challenges.
                 </p>
               </div>
-              <div className="bg-gray-50 p-3 border border-gray-200 rounded">
+              <div className="bg-white p-4 border border-[#e8e2dd] rounded-xl shadow-sm">
                 <p className="font-bold text-md text-gray-900">
                   CSE 40 Logistics Committee (2025)
                 </p>
@@ -219,7 +237,7 @@ export default function AboutApp() {
                   Organized the 40th anniversary of UoM CSE Dept.
                 </p>
               </div>
-              <div className="bg-gray-50 p-3 border border-gray-200 rounded">
+              <div className="bg-white p-4 border border-[#e8e2dd] rounded-xl shadow-sm">
                 <p className="font-bold text-md text-gray-900">
                   IESL Robogames (2024/2025)
                 </p>
@@ -234,8 +252,9 @@ export default function AboutApp() {
 
       case 5: // PROJECTS
         return (
-          <div className="text-gray-800 flex flex-col h-full bg-white">
-            <h2 className="text-2xl font-bold mb-4 text-[#E95420] shrink-0">
+          <div className="text-[#2c001e]">
+            <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[#a94a25]">Step 05 / 08</p>
+            <h2 className="text-2xl font-bold mb-4 text-[#2c001e] shrink-0">
               Projects Portfolio
             </h2>
 
@@ -262,10 +281,10 @@ export default function AboutApp() {
             </div>
 
             {/* Tab Content */}
-            <div className="flex-1 overflow-y-auto pr-2 pb-2 space-y-4">
+            <div className="space-y-4 pb-2">
               {projectTab === "cyber" && (
                 <div className="space-y-4 animate-in fade-in duration-300">
-                  <div className="bg-gray-50 p-4 border border-gray-200 rounded hover:border-[#E95420]/30 transition-colors">
+                  <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm hover:border-[#E95420]/30 transition-colors">
                     <h3 className="font-bold text-lg text-gray-900">
                       Web Domain Scanner & Service Discovery
                     </h3>
@@ -279,12 +298,12 @@ export default function AboutApp() {
                     <a
                       href="https://github.com/DaminduDeSilva/web-domain-scanner.git"
                       target="_blank"
-                      className="text-blue-600 text-sm hover:underline font-medium"
+                      className="text-[#b3441d] text-sm hover:underline font-medium"
                     >
                       View Source →
                     </a>
                   </div>
-                  <div className="bg-gray-50 p-4 border border-gray-200 rounded hover:border-[#E95420]/30 transition-colors">
+                  <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm hover:border-[#E95420]/30 transition-colors">
                     <h3 className="font-bold text-lg text-gray-900">
                       Cryptographic CTF Challenge - Web App
                     </h3>
@@ -298,12 +317,12 @@ export default function AboutApp() {
                     <a
                       href="https://github.com/DaminduDeSilva/CTF-Challenge-Cryptography"
                       target="_blank"
-                      className="text-blue-600 text-sm hover:underline font-medium"
+                      className="text-[#b3441d] text-sm hover:underline font-medium"
                     >
                       View Source →
                     </a>
                   </div>
-                  <div className="bg-gray-50 p-4 border border-gray-200 rounded hover:border-[#E95420]/30 transition-colors">
+                  <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm hover:border-[#E95420]/30 transition-colors">
                     <h3 className="font-bold text-lg text-gray-900">
                       Android App Security Analysis - InsecureBankv2
                     </h3>
@@ -317,7 +336,7 @@ export default function AboutApp() {
                     <a
                       href="https://bit.ly/android-security-analysis"
                       target="_blank"
-                      className="text-blue-600 text-sm hover:underline font-medium"
+                      className="text-[#b3441d] text-sm hover:underline font-medium"
                     >
                       View Report →
                     </a>
@@ -327,7 +346,7 @@ export default function AboutApp() {
 
               {projectTab === "devops" && (
                 <div className="space-y-4 animate-in fade-in duration-300">
-                  <div className="bg-gray-50 p-4 border border-[#E95420]/40 rounded hover:border-[#E95420] transition-colors relative overflow-hidden shadow-sm">
+                  <div className="bg-white p-5 border border-[#E95420]/40 rounded-xl hover:border-[#E95420] transition-colors relative overflow-hidden shadow-sm">
                     <div className="absolute top-0 right-0 bg-[#E95420] text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg tracking-wider">
                       FEATURED
                     </div>
@@ -346,12 +365,12 @@ export default function AboutApp() {
                     <a
                       href="https://github.com/Dark-Side-Mora/ci-insight-presentation"
                       target="_blank"
-                      className="text-blue-600 text-sm hover:underline font-medium flex items-center gap-1"
+                      className="text-[#b3441d] text-sm hover:underline font-medium flex items-center gap-1"
                     >
                       View Platform <span className="text-xs">→</span>
                     </a>
                   </div>
-                  <div className="bg-gray-50 p-4 border border-gray-200 rounded hover:border-[#E95420]/30 transition-colors">
+                  <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm hover:border-[#E95420]/30 transition-colors">
                     <h3 className="font-bold text-lg text-gray-900">
                       MySLT Dashboard Monitoring App
                     </h3>
@@ -370,7 +389,7 @@ export default function AboutApp() {
 
               {projectTab === "fullstack" && (
                 <div className="space-y-4 animate-in fade-in duration-300">
-                  <div className="bg-gray-50 p-4 border border-gray-200 rounded hover:border-[#E95420]/30 transition-colors">
+                  <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm hover:border-[#E95420]/30 transition-colors">
                     <h3 className="font-bold text-lg text-gray-900">
                       Salon Management SaaS Platform
                     </h3>
@@ -385,12 +404,12 @@ export default function AboutApp() {
                     <a
                       href="https://github.com/Vivora-Solutions"
                       target="_blank"
-                      className="text-blue-600 text-sm hover:underline font-medium"
+                      className="text-[#b3441d] text-sm hover:underline font-medium"
                     >
                       View Source →
                     </a>
                   </div>
-                  <div className="bg-gray-50 p-4 border border-gray-200 rounded hover:border-[#E95420]/30 transition-colors">
+                  <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm hover:border-[#E95420]/30 transition-colors">
                     <h3 className="font-bold text-lg text-gray-900">
                       Healthcare Management Microservices
                     </h3>
@@ -405,12 +424,12 @@ export default function AboutApp() {
                     <a
                       href="https://github.com/DaminduDeSilva/Healthcare-Appointment-and-Management-System.git"
                       target="_blank"
-                      className="text-blue-600 text-sm hover:underline font-medium"
+                      className="text-[#b3441d] text-sm hover:underline font-medium"
                     >
                       View Source →
                     </a>
                   </div>
-                  <div className="bg-gray-50 p-4 border border-gray-200 rounded hover:border-[#E95420]/30 transition-colors">
+                  <div className="bg-white p-5 border border-[#e8e2dd] rounded-xl shadow-sm hover:border-[#E95420]/30 transition-colors">
                     <h3 className="font-bold text-lg text-gray-900">
                       Supply Chain Management Platform
                     </h3>
@@ -425,7 +444,7 @@ export default function AboutApp() {
                     <a
                       href="https://github.com/DaminduDeSilva/Supply-Chain-Management-System"
                       target="_blank"
-                      className="text-blue-600 text-sm hover:underline font-medium"
+                      className="text-[#b3441d] text-sm hover:underline font-medium"
                     >
                       View Source →
                     </a>
@@ -438,57 +457,24 @@ export default function AboutApp() {
 
       case 6: // ACHIEVEMENTS
         return (
-          <div className="text-gray-800">
-            <h2 className="text-2xl font-bold mb-4 text-[#E95420]">
+          <div className="text-[#2c001e]">
+            <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[#a94a25]">Step 06 / 08</p>
+            <h2 className="text-2xl font-bold mb-4 text-[#2c001e]">
               Awards & Achievements
             </h2>
-            <div className="bg-gray-50 p-4 border border-gray-200 rounded space-y-3 shadow-inner">
-              <div className="flex items-start">
-                <FiCheckCircle className="text-[#E95420] mt-1 shrink-0 mr-3" />
-                <p className="text-gray-800">
-                  <b>Cybershield 4.0 Finalist</b> – 2025, organized by IEEE
-                  Computer Society of SLIIT in collaboration with Hashx
-                </p>
-              </div>
-              <div className="flex items-start">
-                <FiCheckCircle className="text-[#E95420] mt-1 shrink-0 mr-3" />
-                <p className="text-gray-800">
-                  <b>CryptX Finalist</b> – 2025, organized by Faculty of
-                  Technology, University of Sri Jayewardenepura
-                </p>
-              </div>
-              <div className="flex items-start">
-                <FiCheckCircle className="text-[#E95420] mt-1 shrink-0 mr-3" />
-                <p className="text-gray-800">
-                  <b>
-                    DEV{"{"}thon{"}"} 3.0 2nd Runners Up
-                  </b>{" "}
-                  – 2026, organized by Rotaract Club of University of Moratuwa
-                </p>
-              </div>
-              <div className="flex items-start">
-                <FiCheckCircle className="text-[#E95420] mt-1 shrink-0 mr-3" />
-                <p className="text-gray-800">
-                  <b>GENZIPHER Hackathon 1st Runner Up</b> – 2026, organized by
-                  CSSL GENZ Chapter of UCSC
-                </p>
-              </div>
-              <div className="flex items-start">
-                <FiCheckCircle className="text-[#E95420] mt-1 shrink-0 mr-3" />
-                <p className="text-gray-800">
-                  <b>Capture The Flag (CTF) Competition 1st Runner Up</b> –
-                  2025, organized by CICRA Holdings / Daily FT
-                </p>
-              </div>
-              <div className="flex items-start">
-                <FiCheckCircle className="text-[#E95420] mt-1 shrink-0 mr-3" />
-                <p className="text-gray-800">
-                  <b>Cypher 3.0 - Inside a Hacker's Mind</b> – 2025, organized
-                  by IEEE Student Branch of KDU
-                </p>
-              </div>
+            <div className="space-y-3">
+              {achievements.map((achievement) => (
+                <button key={achievement.certificate} type="button" onClick={() => openWindow("imageviewer", { link: achievement.certificate, name: achievement.title })} className="group flex w-full items-start gap-3 rounded-xl border border-[#e8e2dd] bg-white p-4 text-left shadow-sm transition-colors hover:border-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]">
+                  <FiCheckCircle className="mt-1 shrink-0 text-[#E95420]" />
+                  <span className="min-w-0 flex-1">
+                    <strong className="block text-[#2c001e] group-hover:text-[#b3441d]">{achievement.title}</strong>
+                    <span className="block text-sm text-[#61525d]">{achievement.organizer} · {achievement.year}</span>
+                    <span className="mt-1 block text-xs font-semibold text-[#b3441d]">View certificate</span>
+                  </span>
+                </button>
+              ))}
 
-              <div className="mt-4 pt-4 border-t border-gray-300">
+              <div className="mt-4 rounded-xl border border-[#e8e2dd] bg-white p-5 shadow-sm">
                 <h3 className="font-bold text-lg mb-2 text-gray-800">
                   Certifications
                 </h3>
@@ -507,8 +493,9 @@ export default function AboutApp() {
 
       case 7: // INSTALLING
         return (
-          <div className="text-gray-800">
-            <h2 className="text-2xl font-bold mb-4 text-[#E95420]">
+          <div className="text-[#2c001e]">
+            <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[#a94a25]">Step 07 / 08</p>
+            <h2 className="text-2xl font-bold mb-4 text-[#2c001e]">
               Installing dependencies...
             </h2>
 
@@ -531,6 +518,7 @@ export default function AboutApp() {
       case 8: // COMPLETE
         return (
           <div className="flex flex-col items-center justify-center h-full text-center text-gray-800">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-[#a94a25]">Step 08 / 08</p>
             <div className="bg-green-100 p-6 rounded-full mb-6">
               <FiCheckCircle size={64} className="text-green-500" />
             </div>
@@ -549,17 +537,17 @@ export default function AboutApp() {
 
   return (
     <Window id="about" defaultSize={{ width: 900, height: 600 }}>
-      <div className="flex w-full h-full bg-white">
+      <div className="font-ubuntu flex w-full h-full bg-[#f7f5f2]">
         {renderSidebar()}
 
-        <div className="flex-1 flex flex-col p-8 overflow-hidden">
-          <div className="flex-1 overflow-y-auto pr-2 pb-2">
+        <div className="flex-1 min-w-0 flex flex-col px-6 py-5 sm:px-8 sm:py-7 overflow-hidden">
+          <div className="flex-1 min-h-0 overflow-y-auto pr-2 pb-2">
             {renderContent()}
           </div>
 
-          <div className="mt-6 flex justify-end space-x-3 shrink-0">
+          <div className="mt-4 flex justify-end gap-3 shrink-0 border-t border-[#e8e2dd] pt-4">
             {step > 1 && step < 7 && (
-              <button onClick={handleBack} className="px-4 py-2 bg-gray-400">
+              <button onClick={handleBack} className="rounded-md border border-[#cfc5bf] bg-white px-4 py-2 text-[#514b47] hover:bg-[#eee9e5]">
                 Back
               </button>
             )}
@@ -567,7 +555,7 @@ export default function AboutApp() {
             {step < 7 && (
               <button
                 onClick={handleNext}
-                className="px-4 py-2 bg-[#E95420] text-white"
+                className="rounded-md bg-[#E95420] px-5 py-2 font-medium text-white hover:bg-[#cb4213]"
               >
                 Next
               </button>
@@ -576,7 +564,7 @@ export default function AboutApp() {
             {step === 7 && (
               <button
                 disabled
-                className="px-4 py-2 bg-gray-400 text-white cursor-not-allowed"
+                className="rounded-md bg-[#b5aaa4] px-4 py-2 text-white cursor-not-allowed"
               >
                 Installing...
               </button>
@@ -585,7 +573,7 @@ export default function AboutApp() {
             {step === 8 && (
               <button
                 onClick={handleCancel}
-                className="px-4 py-2 bg-[#E95420] text-white"
+                className="rounded-md bg-[#E95420] px-5 py-2 font-medium text-white hover:bg-[#cb4213]"
               >
                 Finish
               </button>

@@ -278,6 +278,7 @@ export default function Window({
       }}
       className={clsx(
         "flex flex-col overflow-hidden backdrop-blur-xl min-w-[300px] min-h-[200px]",
+        "max-sm:!fixed max-sm:!inset-0 max-sm:!left-0 max-sm:!top-0 max-sm:!w-full max-sm:!h-[100dvh] max-sm:!rounded-none",
         "border ring-1 ring-white/15 shadow-[0_28px_80px_-12px_rgba(0,0,0,0.85)] transition-colors duration-300",
         isMaximized ? "rounded-none" : "rounded-xl",
       )}

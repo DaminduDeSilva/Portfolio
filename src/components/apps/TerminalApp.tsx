@@ -26,12 +26,15 @@ export default function TerminalApp() {
     { id: 5, text: "" },
     { id: 6, text: "Type 'help' to see available commands." },
   ]);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const terminalScrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto scroll to bottom
+  // Auto scroll only the terminal container (never the outer mobile viewport)
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const el = terminalScrollRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
   }, [output]);
 
   const handleCommand = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -164,18 +167,19 @@ export default function TerminalApp() {
       */}
       <div className="w-full h-full min-h-0 bg-[#300a24] text-[#eeeeee] font-mono text-sm flex flex-col overflow-hidden">
         <div
-          className="flex-1 min-h-0 p-4 overflow-auto cursor-text"
+          ref={terminalScrollRef}
+          className="flex-1 min-h-0 p-4 overflow-y-auto overflow-x-hidden cursor-text break-words"
           onClick={() => inputRef.current?.focus()}
         >
           {output.map((line) => (
             <div
               key={line.id}
-              className="whitespace-pre-wrap leading-relaxed tracking-wide mb-0.5"
+              className="whitespace-pre-wrap break-words leading-relaxed tracking-wide mb-0.5"
             >
               {line.text}
             </div>
           ))}
-          <div className="flex items-center mt-1">
+          <div className="flex items-center mt-1 pb-6">
             <Prompt />
             <input
               ref={inputRef}
@@ -183,12 +187,11 @@ export default function TerminalApp() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleCommand}
-              className="flex-1 bg-transparent outline-none border-none text-[#eeeeee] selection:bg-white/30 selection:text-white"
+              className="flex-1 min-w-0 bg-transparent outline-none border-none text-[#eeeeee] selection:bg-white/30 selection:text-white"
               spellCheck={false}
               autoComplete="off"
             />
           </div>
-          <div ref={bottomRef} />
         </div>
       </div>
     </Window>

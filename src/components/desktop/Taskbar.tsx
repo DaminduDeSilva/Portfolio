@@ -2,8 +2,13 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useWindowContext, AppId } from "@/contexts/WindowContext";
-import { useSystemContext, WALLPAPER_CHROME } from "@/contexts/SystemContext";
 import {
+  useSystemContext,
+  WALLPAPER_CHROME,
+  WALLPAPER_HERO,
+} from "@/contexts/SystemContext";
+import {
+  FiArrowLeft,
   FiWifi,
   FiBattery,
   FiVolume2,
@@ -11,6 +16,7 @@ import {
   FiFileText,
   FiImage,
   FiSettings,
+  FiX,
 } from "react-icons/fi";
 import { FaEnvelope, FaTerminal, FaUbuntu } from "react-icons/fa";
 import { BsFolder2Open, BsSearch, BsFiletypePdf } from "react-icons/bs";
@@ -31,6 +37,7 @@ export default function Taskbar() {
   const { openWindow, windows, focusedWindow } = useWindowContext();
   const { logout, wallpaperKey } = useSystemContext();
   const chrome = WALLPAPER_CHROME[wallpaperKey] ?? WALLPAPER_CHROME.ubuntuDefault;
+  const heroTheme = WALLPAPER_HERO[wallpaperKey] ?? WALLPAPER_HERO.ubuntuDefault;
   const hasOpenMobileWindow = Object.values(windows).some(
     (w) => w.isOpen && !w.isMinimized,
   );
@@ -285,96 +292,137 @@ export default function Taskbar() {
       {showMenu && (
         <div
           ref={menuRef}
-          style={{
-            backgroundColor: chrome.menuBg,
-            borderColor: chrome.edgeBorder,
-          }}
-          className="font-ubuntu absolute bottom-16 left-1/2 -translate-x-1/2 w-[min(520px,calc(100vw-24px))] max-h-[calc(100dvh-80px)] overflow-y-auto backdrop-blur-2xl border ring-1 ring-white/15 rounded-2xl shadow-[0_28px_80px_-12px_rgba(0,0,0,0.85)] flex flex-col p-5 sm:p-6 z-40 text-white transition-colors duration-300"
+          style={{ borderColor: chrome.edgeBorder }}
+          className="font-ubuntu fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#f7f5f2] text-[#2c001e] sm:absolute sm:inset-auto sm:bottom-16 sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(540px,calc(100vw-24px))] sm:max-h-[calc(100dvh-84px)] sm:rounded-2xl sm:border sm:shadow-[0_28px_80px_-12px_rgba(0,0,0,0.85)]"
         >
-          <div className="w-full h-11 bg-white/10 rounded-full border border-white/15 focus-within:border-[#E95420] flex items-center px-4 mb-6 transition-colors">
-            <BsSearch size={14} className="text-white/60 mr-2.5 shrink-0" />
-            <input
-              autoFocus
-              type="text"
-              placeholder="Search apps..."
-              aria-label="Search apps"
-              value={appSearch}
-              onChange={(event) => setAppSearch(event.target.value)}
-              className="bg-transparent border-none outline-none text-sm text-white w-full placeholder:text-white/50"
-            />
+          {/* Wallpaper-synced Dark Editorial Header */}
+          <div
+            style={{ background: heroTheme.heroGradient }}
+            className="shrink-0 px-5 pt-4 pb-5 text-white"
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowMenu(false)}
+                  aria-label="Close app drawer"
+                  className="sm:hidden flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/15 active:scale-90 transition-all"
+                >
+                  <FiArrowLeft size={18} />
+                </button>
+                <span className="text-sm font-bold tracking-wide">
+                  Applications
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowMenu(false)}
+                aria-label="Close applications"
+                className="hidden sm:flex h-7 w-7 items-center justify-center rounded-full text-white/70 hover:bg-white/15 hover:text-white transition-colors"
+              >
+                <FiX size={15} />
+              </button>
+            </div>
+
+            <div className="w-full h-11 bg-white/12 rounded-full border border-white/20 focus-within:border-[#E95420] flex items-center px-4 transition-colors">
+              <BsSearch size={14} className="text-[#E95420] mr-2.5 shrink-0" />
+              <input
+                autoFocus
+                type="text"
+                placeholder="Search apps..."
+                aria-label="Search apps"
+                value={appSearch}
+                onChange={(event) => setAppSearch(event.target.value)}
+                className="bg-transparent border-none outline-none text-sm text-white w-full placeholder:text-white/55"
+              />
+              {appSearch && (
+                <button
+                  type="button"
+                  onClick={() => setAppSearch("")}
+                  aria-label="Clear search"
+                  className="text-white/70 hover:text-white ml-2"
+                >
+                  <FiX size={14} />
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex items-center justify-between mb-3 px-1">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
-              Applications
-            </h3>
-            <span className="text-[11px] text-white/45">
-              {apps.length} installed
-            </span>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-            {apps
-              .filter((app) =>
-                app.label
-                  .toLowerCase()
-                  .includes(appSearch.trim().toLowerCase()),
-              )
-              .map((app) => {
-                const isOpen = windows[app.id].isOpen;
-                const isActive = focusedWindow === app.id;
-                return (
-                  <button
-                    type="button"
-                    aria-label={`Open ${app.label}`}
-                    key={app.id}
-                    onClick={() => {
-                      openWindow(app.id);
-                      setShowMenu(false);
-                    }}
-                    className={clsx(
-                      "group relative min-w-0 flex flex-col items-center justify-center gap-2 p-3 rounded-xl cursor-pointer transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#E95420]",
-                      isActive
-                        ? "bg-white/15 ring-1 ring-[#E95420]/60"
-                        : "hover:bg-white/10",
-                    )}
-                  >
-                    <div
+          {/* Warm Paper Dot-Grid App Grid */}
+          <div
+            className="flex-1 overflow-y-auto p-5 pb-24 sm:pb-5"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(44, 0, 30, 0.045) 1px, transparent 1px)",
+              backgroundSize: "22px 22px",
+            }}
+          >
+            <div className="grid grid-cols-4 auto-rows-fr gap-3">
+              {apps
+                .filter((app) =>
+                  app.label
+                    .toLowerCase()
+                    .includes(appSearch.trim().toLowerCase()),
+                )
+                .map((app) => {
+                  const isOpen = windows[app.id].isOpen;
+                  const isActive = focusedWindow === app.id;
+                  return (
+                    <button
+                      type="button"
+                      aria-label={`Open ${app.label}`}
+                      key={app.id}
+                      onClick={() => {
+                        openWindow(app.id);
+                        setShowMenu(false);
+                      }}
                       className={clsx(
-                        "w-11 h-11 rounded-2xl flex items-center justify-center transition-colors shadow-sm",
+                        "group relative flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-2xl border p-2 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#E95420]",
                         isActive
-                          ? "bg-[#E95420] text-white"
-                          : "bg-white/10 text-[#ffb59a] group-hover:bg-[#E95420]/25 group-hover:text-white",
+                          ? "border-[#E95420]/50 bg-white shadow-md"
+                          : "border-[#e4ddd8] bg-white/75 hover:bg-white hover:border-[#cfc5bf]",
                       )}
                     >
-                      {app.icon}
-                    </div>
-                    <span className="text-xs font-medium text-white/85 group-hover:text-white break-words text-center leading-tight">
-                      {app.label}
-                    </span>
-                    {isOpen && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#E95420]"
-                      />
-                    )}
-                  </button>
-                );
-              })}
+                      <div
+                        className={clsx(
+                          "w-10 h-10 rounded-xl flex items-center justify-center transition-colors",
+                          isActive
+                            ? "bg-[#E95420] text-white"
+                            : "bg-[#f2ece7] text-[#2c001e] group-hover:bg-[#E95420] group-hover:text-white",
+                        )}
+                      >
+                        {app.icon}
+                      </div>
+                      <span className="max-w-full truncate text-[11px] font-semibold text-[#2c001e] text-center leading-tight">
+                        {app.label}
+                      </span>
+                      {isOpen && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#E95420]"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+            </div>
+
+            {apps.every(
+              (app) =>
+                !app.label
+                  .toLowerCase()
+                  .includes(appSearch.trim().toLowerCase()),
+            ) && (
+              <p className="py-8 text-center text-sm text-[#61525d]">
+                No apps found.
+              </p>
+            )}
           </div>
 
-          {apps.every(
-            (app) =>
-              !app.label.toLowerCase().includes(appSearch.trim().toLowerCase()),
-          ) && (
-            <p className="py-6 text-center text-sm text-white/60">
-              No apps found.
-            </p>
-          )}
-
-          <div className="mt-5 border-t border-white/10 flex items-center justify-between px-1 pt-4">
+          {/* Clean Footer (without Ubuntu Portfolio wording) */}
+          <div className="shrink-0 border-t border-[#e4ddd8] bg-[#f2eeea] flex items-center justify-between px-5 py-3">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-white/25 bg-[#E95420] shrink-0">
+              <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-[#2c001e]/15 bg-[#300a24] shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/me.jpeg"
@@ -383,17 +431,17 @@ export default function Taskbar() {
                 />
               </div>
               <div>
-                <p className="text-xs font-semibold text-white leading-tight">
+                <p className="text-xs font-bold text-[#2c001e] leading-tight">
                   Damindu De Silva
                 </p>
-                <p className="text-[11px] text-white/55">Ubuntu Portfolio</p>
+                <p className="text-[11px] text-[#61525d]">damindu.work</p>
               </div>
             </div>
             <button
               type="button"
               aria-label="Log out and show OS login"
               onClick={logout}
-              className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer text-white/70 hover:text-[#E95420] transition-colors"
+              className="w-8 h-8 rounded-full hover:bg-[#e4ddd8] flex items-center justify-center cursor-pointer text-[#61525d] hover:text-[#E95420] transition-colors"
               title="Lock / Log Out"
             >
               <svg

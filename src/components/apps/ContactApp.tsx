@@ -1,77 +1,193 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+} from "framer-motion";
 import Window from "../desktop/Window";
-import { FiMail, FiGithub, FiLinkedin, FiMapPin } from "react-icons/fi";
+import { useSystemContext, WALLPAPER_HERO } from "@/contexts/SystemContext";
+import {
+  FiArrowUpRight,
+  FiCheck,
+  FiCopy,
+  FiGithub,
+  FiGlobe,
+  FiLinkedin,
+  FiMail,
+  FiMapPin,
+} from "react-icons/fi";
 import { profile } from "@/data/profile";
 
 export default function ContactApp() {
+  const { wallpaperKey } = useSystemContext();
+  const theme = WALLPAPER_HERO[wallpaperKey] ?? WALLPAPER_HERO.ubuntuDefault;
+  const shouldReduceMotion = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+
+  const spotX = useMotionValue(50);
+  const spotY = useMotionValue(40);
+  const spotlight = useMotionTemplate`radial-gradient(460px circle at ${spotX}% ${spotY}%, ${theme.spotlightRgba}, transparent 70%)`;
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    spotX.set(((e.clientX - rect.left) / rect.width) * 100);
+    spotY.set(((e.clientY - rect.top) / rect.height) * 100);
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
+
+  const links = [
+    {
+      label: "GitHub",
+      value: "github.com/DaminduDeSilva",
+      href: profile.github,
+      icon: FiGithub,
+    },
+    {
+      label: "LinkedIn",
+      value: "linkedin.com/in/damindu-de-silva",
+      href: profile.linkedin,
+      icon: FiLinkedin,
+    },
+    {
+      label: "Website",
+      value: "damindu.work",
+      href: profile.website,
+      icon: FiGlobe,
+    },
+  ];
+
   return (
-    <Window id="contact" defaultSize={{ width: 900, height: 650 }}>
-      {/* Clean UI Container */}
-      <div className="bg-white h-full w-full flex flex-col items-center justify-center p-8 text-gray-800 relative overflow-hidden">
+    <Window id="contact" defaultSize={{ width: 900, height: 640 }}>
+      <div className="font-ubuntu relative flex h-full w-full flex-col overflow-y-auto overflow-x-hidden bg-[#f7f5f2] text-[#2c001e]">
+        {/* Deep wallpaper-synced hero header */}
+        <section
+          onPointerMove={handlePointerMove}
+          style={{ background: theme.heroGradient }}
+          className="relative shrink-0 overflow-hidden px-6 py-10 text-white sm:px-10 sm:py-12"
+        >
+          {!shouldReduceMotion && (
+            <motion.div
+              aria-hidden="true"
+              style={{ background: spotlight }}
+              className="pointer-events-none absolute inset-0"
+            />
+          )}
 
-        {/* Soft Background glow representing Ubuntu/light styling */}
-        <div className="absolute top-[-50%] right-[-20%] w-96 h-96 bg-[#E95420]/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-[-30%] left-[-10%] w-64 h-64 bg-[#77216F]/10 rounded-full blur-[80px] pointer-events-none" />
+          <div className="relative mx-auto max-w-4xl">
+            <p className="text-xs font-medium text-[#E95420] sm:text-sm">
+              Contact · {profile.name}
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              Get in Touch
+            </h1>
+            <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-white/80 sm:text-base">
+              Open to security engineering, DevOps, and software roles, or
+              collaborating on interesting systems projects.
+            </p>
+            <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-white/70">
+              <FiMapPin size={12} className="text-[#E95420]" />
+              <span>{profile.location}</span>
+            </p>
+          </div>
+        </section>
 
-        <h1 className="text-4xl font-bold mb-2 z-10 text-transparent bg-clip-text bg-gradient-to-r from-[#E95420] to-[#77216F]">Get in Touch</h1>
-        <p className="text-gray-600 mb-8 z-10 text-center max-w-sm">
-          Feel free to reach out for collaborations, opportunities, or just a quick hello.
-        </p>
+        {/* Warm paper editorial contact rows */}
+        <section
+          className="flex-1 px-6 py-8 sm:px-10 sm:py-10"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(44, 0, 30, 0.045) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        >
+          <div className="mx-auto max-w-4xl divide-y divide-[#e4ddd8] border-y border-[#e4ddd8]">
+            {/* Primary Email row with one-click copy */}
+            <div className="group flex flex-wrap items-center justify-between gap-4 py-5">
+              <a
+                href={`mailto:${profile.email}`}
+                className="flex min-w-0 items-center gap-4 focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              >
+                <FiMail size={20} className="shrink-0 text-[#E95420]" />
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[#61525d]">Email</p>
+                  <p className="truncate text-lg font-bold text-[#2c001e] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#b3441d]">
+                    {profile.email}
+                  </p>
+                </div>
+              </a>
 
-        <div className="z-10 grid gap-4 w-full max-w-md">
-          {/* Email */}
-          <a
-            href={`mailto:${profile.email}`}
-            className="flex items-center p-4 bg-gray-50 border border-gray-200 rounded-xl hover:border-[#E95420]/50 hover:bg-[#fff3ef] transition-all group shrink-0 shadow-sm"
-          >
-            <div className="w-12 h-12 bg-[#E95420]/10 text-[#E95420] rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
-              <FiMail size={24} />
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#cfc5bf] bg-[#f7f5f2] px-3.5 py-1.5 text-xs font-semibold text-[#2c001e] transition-colors hover:border-[#2c001e] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                >
+                  {copied ? (
+                    <>
+                      <FiCheck size={13} className="text-emerald-600" />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <FiCopy size={13} />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#E95420] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#cb4213] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                >
+                  <span>Send mail</span>
+                  <FiArrowUpRight size={13} />
+                </a>
+              </div>
             </div>
-            <div>
-              <p className="font-bold text-lg text-gray-900">Email</p>
-              <p className="text-[#E95420] font-medium transition-colors">{profile.email}</p>
-            </div>
-          </a>
 
-          {/* GitHub */}
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center p-4 bg-gray-50 border border-gray-200 rounded-xl hover:border-[#E95420]/50 hover:bg-[#fff3ef] transition-all group shrink-0 shadow-sm"
-          >
-            <div className="w-12 h-12 bg-[#E95420]/10 text-[#E95420] rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
-              <FiGithub size={24} />
-            </div>
-            <div>
-              <p className="font-bold text-lg text-gray-900">GitHub</p>
-              <p className="text-gray-600 group-hover:text-[#E95420] font-medium transition-colors">github.com/DaminduDeSilva</p>
-            </div>
-          </a>
-
-          {/* LinkedIn (Placeholder) */}
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center p-4 bg-gray-50 border border-gray-200 rounded-xl hover:border-[#E95420]/50 hover:bg-[#fff3ef] transition-all group shrink-0 shadow-sm"
-          >
-            <div className="w-12 h-12 bg-[#E95420]/10 text-[#E95420] rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
-              <FiLinkedin size={24} />
-            </div>
-            <div>
-              <p className="font-bold text-lg text-gray-900">LinkedIn</p>
-              <p className="text-[#E95420] font-medium transition-colors">Connect with me</p>
-            </div>
-          </a>
-        </div>
-
-        {/* Small location bit */}
-        <div className="mt-8 flex items-center text-gray-500 z-10 text-sm font-medium">
-          <FiMapPin className="mr-2" /> {profile.location}
-        </div>
+            {/* Social / web rows */}
+            {links.map(({ label, value, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              >
+                <div className="flex min-w-0 items-center gap-4">
+                  <Icon size={20} className="shrink-0 text-[#E95420]" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-[#61525d]">
+                      {label}
+                    </p>
+                    <p className="truncate text-lg font-bold text-[#2c001e] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#b3441d]">
+                      {value}
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#b3441d] opacity-80 transition-opacity group-hover:opacity-100">
+                  <span>Open</span>
+                  <FiArrowUpRight
+                    size={14}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
     </Window>
   );

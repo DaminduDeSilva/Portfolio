@@ -2,8 +2,8 @@
 
 import { useWindowContext } from "@/contexts/WindowContext";
 import { BsFiletypePdf } from "react-icons/bs";
-import { FiPackage, FiFileText } from "react-icons/fi";
-import { FcFolder, FcApproval } from "react-icons/fc";
+import { FiUser, FiFileText, FiMail, FiLayers } from "react-icons/fi";
+import { FcApproval, FcFolder } from "react-icons/fc";
 
 export default function DesktopIcons() {
   const { openWindow } = useWindowContext();
@@ -16,8 +16,8 @@ export default function DesktopIcons() {
     },
     {
       id: "about_me",
-      label: "About_me.deb",
-      icon: <FiPackage size={34} className="text-[#E95420]" />,
+      label: "About_me.html",
+      icon: <FiUser size={34} className="text-[#E95420]" />,
     },
     {
       id: "skills",
@@ -26,22 +26,34 @@ export default function DesktopIcons() {
     },
     {
       id: "projects",
-      label: "Projects",
-      icon: <FcFolder size={38} className="drop-shadow-sm" />,
+      label: "Projects.html",
+      icon: <FiLayers size={34} className="text-[#E95420]" />,
     },
     {
       id: "achievements",
       label: "Achievements",
       icon: <FcApproval size={38} className="drop-shadow-sm" />,
     },
+    {
+      id: "contact",
+      label: "Contact",
+      icon: <FiMail size={34} className="text-[#E95420]" />,
+    },
+    {
+      id: "files",
+      label: "Files",
+      icon: <FcFolder size={38} className="drop-shadow-sm" />,
+    },
   ];
 
   const openIcon = (id: string) => {
     if (id === "about_me") openWindow("about");
     if (id === "resume") openWindow("resume");
-    if (id === "projects") openWindow("projects", { initialPath: "/Projects" });
+    if (id === "projects") openWindow("showcase");
     if (id === "achievements") openWindow("projects", { initialPath: "/Desktop/Achievements" });
     if (id === "skills") openWindow("skills");
+    if (id === "contact") openWindow("contact");
+    if (id === "files") openWindow("projects", { initialPath: "/" });
   };
 
   return (

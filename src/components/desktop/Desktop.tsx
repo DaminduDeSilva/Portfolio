@@ -16,6 +16,7 @@ import AboutApp from "../apps/AboutApp";
 import ResumeApp from "../apps/ResumeApp";
 import ContactApp from "../apps/ContactApp";
 import SkillsApp from "../apps/SkillsApp";
+import ProjectsApp from "../apps/ProjectsApp";
 import ImageViewerApp from "../apps/ImageViewerApp";
 import MarkdownViewerApp from "../apps/MarkdownViewerApp";
 import UbuntuCyberWallpaper from "../3d/UbuntuCyberWallpaper";
@@ -57,6 +58,7 @@ export default function Desktop() {
           <ResumeApp />
           <ContactApp />
           <SkillsApp />
+          <ProjectsApp />
           <ImageViewerApp />
           <MarkdownViewerApp />
         </div>

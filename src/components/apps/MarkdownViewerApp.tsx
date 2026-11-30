@@ -1,46 +1,73 @@
 "use client";
+
 import React from "react";
 import Window from "../desktop/Window";
 import { useWindowContext } from "@/contexts/WindowContext";
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import { useSystemContext, WALLPAPER_HERO } from "@/contexts/SystemContext";
+import { FiFileText } from "react-icons/fi";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export default function MarkdownViewerApp() {
   const { windows } = useWindowContext();
+  const { wallpaperKey } = useSystemContext();
+  const heroTheme = WALLPAPER_HERO[wallpaperKey] ?? WALLPAPER_HERO.ubuntuDefault;
   const params = windows.markdownviewer?.params;
   const content = params?.content;
   const name = params?.name || "Document Preview";
-  
+
   if (!windows.markdownviewer?.isOpen) return null;
 
   return (
-    <Window id="markdownviewer" defaultSize={{ width: 800, height: 600 }}>
-      <div className="h-full w-full bg-[#1e1e1e] flex flex-col text-gray-200">
-        {/* Toolbar */}
-        <div className="h-12 border-b border-gray-700 flex items-center justify-between px-4 bg-[#323639] z-10 shrink-0">
-          <div className="text-sm font-medium text-gray-200 truncate">{name}</div>
-        </div>
-        
-        {/* Document Container */}
-        <div className="flex-1 w-full overflow-auto p-8 
-          [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:mb-6 [&>h1]:text-[#E95420]
-          [&>h2]:text-2xl [&>h2]:font-semibold [&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:text-white
-          [&>h3]:text-xl [&>h3]:font-medium [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:text-white
-          [&>p]:mb-4 [&>p]:leading-relaxed [&>p]:text-gray-300
-          [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-2 [&>ul>li]:text-gray-300
-          [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-2 [&>ol>li]:text-gray-300
-          [&>a]:text-blue-400 [&>a]:underline [&>a:hover]:text-blue-300
-          [&>pre]:bg-black/50 [&>pre]:p-4 [&>pre]:rounded-md [&>pre]:overflow-x-auto [&>pre]:mb-6
-          [&>code]:bg-black/50 [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-green-300
-          [&>blockquote]:border-l-4 [&>blockquote]:border-[#E95420] [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-gray-400
-        ">
-          {content ? (
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-              {content}
-            </ReactMarkdown>
-          ) : (
-            <div className="text-gray-500 text-center mt-10">No content provided.</div>
-          )}
+    <Window id="markdownviewer" defaultSize={{ width: 840, height: 620 }}>
+      <div className="font-ubuntu h-full w-full bg-[#f7f5f2] flex flex-col text-[#2c001e]">
+        {/* Wallpaper-Synced Toolbar */}
+        <header
+          style={{ background: heroTheme.heroGradient }}
+          className="h-12 border-b border-white/10 flex items-center justify-between px-5 text-white z-10 shrink-0"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <FiFileText size={16} className="shrink-0 text-[#E95420]" />
+            <span className="text-sm font-semibold truncate">{name}</span>
+          </div>
+          <span className="hidden sm:inline text-[11px] font-medium text-white/60">
+            Document
+          </span>
+        </header>
+
+        {/* Warm Paper Editorial Document */}
+        <div
+          className="flex-1 w-full overflow-auto px-6 py-8 sm:px-12 sm:py-10"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(44, 0, 30, 0.045) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        >
+          <article
+            className="mx-auto max-w-3xl text-[#4b4248] leading-relaxed
+            [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:tracking-tight [&>h1]:mb-5 [&>h1]:pb-3 [&>h1]:border-b [&>h1]:border-[#e4ddd8] [&>h1]:text-[#2c001e]
+            [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:tracking-tight [&>h2]:mt-8 [&>h2]:mb-3 [&>h2]:text-[#2c001e]
+            [&>h3]:text-xl [&>h3]:font-bold [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:pb-2 [&>h3]:border-b [&>h3]:border-[#e4ddd8] [&>h3]:text-[#2c001e]
+            [&>p]:mb-4 [&>p]:leading-relaxed
+            [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-5 [&>ul>li]:mb-2 [&>ul>li]:marker:text-[#E95420]
+            [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-5 [&>ol>li]:mb-2 [&>ol>li]:marker:text-[#E95420]
+            [&>a]:font-semibold [&>a]:text-[#b3441d] [&>a]:underline [&>a]:underline-offset-2 [&>a:hover]:text-[#E95420]
+            [&>pre]:bg-[#300a24] [&>pre]:text-white/90 [&>pre]:p-4 [&>pre]:rounded-xl [&>pre]:overflow-x-auto [&>pre]:mb-6 [&>pre]:text-sm
+            [&>code]:bg-[#ebe4df] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-[#a94a25] [&>code]:text-sm
+            [&>blockquote]:border-l-2 [&>blockquote]:border-[#E95420] [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-[#61525d] [&>blockquote]:my-5
+          "
+          >
+            {content ? (
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {content}
+              </ReactMarkdown>
+            ) : (
+              <div className="text-[#61525d] text-center mt-12 text-sm">
+                No content provided.
+              </div>
+            )}
+          </article>
         </div>
       </div>
     </Window>

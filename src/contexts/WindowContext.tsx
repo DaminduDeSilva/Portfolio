@@ -7,6 +7,7 @@ export type AppId =
   | "resume"
   | "about"
   | "projects"
+  | "showcase"
   | "skills"
   | "contact"
   | "settings"
@@ -55,7 +56,7 @@ const defaultWindows: Record<AppId, WindowData> = {
   },
   about: {
     id: "about",
-    title: "About_me.deb Installation",
+    title: "About_me.html — Damindu De Silva",
     isOpen: true,
     isMinimized: false,
     zIndex: 20,
@@ -63,6 +64,13 @@ const defaultWindows: Record<AppId, WindowData> = {
   projects: {
     id: "projects",
     title: "File Explorer",
+    isOpen: false,
+    isMinimized: false,
+    zIndex: 10,
+  },
+  showcase: {
+    id: "showcase",
+    title: "Projects.html — Selected Work",
     isOpen: false,
     isMinimized: false,
     zIndex: 10,

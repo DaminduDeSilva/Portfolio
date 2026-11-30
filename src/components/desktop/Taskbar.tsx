@@ -2,13 +2,12 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useWindowContext, AppId } from "@/contexts/WindowContext";
-import { useSystemContext } from "@/contexts/SystemContext";
+import { useSystemContext, WALLPAPER_CHROME } from "@/contexts/SystemContext";
 import {
   FiWifi,
   FiBattery,
   FiVolume2,
   FiUser,
-  FiPackage,
   FiFileText,
   FiImage,
   FiSettings,
@@ -20,7 +19,8 @@ import { clsx } from "clsx";
 const apps: { id: AppId; icon: React.ReactElement; label: string }[] = [
   { id: "resume", icon: <BsFiletypePdf size={15} />, label: "Resume" },
   { id: "terminal", icon: <FaTerminal size={15} />, label: "Terminal" },
-  { id: "about", icon: <FiPackage size={15} />, label: "About_me.deb" },
+  { id: "about", icon: <FiUser size={15} />, label: "About_me.html" },
+  { id: "showcase", icon: <FiFileText size={15} />, label: "Projects.html" },
   { id: "projects", icon: <BsFolder2Open size={15} />, label: "Files" },
   { id: "skills", icon: <FiFileText size={15} />, label: "technologies.html" },
   { id: "contact", icon: <FaEnvelope size={15} />, label: "Contact" },
@@ -29,7 +29,8 @@ const apps: { id: AppId; icon: React.ReactElement; label: string }[] = [
 
 export default function Taskbar() {
   const { openWindow, windows, focusedWindow } = useWindowContext();
-  const { logout } = useSystemContext();
+  const { logout, wallpaperKey } = useSystemContext();
+  const chrome = WALLPAPER_CHROME[wallpaperKey] ?? WALLPAPER_CHROME.ubuntuDefault;
   const [time, setTime] = useState("");
   const [date, setDate] = useState("");
   const [showMenu, setShowMenu] = useState(false);
@@ -69,7 +70,13 @@ export default function Taskbar() {
 
   return (
     <>
-      <div className="h-14 w-full bg-[#2c001e]/85 backdrop-blur-xl border-t border-[#E95420]/25 flex flex-row items-center px-2 sm:px-4 z-50 text-white relative select-none">
+      <div
+        style={{
+          backgroundColor: chrome.barBg,
+          borderColor: chrome.edgeBorder,
+        }}
+        className="h-14 w-full backdrop-blur-xl border-t flex flex-row items-center px-2 sm:px-4 z-50 text-white relative select-none transition-colors duration-300"
+      >
         {/* Left side: empty so we can properly center the middle section */}
         <div className="hidden sm:flex flex-[1] items-center justify-start"></div>
 
@@ -212,10 +219,14 @@ export default function Taskbar() {
       {showMenu && (
         <div
           ref={menuRef}
-          className="absolute bottom-16 left-1/2 -translate-x-1/2 w-[min(520px,calc(100vw-24px))] max-h-[calc(100dvh-80px)] overflow-y-auto bg-[#2c001e]/95 backdrop-blur-2xl border border-[#E95420]/30 rounded-xl shadow-2xl flex flex-col p-4 sm:p-6 z-40 text-white"
+          style={{
+            backgroundColor: chrome.menuBg,
+            borderColor: chrome.edgeBorder,
+          }}
+          className="font-ubuntu absolute bottom-16 left-1/2 -translate-x-1/2 w-[min(520px,calc(100vw-24px))] max-h-[calc(100dvh-80px)] overflow-y-auto backdrop-blur-2xl border ring-1 ring-white/15 rounded-2xl shadow-[0_28px_80px_-12px_rgba(0,0,0,0.85)] flex flex-col p-5 sm:p-6 z-40 text-white transition-colors duration-300"
         >
-          <div className="w-full h-11 bg-black/25 rounded-md border border-[#E95420]/25 flex items-center px-4 mb-6 shadow-inner">
-            <BsSearch size={14} className="text-gray-400 mr-2" />
+          <div className="w-full h-11 bg-white/10 rounded-full border border-white/15 focus-within:border-[#E95420] flex items-center px-4 mb-6 transition-colors">
+            <BsSearch size={14} className="text-white/60 mr-2.5 shrink-0" />
             <input
               autoFocus
               type="text"
@@ -223,48 +234,101 @@ export default function Taskbar() {
               aria-label="Search apps"
               value={appSearch}
               onChange={(event) => setAppSearch(event.target.value)}
-              className="bg-transparent border-none outline-none text-sm text-gray-200 w-full placeholder:text-gray-400"
+              className="bg-transparent border-none outline-none text-sm text-white w-full placeholder:text-white/50"
             />
           </div>
 
-          <h3 className="text-sm font-semibold mb-4 px-2 text-gray-100">
-            Pinned
-          </h3>
-          <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
-            {apps.filter((app) => app.label.toLowerCase().includes(appSearch.trim().toLowerCase())).map((app) => (
-              <button
-                type="button"
-                aria-label={`Open ${app.label}`}
-                key={app.id}
-                onClick={() => {
-                  openWindow(app.id);
-                  setShowMenu(false);
-                }}
-                className="min-w-0 flex flex-col items-center justify-center space-y-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-[#E95420]"
-              >
-                <div className="w-11 h-11 bg-white/10 text-[#ffb59a] rounded-md flex items-center justify-center shadow-lg border border-[#E95420]/25">
-                  {app.icon}
-                </div>
-                <span className="text-xs text-gray-300 break-words text-center">{app.label}</span>
-              </button>
-            ))}
+          <div className="flex items-center justify-between mb-3 px-1">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              Applications
+            </h3>
+            <span className="text-[11px] text-white/45">
+              {apps.length} installed
+            </span>
           </div>
 
-          {apps.every((app) => !app.label.toLowerCase().includes(appSearch.trim().toLowerCase())) && <p className="text-sm text-gray-300">No apps found.</p>}
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+            {apps
+              .filter((app) =>
+                app.label
+                  .toLowerCase()
+                  .includes(appSearch.trim().toLowerCase()),
+              )
+              .map((app) => {
+                const isOpen = windows[app.id].isOpen;
+                const isActive = focusedWindow === app.id;
+                return (
+                  <button
+                    type="button"
+                    aria-label={`Open ${app.label}`}
+                    key={app.id}
+                    onClick={() => {
+                      openWindow(app.id);
+                      setShowMenu(false);
+                    }}
+                    className={clsx(
+                      "group relative min-w-0 flex flex-col items-center justify-center gap-2 p-3 rounded-xl cursor-pointer transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                      isActive
+                        ? "bg-white/15 ring-1 ring-[#E95420]/60"
+                        : "hover:bg-white/10",
+                    )}
+                  >
+                    <div
+                      className={clsx(
+                        "w-11 h-11 rounded-2xl flex items-center justify-center transition-colors shadow-sm",
+                        isActive
+                          ? "bg-[#E95420] text-white"
+                          : "bg-white/10 text-[#ffb59a] group-hover:bg-[#E95420]/25 group-hover:text-white",
+                      )}
+                    >
+                      {app.icon}
+                    </div>
+                    <span className="text-xs font-medium text-white/85 group-hover:text-white break-words text-center leading-tight">
+                      {app.label}
+                    </span>
+                    {isOpen && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#E95420]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+          </div>
 
-          <div className="mt-6 h-16 border-t border-white/10 flex items-center justify-between px-2 pt-4">
+          {apps.every(
+            (app) =>
+              !app.label.toLowerCase().includes(appSearch.trim().toLowerCase()),
+          ) && (
+            <p className="py-6 text-center text-sm text-white/60">
+              No apps found.
+            </p>
+          )}
+
+          <div className="mt-5 border-t border-white/10 flex items-center justify-between px-1 pt-4">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gradient-to-tr from-[#E95420] to-[#77216F] rounded-full flex items-center justify-center shadow-inner">
-                <FiUser size={16} />
+              <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-white/25 bg-[#E95420] shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/me.jpeg"
+                  alt="Damindu De Silva"
+                  className="w-full h-full object-cover object-[50%_5%]"
+                />
               </div>
-              <span className="text-sm text-gray-200">Guest User</span>
+              <div>
+                <p className="text-xs font-semibold text-white leading-tight">
+                  Damindu De Silva
+                </p>
+                <p className="text-[11px] text-white/55">Ubuntu Portfolio</p>
+              </div>
             </div>
             <button
               type="button"
               aria-label="Log out and show OS login"
               onClick={logout}
-              className="w-8 h-8 rounded hover:bg-white/10 flex items-center justify-center cursor-pointer text-gray-300 hover:text-red-400 transition-colors"
-              title="Log Out"
+              className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer text-white/70 hover:text-[#E95420] transition-colors"
+              title="Lock / Log Out"
             >
               <svg
                 width="16"

@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useWindowContext, AppId } from "@/contexts/WindowContext";
+import { useSystemContext, WALLPAPER_CHROME } from "@/contexts/SystemContext";
 import { FiX, FiMinus, FiSquare } from "react-icons/fi";
 import { clsx } from "clsx";
 
@@ -21,15 +22,38 @@ export default function Window({
   defaultSize = { width: 700, height: 500 },
   defaultMaximized = false,
 }: WindowProps) {
-  const { windows, closeWindow, minimizeWindow, focusWindow } =
-    useWindowContext();
+  const {
+    windows,
+    closeWindow,
+    minimizeWindow,
+    focusWindow,
+    focusedWindow,
+  } = useWindowContext();
+  const { wallpaperKey } = useSystemContext();
+  const chrome = WALLPAPER_CHROME[wallpaperKey] ?? WALLPAPER_CHROME.ubuntuDefault;
   const windowData = windows[id];
   const windowRef = useRef<HTMLDivElement>(null);
 
   const [isMaximized, setIsMaximized] = useState(defaultMaximized);
   const [mounted, setMounted] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [snapZone, setSnapZone] = useState<"top" | "left" | "right" | null>(null);
   const sizeRef = useRef<{ width: string; height: string } | null>(null);
+
+  // Close focused window on Escape (unless typing in an input/textarea/select)
+  useEffect(() => {
+    if (!windowData.isOpen || windowData.isMinimized || focusedWindow !== id) {
+      return;
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const tag = (document.activeElement?.tagName ?? "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      closeWindow(id);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [windowData.isOpen, windowData.isMinimized, focusedWindow, id, closeWindow]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -121,7 +145,23 @@ export default function Window({
     const width = windowRef.current.offsetWidth;
     const height = windowRef.current.offsetHeight;
 
+    const desktopRect = desktop.getBoundingClientRect();
+    let activeSnap: "top" | "left" | "right" | null = null;
+
     const onPointerMove = (moveEvent: PointerEvent) => {
+      const relX = moveEvent.clientX - desktopRect.left;
+      const relY = moveEvent.clientY - desktopRect.top;
+
+      let nextSnap: "top" | "left" | "right" | null = null;
+      if (relY <= 14) nextSnap = "top";
+      else if (relX <= 14) nextSnap = "left";
+      else if (relX >= desktopRect.width - 14) nextSnap = "right";
+
+      if (nextSnap !== activeSnap) {
+        activeSnap = nextSnap;
+        setSnapZone(nextSnap);
+      }
+
       setPosition({
         x: Math.max(0, Math.min(startLeft + moveEvent.clientX - startX, desktop.clientWidth - width)),
         y: Math.max(0, Math.min(startTop + moveEvent.clientY - startY, desktop.clientHeight - height)),
@@ -130,6 +170,25 @@ export default function Window({
     const onPointerUp = () => {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
+      if (activeSnap === "top") {
+        if (!isMaximized && windowRef.current) {
+          sizeRef.current = {
+            width: windowRef.current.style.width || `${defaultSize.width}px`,
+            height: windowRef.current.style.height || `${defaultSize.height}px`,
+          };
+        }
+        setIsMaximized(true);
+      } else if (activeSnap === "left" || activeSnap === "right") {
+        const halfW = Math.floor(desktop.clientWidth / 2);
+        const fullH = desktop.clientHeight;
+        if (windowRef.current) {
+          windowRef.current.style.width = `${halfW}px`;
+          windowRef.current.style.height = `${fullH}px`;
+          sizeRef.current = { width: `${halfW}px`, height: `${fullH}px` };
+        }
+        setPosition({ x: activeSnap === "left" ? 0 : halfW, y: 0 });
+      }
+      setSnapZone(null);
     };
 
     window.addEventListener("pointermove", onPointerMove);
@@ -178,20 +237,34 @@ export default function Window({
   if (!windowData.isOpen || !mounted) return null;
 
   return (
-    <motion.div
-      role="dialog"
-      aria-label={windowData.title}
-      aria-hidden={windowData.isMinimized}
-      inert={windowData.isMinimized}
-      ref={windowRef}
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{
-        opacity: windowData.isMinimized ? 0 : 1,
-        scale: windowData.isMinimized ? 0.95 : 1,
-        pointerEvents: windowData.isMinimized ? "none" : "auto",
-      }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+    <>
+      {snapZone && (
+        <div
+          aria-hidden="true"
+          style={{ zIndex: windowData.zIndex - 1 }}
+          className={clsx(
+            "pointer-events-none fixed rounded-xl border-2 border-[#E95420]/70 bg-[#E95420]/15 backdrop-blur-xs transition-all duration-150",
+            snapZone === "top" && "inset-2",
+            snapZone === "left" && "top-2 bottom-2 left-2 right-1/2",
+            snapZone === "right" && "top-2 bottom-2 left-1/2 right-2"
+          )}
+        />
+      )}
+      <motion.div
+        role="dialog"
+        aria-label={windowData.title}
+        aria-hidden={windowData.isMinimized}
+        inert={windowData.isMinimized}
+        ref={windowRef}
+        initial={{ opacity: 0, scale: 0.96, y: 10 }}
+        animate={{
+          opacity: windowData.isMinimized ? 0 : 1,
+          scale: windowData.isMinimized ? 0.92 : 1,
+          y: windowData.isMinimized ? 24 : 0,
+          pointerEvents: windowData.isMinimized ? "none" : "auto",
+        }}
+        exit={{ opacity: 0, scale: 0.96, y: 10 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
       onPointerDown={() => focusWindow(id)}
       style={{
         position: "absolute",
@@ -200,16 +273,22 @@ export default function Window({
         maxWidth: "100%",
         maxHeight: "100%",
         zIndex: windowData.zIndex,
+        backgroundColor: chrome.barBg,
+        borderColor: chrome.edgeBorder,
       }}
       className={clsx(
-        "shadow-2xl flex flex-col bg-[#2c001e]/90 border border-[#E95420]/25 overflow-hidden",
-        "backdrop-blur-xl min-w-[300px] min-h-[200px]",
+        "flex flex-col overflow-hidden backdrop-blur-xl min-w-[300px] min-h-[200px]",
+        "border ring-1 ring-white/15 shadow-[0_28px_80px_-12px_rgba(0,0,0,0.85)] transition-colors duration-300",
         isMaximized ? "rounded-none" : "rounded-xl",
       )}
     >
       {/* Title Bar - Drag Handle */}
       <div
-        className="relative h-10 w-full flex items-center justify-end px-3 cursor-grab active:cursor-grabbing select-none text-white shrink-0 border-b border-[#E95420]/20 bg-[#3a0f2c]/80"
+        style={{
+          backgroundColor: chrome.titleBarBg,
+          borderColor: chrome.edgeBorder,
+        }}
+        className="relative h-10 w-full flex items-center justify-end px-3 cursor-grab active:cursor-grabbing select-none text-white shrink-0 border-b transition-colors duration-300"
         onPointerDown={(e) => {
           focusWindow(id);
           startDrag(e);
@@ -306,6 +385,7 @@ export default function Window({
           </svg>
         </div>
       )}
-    </motion.div>
+      </motion.div>
+    </>
   );
 }

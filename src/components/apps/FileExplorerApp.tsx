@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Window from "../desktop/Window";
 import { useWindowContext } from "@/contexts/WindowContext";
+import { useSystemContext, WALLPAPER_HERO } from "@/contexts/SystemContext";
 import {
   FiFolder,
   FiFileText,
@@ -12,8 +13,10 @@ import {
   FiSearch,
   FiClock,
   FiX,
-  FiPackage,
+  FiUser,
   FiMenu,
+  FiLayers,
+  FiMail,
 } from "react-icons/fi";
 import { BsFiletypePdf } from "react-icons/bs";
 import {
@@ -97,13 +100,13 @@ const VFS: Record<string, FileNode[]> = {
     },
     {
       type: "file",
-      name: "About_me.deb",
+      name: "About_me.html",
       path: "/Desktop",
       content:
-        "### Ubuntu Package: About Me\n\nThis is a simulated installer for my professional profile app.",
-      size: "450 KB",
+        "### About Me\n\nInteractive web profile showcasing my background, experience, projects, and awards.",
+      size: "18 KB",
       date: "Recent",
-      icon: <FiPackage size={44} className="text-[#E95420] mb-2" />,
+      icon: <FiUser size={44} className="text-[#E95420] mb-2" />,
     },
     {
       type: "file",
@@ -113,11 +116,21 @@ const VFS: Record<string, FileNode[]> = {
         "### Technologies\n\nOpen the Skills app to browse my technical experience.",
       size: "12 KB",
       date: "Recent",
-      icon: <FiFileText size={44} className="text-cyan-500 mb-2" />,
+      icon: <FiFileText size={44} className="text-[#E95420] mb-2" />,
     },
     {
       type: "file",
-      name: "Damindu_De_Silva_CV.pdf",
+      name: "Projects.html",
+      path: "/Desktop",
+      content:
+        "### Projects Showcase\n\nInteractive showcase of my cybersecurity, DevOps, and full-stack builds.",
+      size: "24 KB",
+      date: "Recent",
+      icon: <FiLayers size={44} className="text-[#E95420] mb-2" />,
+    },
+    {
+      type: "file",
+      name: "Resume.pdf",
       path: "/Desktop",
       content:
         "### Damindu De Silva — CV\n\nCybersecurity, DevOps, and backend development. Open this file to view the PDF.",
@@ -127,10 +140,14 @@ const VFS: Record<string, FileNode[]> = {
       icon: <BsFiletypePdf size={44} className="text-red-500 mb-2" />,
     },
     {
-      type: "folder",
-      name: "Projects",
-      path: "/Projects",
-      icon: <FcFolder size={44} className="drop-shadow mb-2" />,
+      type: "file",
+      name: "Contact",
+      path: "/Desktop",
+      content:
+        "### Contact\n\nEmail, GitHub, LinkedIn, and website links.",
+      size: "4 KB",
+      date: "Recent",
+      icon: <FiMail size={44} className="text-[#E95420] mb-2" />,
     },
   ],
   "/Documents": [
@@ -237,13 +254,13 @@ const VFS: Record<string, FileNode[]> = {
   "/Downloads": [
     {
       type: "file",
-      name: "About_me.deb",
+      name: "About_me.html",
       path: "/Downloads",
       content:
-        "### Ubuntu Package: About Me\n\nThis is a simulated installer for my professional profile app.",
-      size: "450 KB",
+        "### About Me\n\nInteractive web profile showcasing my background, experience, projects, and awards.",
+      size: "18 KB",
       date: "Recent",
-      icon: <FiPackage size={44} className="text-[#E95420] mb-2" />,
+      icon: <FiUser size={44} className="text-[#E95420] mb-2" />,
     },
     {
       type: "file",
@@ -260,6 +277,9 @@ const VFS: Record<string, FileNode[]> = {
 
 export default function FileExplorerApp() {
   const { windows, openWindow } = useWindowContext();
+  const { wallpaperKey } = useSystemContext();
+  const heroTheme = WALLPAPER_HERO[wallpaperKey] ?? WALLPAPER_HERO.ubuntuDefault;
+  const sidebarBg = heroTheme.heroBg;
   const [currentPath, setCurrentPath] = useState<string>("/");
   const [selectedFile, setSelectedFile] = useState<FileNode | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -286,12 +306,19 @@ export default function FileExplorerApp() {
       openWindow("markdownviewer", { content: `${item.content || "Empty file"}${source}`, name: item.name });
     } else if (/\.(png|jpe?g|gif|webp)$/i.test(item.name) && item.link) {
       openWindow("imageviewer", { link: item.link, name: item.name });
-    } else if (item.name === "Damindu_De_Silva_CV.pdf") {
+    } else if (
+      item.name === "Damindu_De_Silva_CV.pdf" ||
+      item.name === "Resume.pdf"
+    ) {
       openWindow("resume");
-    } else if (item.name === "About_me.deb") {
+    } else if (item.name === "About_me.html") {
       openWindow("about");
     } else if (item.name === "technologies.html") {
       openWindow("skills");
+    } else if (item.name === "Projects.html") {
+      openWindow("showcase");
+    } else if (item.name === "Contact") {
+      openWindow("contact");
     } else if (item.link) {
       openWindow("markdownviewer", { content: `${item.content || ""}\n\n[View document or source](${item.link})`, name: item.name });
     } else {
@@ -345,35 +372,62 @@ export default function FileExplorerApp() {
 
   return (
     <Window id="projects" defaultSize={{ width: 1000, height: 700 }}>
-      <div className="bg-[#f3f6fb] h-full w-full flex text-[#1f2937] font-sans">
-        {/* Sidebar */}
-        <aside className="hidden md:flex w-52 bg-[#eef2f9] border-r border-[#d5ddeb] py-4 flex-col">
-          <div className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+      <div className="font-ubuntu bg-[#f7f5f2] h-full w-full flex text-[#2c001e]">
+        {/* Wallpaper-synced Dark Sidebar */}
+        <aside
+          style={{ backgroundColor: sidebarBg }}
+          className="hidden md:flex w-56 text-white py-5 flex-col shrink-0 transition-colors duration-300"
+        >
+          <div className="px-4 py-1.5 text-[11px] font-semibold text-white/50 uppercase tracking-wider mb-1">
             Quick Access
           </div>
-          <div className="space-y-1 px-2">
+          <div className="space-y-1 px-2.5">
             {[
               { label: "Home", path: "/", icon: FiHome },
               { label: "Desktop", path: "/Desktop", icon: FiFolder },
               { label: "Documents", path: "/Documents", icon: FiHardDrive },
               { label: "Recent", path: "recent", icon: FiClock },
             ].map(({ label, path, icon: Icon }) => (
-              <button key={path} type="button" onClick={() => openPath(path)} aria-current={currentPath === path ? "page" : undefined} className={clsx("w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]", currentPath === path ? "bg-[#E95420] text-white shadow-sm" : "text-slate-700 hover:bg-white")}>
-                <Icon aria-hidden="true" /> <span>{label}</span>
+              <button
+                key={path}
+                type="button"
+                onClick={() => openPath(path)}
+                aria-current={currentPath === path ? "page" : undefined}
+                className={clsx(
+                  "w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                  currentPath === path
+                    ? "bg-[#E95420] text-white font-semibold shadow-sm"
+                    : "text-white/75 hover:bg-white/10 hover:text-white",
+                )}
+              >
+                <Icon aria-hidden="true" className="shrink-0" />{" "}
+                <span>{label}</span>
               </button>
             ))}
           </div>
 
-          <div className="mt-6 px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+          <div className="mt-7 px-4 py-1.5 text-[11px] font-semibold text-white/50 uppercase tracking-wider mb-1">
             Internal Systems
           </div>
-          <div className="space-y-1 px-2">
+          <div className="space-y-1 px-2.5">
             {[
               { label: "Security Hub", path: "/Projects/Cyber_Security" },
               { label: "Binaries", path: "/Downloads" },
             ].map(({ label, path }) => (
-              <button key={path} type="button" onClick={() => openPath(path)} aria-current={currentPath === path ? "page" : undefined} className={clsx("w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]", currentPath === path ? "bg-[#E95420] text-white shadow-sm" : "text-slate-700 hover:bg-white")}>
-                <FiChevronRight aria-hidden="true" /> <span>{label}</span>
+              <button
+                key={path}
+                type="button"
+                onClick={() => openPath(path)}
+                aria-current={currentPath === path ? "page" : undefined}
+                className={clsx(
+                  "w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                  currentPath === path
+                    ? "bg-[#E95420] text-white font-semibold shadow-sm"
+                    : "text-white/75 hover:bg-white/10 hover:text-white",
+                )}
+              >
+                <FiChevronRight aria-hidden="true" className="shrink-0" />{" "}
+                <span>{label}</span>
               </button>
             ))}
           </div>
@@ -382,23 +436,30 @@ export default function FileExplorerApp() {
         {/* Main Area */}
         <main className="flex-1 flex flex-col min-w-0">
           {/* Toolbar */}
-          <header className="h-12 bg-white flex items-center px-4 border-b border-[#d5ddeb] space-x-2 shrink-0">
-            <button type="button" className="md:hidden rounded p-2 text-slate-700" aria-label="Browse locations" aria-expanded={showMobileLocations} onClick={() => setShowMobileLocations(!showMobileLocations)}><FiMenu /></button>
-            <nav className="flex items-center space-x-1">
+          <header className="h-12 bg-[#f7f5f2] flex items-center px-4 border-b border-[#e4ddd8] space-x-2 shrink-0">
+            <button
+              type="button"
+              className="md:hidden rounded p-2 text-[#2c001e]"
+              aria-label="Browse locations"
+              aria-expanded={showMobileLocations}
+              onClick={() => setShowMobileLocations(!showMobileLocations)}
+            >
+              <FiMenu />
+            </button>
+            <nav className="flex items-center space-x-1 min-w-0 overflow-x-auto">
               {getBreadcrumbs().map((crumb, idx, arr) => (
                 <React.Fragment key={idx}>
                   <button
                     className={clsx(
-                      "p-1.5 rounded cursor-pointer transition-colors text-sm outline-none",
+                      "px-2 py-1 rounded cursor-pointer transition-colors text-sm outline-none whitespace-nowrap",
                       idx === arr.length - 1
-                        ? "text-slate-900 font-bold"
-                        : "text-slate-500 hover:bg-slate-100",
+                        ? "text-[#2c001e] font-bold"
+                        : "text-[#61525d] hover:bg-[#ebe4df]",
                     )}
                     onClick={() => {
                       if (crumb === "Home") openPath("/");
                       else if (crumb === "Recent") openPath("recent");
                       else {
-                        // Reconstruct path for deeper folders
                         const targetPath =
                           "/" + arr.slice(1, idx + 1).join("/");
                         openPath(targetPath);
@@ -408,153 +469,258 @@ export default function FileExplorerApp() {
                     {crumb.replace(/_/g, " ")}
                   </button>
                   {idx < arr.length - 1 && (
-                    <FiChevronRight className="text-slate-400 text-xs shrink-0" />
+                    <FiChevronRight className="text-[#a94a25] text-xs shrink-0" />
                   )}
                 </React.Fragment>
               ))}
             </nav>
 
-            <div className="ml-auto w-48 lg:w-64 h-8 rounded-md border border-[#d7deea] bg-[#f8fbff] flex items-center px-2 text-gray-900 text-sm hidden sm:flex">
-              <FiSearch className="mr-2 text-slate-400" />
+            <div className="ml-auto w-48 lg:w-64 h-8 rounded-full border border-[#d6cdc7] bg-white/80 flex items-center px-3 text-[#2c001e] text-sm hidden sm:flex focus-within:border-[#E95420]">
+              <FiSearch className="mr-2 text-[#61525d] shrink-0" />
               <input
                 type="text"
                 placeholder="Search files..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-transparent border-none outline-none w-full placeholder:text-slate-400"
+                className="bg-transparent border-none outline-none w-full placeholder:text-[#61525d]/70"
               />
             </div>
           </header>
 
-          {showMobileLocations && <nav aria-label="Locations" className="md:hidden flex flex-wrap gap-2 bg-white border-b border-[#d5ddeb] p-2">
-            {[["Home", "/"], ["Desktop", "/Desktop"], ["Documents", "/Documents"], ["Recent", "recent"], ["Security Hub", "/Projects/Cyber_Security"], ["Binaries", "/Downloads"]].map(([label, path]) => <button type="button" key={path} onClick={() => openPath(path)} className="rounded-md bg-slate-100 px-3 py-2 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-[#E95420]">{label}</button>)}
-          </nav>}
+          {showMobileLocations && (
+            <nav
+              aria-label="Locations"
+              className="md:hidden flex flex-wrap gap-2 bg-[#300a24] border-b border-[#e4ddd8] p-3"
+            >
+              {[
+                ["Home", "/"],
+                ["Desktop", "/Desktop"],
+                ["Documents", "/Documents"],
+                ["Recent", "recent"],
+                ["Security Hub", "/Projects/Cyber_Security"],
+                ["Binaries", "/Downloads"],
+              ].map(([label, path]) => (
+                <button
+                  type="button"
+                  key={path}
+                  onClick={() => openPath(path)}
+                  className={clsx(
+                    "rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                    currentPath === path
+                      ? "bg-[#E95420] text-white"
+                      : "bg-white/10 text-white/85 hover:bg-white/20",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+          )}
 
           <section className="flex-1 flex overflow-hidden relative">
-            <div className="flex-1 p-4 overflow-y-auto bg-[#f8fbff]">
+            <div
+              className="flex-1 p-5 sm:p-6 overflow-y-auto bg-[#f7f5f2]"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(44, 0, 30, 0.045) 1px, transparent 1px)",
+                backgroundSize: "22px 22px",
+              }}
+            >
               {currentPath === "/Desktop/Achievements" && (
-                <div className="mb-5">
-                  <h2 className="text-xl font-bold text-[#2c001e]">Awards & Achievements</h2>
-                  <p className="text-sm text-slate-600">Select an achievement to view its certificate.</p>
+                <div
+                  style={{ background: heroTheme.heroGradient }}
+                  className="-mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-6 px-6 py-7 text-white border-b border-[#e4ddd8]"
+                >
+                  <p className="text-xs font-medium text-[#E95420]">
+                    Honors &amp; Competitions
+                  </p>
+                  <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                    Awards &amp; Achievements
+                  </h2>
+                  <p className="mt-1.5 text-sm text-white/75">
+                    Select any achievement below to inspect its certificate.
+                  </p>
                 </div>
               )}
               {currentPath === "/Desktop/Achievements" ? (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                  {achievements.filter((achievement) => `${achievement.title} ${achievement.organizer} ${achievement.year}`.toLowerCase().includes(searchQuery.toLowerCase())).map((achievement) => (
-                    <button key={achievement.certificate} type="button" onClick={() => {
-                      const file = VFS["/Desktop/Achievements"].find((item) => item.link === achievement.certificate);
-                      if (file) setRecentItems((previous) => [file, ...previous.filter((recent) => recent.link !== file.link)].slice(0, 12));
-                      openWindow("imageviewer", { link: achievement.certificate, name: achievement.title });
-                    }} className="flex w-full gap-4 rounded-xl border border-[#e8e2dd] bg-white p-4 text-left shadow-sm transition-colors hover:border-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]">
-                      <FcApproval size={34} className="shrink-0" />
-                      <span className="min-w-0">
-                        <strong className="block text-sm text-[#2c001e]">{achievement.title}</strong>
-                        <span className="block text-xs text-slate-600 mt-1">{achievement.organizer} · {achievement.year}</span>
-                        <span className="block text-xs font-semibold text-[#b3441d] mt-2">{"certificateLabel" in achievement ? achievement.certificateLabel : "View certificate"}</span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-4">
-                {filteredFiles.map((item, idx) => {
-                  const isSelected = selectedFile?.name === item.name;
-                  return (
-                    <button
-                      type="button"
-                      key={idx}
-                      className={clsx(
-                        "flex flex-col items-center justify-start p-4 rounded-xl cursor-pointer group transition-all border text-left focus-visible:outline-2 focus-visible:outline-[#E95420]",
-                        isSelected
-                          ? "bg-white border-[#E95420]/30 shadow-md scale-[1.02]"
-                          : "border-transparent hover:bg-white hover:border-[#d7deea]",
-                      )}
-                      onClick={() => handleItemClick(item)}
-                      onDoubleClick={() => openFile(item)}
-                    >
-                      {item.icon ? (
-                        item.icon
-                      ) : item.type === "folder" ? (
-                        <FcFolder
-                          size={44}
-                          className="drop-shadow-sm mb-2 group-hover:scale-110 transition-transform"
-                        />
-                      ) : (
-                        <div className="w-12 h-12 bg-white border border-gray-100 shadow-sm rounded-lg flex items-center justify-center mb-2 group-hover:bg-slate-50">
-                          <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">
-                            {item.name.split(".").pop()}
+                <div className="divide-y divide-[#e4ddd8] border-b border-[#e4ddd8]">
+                  {achievements
+                    .filter((achievement) =>
+                      `${achievement.title} ${achievement.organizer} ${achievement.year}`
+                        .toLowerCase()
+                        .includes(searchQuery.toLowerCase()),
+                    )
+                    .map((achievement) => (
+                      <button
+                        key={achievement.certificate}
+                        type="button"
+                        onClick={() => {
+                          const file = VFS["/Desktop/Achievements"].find(
+                            (item) => item.link === achievement.certificate,
+                          );
+                          if (file)
+                            setRecentItems((previous) =>
+                              [
+                                file,
+                                ...previous.filter(
+                                  (recent) => recent.link !== file.link,
+                                ),
+                              ].slice(0, 12),
+                            );
+                          openWindow("imageviewer", {
+                            link: achievement.certificate,
+                            name: achievement.title,
+                          });
+                        }}
+                        className="group flex w-full items-center justify-between gap-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                      >
+                        <div className="flex min-w-0 items-start gap-3.5">
+                          <FcApproval size={28} className="mt-0.5 shrink-0" />
+                          <span className="min-w-0">
+                            <strong className="block text-base font-bold text-[#2c001e] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#b3441d]">
+                              {achievement.title}
+                            </strong>
+                            <span className="block text-sm text-[#61525d] mt-0.5">
+                              {achievement.organizer} · {achievement.year}
+                            </span>
                           </span>
                         </div>
-                      )}
-                      <span
+                        <span className="shrink-0 text-xs font-semibold text-[#b3441d] opacity-80 transition-opacity group-hover:opacity-100">
+                          {"certificateLabel" in achievement
+                            ? achievement.certificateLabel
+                            : "View certificate"}
+                        </span>
+                      </button>
+                    ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-3">
+                  {filteredFiles.map((item, idx) => {
+                    const isSelected = selectedFile?.name === item.name;
+                    return (
+                      <button
+                        type="button"
+                        key={idx}
                         className={clsx(
-                          "text-xs text-center break-words w-full mt-2 transition-colors",
+                          "flex flex-col items-center justify-start p-3.5 rounded-xl cursor-pointer group transition-all border text-left focus-visible:outline-2 focus-visible:outline-[#E95420]",
                           isSelected
-                            ? "text-[#E95420] font-bold"
-                            : "text-slate-600 group-hover:text-slate-900",
+                            ? "bg-white/90 border-[#E95420]/50 shadow-sm scale-[1.02]"
+                            : "border-transparent hover:bg-[#ebe4df]/70 hover:border-[#e4ddd8]",
                         )}
+                        onClick={() => handleItemClick(item)}
+                        onDoubleClick={() => openFile(item)}
                       >
-                        {item.name.replace(/_/g, " ")}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                        {item.icon ? (
+                          item.icon
+                        ) : item.type === "folder" ? (
+                          <FcFolder
+                            size={44}
+                            className="drop-shadow-sm mb-2 group-hover:scale-110 transition-transform"
+                          />
+                        ) : (
+                          <div className="w-12 h-12 bg-white border border-[#e4ddd8] shadow-xs rounded-lg flex items-center justify-center mb-2 group-hover:border-[#cfc5bf]">
+                            <span className="text-[10px] font-bold text-[#61525d] uppercase tracking-tighter">
+                              {item.name.split(".").pop()}
+                            </span>
+                          </div>
+                        )}
+                        <span
+                          className={clsx(
+                            "text-xs text-center break-words w-full mt-1.5 transition-colors",
+                            isSelected
+                              ? "text-[#E95420] font-bold"
+                              : "text-[#4b4248] group-hover:text-[#2c001e]",
+                          )}
+                        >
+                          {item.name.replace(/_/g, " ")}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               )}
 
               {filteredFiles.length === 0 && (
-                <div className="text-slate-400 text-center w-full mt-20 flex flex-col items-center">
-                  <FiSearch size={40} className="mb-4 opacity-20" />
-                  <p className="text-sm">{currentPath === "recent" && !searchQuery ? "No recently opened items yet. Open a file or folder to see it here." : `No items matching "${searchQuery}"`}</p>
+                <div className="text-[#61525d] text-center w-full mt-20 flex flex-col items-center">
+                  <FiSearch size={40} className="mb-4 opacity-25" />
+                  <p className="text-sm">
+                    {currentPath === "recent" && !searchQuery
+                      ? "No recently opened items yet. Open a file or folder to see it here."
+                      : `No items matching "${searchQuery}"`}
+                  </p>
                 </div>
               )}
             </div>
 
             {selectedFile && (
-              <aside aria-label={`${selectedFile.name} details`} className="absolute inset-0 z-10 w-full bg-white flex flex-col animate-in slide-in-from-right-8 duration-300 md:static md:w-80 md:border-l border-[#d5ddeb]">
-                <div className="h-12 border-b border-[#d5ddeb] flex items-center justify-between px-4 bg-slate-50/50">
-                  <button type="button" onClick={() => setSelectedFile(null)} className="md:hidden text-sm font-semibold text-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]">← Back to files</button>
-                  <span className="hidden md:inline text-xs font-bold text-slate-400 uppercase tracking-widest">
-                    Metadata
+              <aside
+                aria-label={`${selectedFile.name} details`}
+                className="absolute inset-0 z-10 w-full bg-[#f7f5f2] flex flex-col animate-in slide-in-from-right-8 duration-300 md:static md:w-84 md:border-l border-[#e4ddd8]"
+              >
+                <div className="h-12 border-b border-[#e4ddd8] flex items-center justify-between px-4 bg-[#f2eeea]">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedFile(null)}
+                    className="md:hidden text-sm font-semibold text-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                  >
+                    ← Back to files
+                  </button>
+                  <span className="hidden md:inline text-xs font-bold text-[#61525d] uppercase tracking-widest">
+                    Details
                   </span>
                   <button
                     type="button"
                     aria-label="Close file details"
                     onClick={() => setSelectedFile(null)}
-                    className="hidden md:block text-slate-400 hover:text-red-500 rounded-full p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                    className="hidden md:block text-[#61525d] hover:text-[#E95420] rounded-full p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
                   >
                     <FiX />
                   </button>
                 </div>
 
                 <div className="p-6 flex-1 overflow-y-auto">
-                  <div className="flex justify-center mb-8">
-                    <div className="w-28 h-28 bg-[#f8fbff] border border-gray-100 shadow-inner rounded-2xl flex items-center justify-center">
+                  <div className="flex justify-center mb-6">
+                    <div className="w-24 h-24 bg-white border border-[#e4ddd8] rounded-2xl flex items-center justify-center shadow-xs">
                       {selectedFile.icon ? (
                         selectedFile.icon
                       ) : (
-                        <FcDocument size={64} className="drop-shadow-sm" />
+                        <FcDocument size={56} className="drop-shadow-sm" />
                       )}
                     </div>
                   </div>
 
-                  <h3 className="font-bold text-xl text-slate-900 text-center mb-1 leading-tight">
+                  <h3 className="font-bold text-xl text-[#2c001e] text-center mb-1 leading-tight">
                     {selectedFile.name.replace(/_/g, " ")}
                   </h3>
-                  <button type="button" onClick={() => openFile(selectedFile)} className="mt-4 mb-5 w-full rounded-lg bg-[#E95420] px-4 py-3 font-semibold text-white hover:bg-[#c74617] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E95420]">{selectedFile.name === "Damindu_De_Silva_CV.pdf" ? "Open PDF" : selectedFile.name.toLowerCase().endsWith(".pdf") ? "View report" : "Open file"}</button>
-                  {selectedFile.date && !["Today", "Recent"].includes(selectedFile.date) && <p className="mb-5 text-center text-xs text-slate-500">{selectedFile.date}</p>}
+                  <button
+                    type="button"
+                    onClick={() => openFile(selectedFile)}
+                    className="mt-4 mb-5 w-full rounded-full bg-[#E95420] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#cb4213] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E95420]"
+                  >
+                    {selectedFile.name === "Damindu_De_Silva_CV.pdf"
+                      ? "Open PDF"
+                      : selectedFile.name.toLowerCase().endsWith(".pdf")
+                        ? "View report"
+                        : "Open file"}
+                  </button>
+                  {selectedFile.date &&
+                    !["Today", "Recent"].includes(selectedFile.date) && (
+                      <p className="mb-5 text-center text-xs text-[#61525d]">
+                        {selectedFile.date}
+                      </p>
+                    )}
 
                   <div
-                    className="text-sm text-slate-700 leading-relaxed bg-[#f8fbff] p-5 rounded-xl border border-blue-50 shadow-sm min-h-[100px] overflow-auto
-                    [&>h1]:text-xl [&>h1]:font-bold [&>h1]:mb-3 [&>h1]:text-[#E95420]
-                    [&>h2]:text-lg [&>h2]:font-semibold [&>h2]:mt-4 [&>h2]:mb-2 [&>h2]:text-slate-800
-                    [&>h3]:text-base [&>h3]:font-medium [&>h3]:mt-3 [&>h3]:mb-1 [&>h3]:text-slate-800
+                    className="text-sm text-[#4b4248] leading-relaxed border-t border-[#e4ddd8] pt-5 min-h-[100px] overflow-auto
+                    [&>h1]:text-xl [&>h1]:font-bold [&>h1]:mb-3 [&>h1]:text-[#2c001e]
+                    [&>h2]:text-lg [&>h2]:font-semibold [&>h2]:mt-4 [&>h2]:mb-2 [&>h2]:text-[#2c001e]
+                    [&>h3]:text-base [&>h3]:font-semibold [&>h3]:mt-3 [&>h3]:mb-1 [&>h3]:text-[#2c001e]
                     [&>p]:mb-3 [&>p]:leading-relaxed
                     [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-3 [&>ul>li]:mb-1
                     [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-3 [&>ol>li]:mb-1
-                    [&>a]:text-blue-600 [&>a]:underline [&>a:hover]:text-blue-800
-                    [&>pre]:bg-slate-800 [&>pre]:p-3 [&>pre]:rounded-md [&>pre]:overflow-x-auto [&>pre]:mb-3 [&>pre]:text-slate-200
-                    [&>code]:bg-slate-200 [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-red-600
+                    [&>a]:text-[#b3441d] [&>a]:underline [&>a:hover]:text-[#E95420]
+                    [&>pre]:bg-[#300a24] [&>pre]:p-3 [&>pre]:rounded-lg [&>pre]:overflow-x-auto [&>pre]:mb-3 [&>pre]:text-white/90
+                    [&>code]:bg-[#ebe4df] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-[#a94a25]
                   "
                   >
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>

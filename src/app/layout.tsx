@@ -19,8 +19,8 @@ const ubuntu = Ubuntu({
 });
 
 export const metadata: Metadata = {
-  title: "Damindu De Silva | Cybersecurity & Full-stack Developer",
-  description: "Explore Damindu De Silva's cybersecurity, full-stack development, and DevOps projects, achievements, and resume.",
+  title: "Damindu De Silva | Cybersecurity & DevOps Portfolio",
+  description: "Explore Damindu De Silva's cybersecurity, DevOps, and backend projects, achievements, and résumé.",
 };
 
 export default function RootLayout({

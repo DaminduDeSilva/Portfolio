@@ -3,6 +3,7 @@
 import React from "react";
 import Window from "../desktop/Window";
 import { FiMail, FiGithub, FiLinkedin, FiMapPin } from "react-icons/fi";
+import { profile } from "@/data/profile";
 
 export default function ContactApp() {
   return (
@@ -22,7 +23,7 @@ export default function ContactApp() {
         <div className="z-10 grid gap-4 w-full max-w-md">
           {/* Email */}
           <a
-            href="mailto:desilva.wdt@gmail.com"
+            href={`mailto:${profile.email}`}
             className="flex items-center p-4 bg-gray-50 border border-gray-200 rounded-xl hover:border-[#E95420]/50 hover:bg-[#fff3ef] transition-all group shrink-0 shadow-sm"
           >
             <div className="w-12 h-12 bg-[#E95420]/10 text-[#E95420] rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
@@ -30,13 +31,13 @@ export default function ContactApp() {
             </div>
             <div>
               <p className="font-bold text-lg text-gray-900">Email</p>
-              <p className="text-[#E95420] font-medium transition-colors">desilva.wdt@gmail.com</p>
+              <p className="text-[#E95420] font-medium transition-colors">{profile.email}</p>
             </div>
           </a>
 
           {/* GitHub */}
           <a
-            href="https://github.com/DaminduDeSilva"
+            href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center p-4 bg-gray-50 border border-gray-200 rounded-xl hover:border-[#E95420]/50 hover:bg-[#fff3ef] transition-all group shrink-0 shadow-sm"
@@ -52,7 +53,7 @@ export default function ContactApp() {
 
           {/* LinkedIn (Placeholder) */}
           <a
-            href="https://www.linkedin.com/in/damindu-de-silva-3110142b1/"
+            href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center p-4 bg-gray-50 border border-gray-200 rounded-xl hover:border-[#E95420]/50 hover:bg-[#fff3ef] transition-all group shrink-0 shadow-sm"
@@ -69,7 +70,7 @@ export default function ContactApp() {
 
         {/* Small location bit */}
         <div className="mt-8 flex items-center text-gray-500 z-10 text-sm font-medium">
-          <FiMapPin className="mr-2" /> Colombo, Sri Lanka
+          <FiMapPin className="mr-2" /> {profile.location}
         </div>
       </div>
     </Window>

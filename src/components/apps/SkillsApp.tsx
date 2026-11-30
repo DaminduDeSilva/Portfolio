@@ -24,7 +24,7 @@ type TabId = "frontend" | "backend" | "security" | "toolkit";
 const skillsData: Record<TabId, { title: string; description: string; items: { name: string; icon: string }[] }> = {
   frontend: {
     title: "Frontend Engineering",
-    description: "Architecting modern, high-performance user interfaces and responsive web applications.",
+    description: "Building interfaces for security and backend-focused applications.",
     items: [
       { name: "React.js", icon: "react" },
       { name: "Next.js", icon: "nextjs" },
@@ -36,7 +36,7 @@ const skillsData: Record<TabId, { title: string; description: string; items: { n
   },
   backend: {
     title: "Backend & Systems",
-    description: "Building resilient server-side logic, efficient APIs, and scalable database architectures.",
+    description: "Building APIs, automation, and data services across production and research projects.",
     items: [
       { name: "Node.js", icon: "nodejs" },
       { name: "Express.js", icon: "expressjs" },
@@ -44,18 +44,20 @@ const skillsData: Record<TabId, { title: string; description: string; items: { n
       { name: "Python", icon: "python" },
       { name: "Java", icon: "java" },
       { name: "MySQL", icon: "mysql" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "MongoDB", icon: "mongodb" },
       { name: "Flask", icon: "flask" },
     ],
   },
   security: {
     title: "Security & Systems",
-    description: "Leveraging Linux-based environments and specialized tools for penetration testing and auditing.",
+    description: "Working across Linux security, DevOps, monitoring, and application assessment.",
     items: [
       { name: "Linux Systems", icon: "linux" },
       { name: "Ubuntu", icon: "ubuntu" },
       { name: "Bash Scripting", icon: "bash" },
       { name: "Docker", icon: "docker" },
-      { name: "Kubernetes", icon: "kubernetes" },
+      { name: "GitHub Actions", icon: "github" },
       { name: "Burp Suite", icon: "burp" },
     ],
   },
@@ -66,7 +68,7 @@ const skillsData: Record<TabId, { title: string; description: string; items: { n
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
       { name: "Postman", icon: "postman" },
-      { name: "Vercel", icon: "vercel" },
+      { name: "Nginx", icon: "nginx" },
       { name: "npm", icon: "npm" },
     ],
   },

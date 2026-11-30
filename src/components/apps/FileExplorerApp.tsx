@@ -27,6 +27,8 @@ import { clsx } from "clsx";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { achievements } from "@/data/achievements";
+import { certifications } from "@/data/profile";
+import { currentProjects } from "@/data/currentProjects";
 
 interface FileNode {
   type: "folder" | "file";
@@ -53,9 +55,9 @@ const VFS: Record<string, FileNode[]> = {
       name: "Damindu_De_Silva_CV.pdf",
       path: "/Desktop",
       content:
-        "### Damindu De Silva - Senior Penetration Tester\n\nExpert in offensive security, vulnerability research, and full-stack development.\n\n[Official PDF Available]",
+        "### Damindu De Silva — CV\n\nCybersecurity, DevOps, and backend development. Open this file to view the PDF.",
       link: "/resume.pdf",
-      size: "1.2 MB",
+      size: "348 KB",
       date: "Today",
       icon: <BsFiletypePdf size={44} className="text-red-500 mb-2" />,
     },
@@ -120,9 +122,9 @@ const VFS: Record<string, FileNode[]> = {
       name: "Damindu_De_Silva_CV.pdf",
       path: "/Desktop",
       content:
-        "### Damindu De Silva - Senior Penetration Tester\n\nExpert in offensive security, vulnerability research, and full-stack development.\n\n[Official PDF Available]",
+        "### Damindu De Silva — CV\n\nCybersecurity, DevOps, and backend development. Open this file to view the PDF.",
       link: "/resume.pdf",
-      size: "1.2 MB",
+      size: "348 KB",
       date: "Today",
       icon: <BsFiletypePdf size={44} className="text-red-500 mb-2" />,
     },
@@ -139,7 +141,7 @@ const VFS: Record<string, FileNode[]> = {
       name: "Certifications.txt",
       path: "/Documents",
       content:
-        "### Professional Certifications\n\n- Linux Command Line: From Zero to Hero\n- Metasploit Beginner to Professional\n- OWASP Web Security Assessment",
+        `### Professional Certifications\n\n${certifications.map((certificate) => `- [${certificate.title}](${certificate.url}) — ${certificate.issuer}`).join("\n")}`,
       size: "4 KB",
       date: "2025",
       icon: <FcDocument size={44} className="drop-shadow mb-2" />,
@@ -155,6 +157,14 @@ const VFS: Record<string, FileNode[]> = {
     { type: "folder", name: "Full_Stack", path: "/Projects/Full_Stack" },
   ],
   "/Projects/Cyber_Security": [
+    ...currentProjects.filter((project) => project.path === "/Projects/Cyber_Security").map((project) => ({
+      type: "file" as const,
+      name: `${project.title.replace(/[^a-zA-Z0-9]+/g, "_")}.md`,
+      path: project.path,
+      content: `### ${project.title}\n\n${project.dates} · ${project.category}\n\n**Technologies:** ${project.stack}\n\n${project.description}`,
+      link: "url" in project ? project.url : undefined,
+      date: project.dates,
+    })),
     {
       type: "file",
       name: "Web_Domain_Scanner.md",
@@ -197,38 +207,16 @@ const VFS: Record<string, FileNode[]> = {
       size: "140 KB",
       date: "2026",
     },
-    {
-      type: "file",
-      name: "MySLT_Monitoring.yaml",
-      path: "/Projects/DevOps_Cloud",
-      content:
-        "### MySLT Dashboard Monitoring App\n\nEngineered a dedicated monitoring service tailored to track operations and visualize core infrastructure health/analytics for the internal MySLT dashboard environment.\n\n**Target:** Sri Lanka Telecom",
-      link: "",
-      size: "8 KB",
-      date: "2026",
-    },
   ],
   "/Projects/Full_Stack": [
-    {
-      type: "file",
-      name: "Salon_Management.ts",
-      path: "/Projects/Full_Stack",
-      content:
-        "### Salon Management SaaS Platform\n\nComplete multi-tenant platform connecting individual salons & customers seamlessly with secure OAuth authentication and scheduling.\n\n**Technologies:** Node.js • Supabase • React.js",
-      link: "https://github.com/Vivora-Solutions",
-      size: "320 KB",
-      date: "2025",
-    },
-    {
-      type: "file",
-      name: "Healthcare_Microservices.java",
-      path: "/Projects/Full_Stack",
-      content:
-        "### Healthcare Management Microservices\n\nDecentralized health records platform utilizing structural blockchain integrity paired with AI diagnosis models and WebRTC live streaming.\n\n**Technologies:** Spring Boot • Angular • Hyperledger Fabric",
-      link: "https://github.com/DaminduDeSilva/Healthcare-Appointment-and-Management-System.git",
-      size: "850 KB",
-      date: "2025",
-    },
+    ...currentProjects.filter((project) => project.path === "/Projects/Full_Stack").map((project) => ({
+      type: "file" as const,
+      name: `${project.title.replace(/[^a-zA-Z0-9]+/g, "_")}.md`,
+      path: project.path,
+      content: `### ${project.title}\n\n${project.dates} · ${project.category}\n\n**Technologies:** ${project.stack}\n\n${project.description}`,
+      link: "url" in project ? project.url : undefined,
+      date: project.dates,
+    })),
     {
       type: "file",
       name: "Supply_Chain_Platform.js",
@@ -277,7 +265,7 @@ export default function FileExplorerApp() {
   const [currentPath, setCurrentPath] = useState<string>("/");
   const [selectedFile, setSelectedFile] = useState<FileNode | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [recentFiles, setRecentFiles] = useState<FileNode[]>([]);
+  const [recentItems, setRecentItems] = useState<FileNode[]>([]);
 
   // Sync with window params for deep-linking (e.g. from Desktop shortcuts)
   useEffect(() => {
@@ -290,27 +278,34 @@ export default function FileExplorerApp() {
     }
   }, [windows["projects"]?.params]);
 
+  const openPath = (path: string) => {
+    if (path !== "/" && path !== "recent" && VFS[path]) {
+      const folder: FileNode = { type: "folder", name: path.split("/").pop() || path, path };
+      setRecentItems((previous) => [folder, ...previous.filter((recent) => !(recent.type === "folder" && recent.path === path))].slice(0, 12));
+    }
+    setCurrentPath(path);
+    setSelectedFile(null);
+    setSearchQuery("");
+  };
+
   const handleItemClick = (item: FileNode) => {
+    setRecentItems((previous) => [item, ...previous.filter((recent) => !(recent.path === item.path && recent.name === item.name))].slice(0, 12));
     if (item.type === "folder") {
-      setCurrentPath(item.path);
-      setSelectedFile(null);
+      openPath(item.path);
     } else if (item.type === "file") {
-      if (!recentFiles.find((f) => f.name === item.name)) {
-        setRecentFiles((prev) => [item, ...prev].slice(0, 10));
-      }
       setSelectedFile(item);
     }
   };
 
   const currentFiles =
-    currentPath === "recent" ? recentFiles : VFS[currentPath] || [];
+    currentPath === "recent" ? recentItems : VFS[currentPath] || [];
 
   const filteredFiles = currentFiles.filter((f) =>
     `${f.name} ${f.content || ""}`.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const getBreadcrumbs = () => {
-    if (currentPath === "recent") return ["History", "Recent"];
+    if (currentPath === "recent") return ["Recent"];
     if (currentPath === "/") return ["Home"];
     return ["Home", ...currentPath.split("/").filter(Boolean)];
   };
@@ -323,84 +318,32 @@ export default function FileExplorerApp() {
           <div className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
             Quick Access
           </div>
-          <ul className="space-y-1">
-            <li
-              className={clsx(
-                "px-4 py-2 mx-2 rounded-lg flex items-center space-x-3 cursor-pointer transition-all",
-                currentPath === "/"
-                  ? "bg-[#E95420] text-white shadow-sm"
-                  : "text-slate-700 hover:bg-white",
-              )}
-              onClick={() => {
-                setCurrentPath("/");
-                setSelectedFile(null);
-              }}
-            >
-              <FiHome /> <span>Home</span>
-            </li>
-            <li
-              className={clsx(
-                "px-4 py-2 mx-2 rounded-lg flex items-center space-x-3 cursor-pointer transition-all",
-                currentPath === "/Desktop"
-                  ? "bg-[#E95420] text-white shadow-sm"
-                  : "text-slate-700 hover:bg-white",
-              )}
-              onClick={() => {
-                setCurrentPath("/Desktop");
-                setSelectedFile(null);
-              }}
-            >
-              <FiFolder /> <span>Desktop</span>
-            </li>
-            <li
-              className={clsx(
-                "px-4 py-2 mx-2 rounded-lg flex items-center space-x-3 cursor-pointer transition-all",
-                currentPath === "/Documents"
-                  ? "bg-[#E95420] text-white shadow-sm"
-                  : "text-slate-700 hover:bg-white",
-              )}
-              onClick={() => {
-                setCurrentPath("/Documents");
-                setSelectedFile(null);
-              }}
-            >
-              <FiHardDrive /> <span>Documents</span>
-            </li>
-            <li
-              className={clsx(
-                "px-4 py-2 mx-2 rounded-lg flex items-center space-x-3 cursor-pointer transition-all",
-                currentPath === "recent"
-                  ? "bg-[#E95420] text-white shadow-sm"
-                  : "text-slate-700 hover:bg-white",
-              )}
-              onClick={() => {
-                setCurrentPath("recent");
-                setSelectedFile(null);
-              }}
-            >
-              <FiClock /> <span>Recent</span>
-            </li>
-          </ul>
+          <div className="space-y-1 px-2">
+            {[
+              { label: "Home", path: "/", icon: FiHome },
+              { label: "Desktop", path: "/Desktop", icon: FiFolder },
+              { label: "Documents", path: "/Documents", icon: FiHardDrive },
+              { label: "Recent", path: "recent", icon: FiClock },
+            ].map(({ label, path, icon: Icon }) => (
+              <button key={path} type="button" onClick={() => openPath(path)} aria-current={currentPath === path ? "page" : undefined} className={clsx("w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]", currentPath === path ? "bg-[#E95420] text-white shadow-sm" : "text-slate-700 hover:bg-white")}>
+                <Icon aria-hidden="true" /> <span>{label}</span>
+              </button>
+            ))}
+          </div>
 
           <div className="mt-6 px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
             Internal Systems
           </div>
-          <ul className="space-y-1">
-            <li
-              className="px-4 py-2 mx-2 rounded-lg flex items-center space-x-3 text-slate-700 hover:bg-white cursor-pointer transition-all"
-              onClick={() => setCurrentPath("/Projects/Cyber_Security")}
-            >
-              <FiChevronRight className="text-slate-400" />{" "}
-              <span>Security Hub</span>
-            </li>
-            <li
-              className="px-4 py-2 mx-2 rounded-lg flex items-center space-x-3 text-slate-700 hover:bg-white cursor-pointer transition-all"
-              onClick={() => setCurrentPath("/Downloads")}
-            >
-              <FiChevronRight className="text-slate-400" />{" "}
-              <span>Binaries</span>
-            </li>
-          </ul>
+          <div className="space-y-1 px-2">
+            {[
+              { label: "Security Hub", path: "/Projects/Cyber_Security" },
+              { label: "Binaries", path: "/Downloads" },
+            ].map(({ label, path }) => (
+              <button key={path} type="button" onClick={() => openPath(path)} aria-current={currentPath === path ? "page" : undefined} className={clsx("w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]", currentPath === path ? "bg-[#E95420] text-white shadow-sm" : "text-slate-700 hover:bg-white")}>
+                <FiChevronRight aria-hidden="true" /> <span>{label}</span>
+              </button>
+            ))}
+          </div>
         </aside>
 
         {/* Main Area */}
@@ -418,15 +361,14 @@ export default function FileExplorerApp() {
                         : "text-slate-500 hover:bg-slate-100",
                     )}
                     onClick={() => {
-                      if (crumb === "Home") setCurrentPath("/");
-                      else if (crumb === "Recent") setCurrentPath("recent");
+                      if (crumb === "Home") openPath("/");
+                      else if (crumb === "Recent") openPath("recent");
                       else {
                         // Reconstruct path for deeper folders
                         const targetPath =
                           "/" + arr.slice(1, idx + 1).join("/");
-                        setCurrentPath(targetPath);
+                        openPath(targetPath);
                       }
-                      setSelectedFile(null);
                     }}
                   >
                     {crumb.replace(/_/g, " ")}
@@ -461,7 +403,11 @@ export default function FileExplorerApp() {
               {currentPath === "/Desktop/Achievements" ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   {achievements.filter((achievement) => `${achievement.title} ${achievement.organizer} ${achievement.year}`.toLowerCase().includes(searchQuery.toLowerCase())).map((achievement) => (
-                    <button key={achievement.certificate} type="button" onClick={() => openWindow("imageviewer", { link: achievement.certificate, name: achievement.title })} className="flex w-full gap-4 rounded-xl border border-[#e8e2dd] bg-white p-4 text-left shadow-sm transition-colors hover:border-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]">
+                    <button key={achievement.certificate} type="button" onClick={() => {
+                      const file = VFS["/Desktop/Achievements"].find((item) => item.link === achievement.certificate);
+                      if (file) setRecentItems((previous) => [file, ...previous.filter((recent) => recent.link !== file.link)].slice(0, 12));
+                      openWindow("imageviewer", { link: achievement.certificate, name: achievement.title });
+                    }} className="flex w-full gap-4 rounded-xl border border-[#e8e2dd] bg-white p-4 text-left shadow-sm transition-colors hover:border-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]">
                       <FcApproval size={34} className="shrink-0" />
                       <span className="min-w-0">
                         <strong className="block text-sm text-[#2c001e]">{achievement.title}</strong>
@@ -476,10 +422,11 @@ export default function FileExplorerApp() {
                 {filteredFiles.map((item, idx) => {
                   const isSelected = selectedFile?.name === item.name;
                   return (
-                    <article
+                    <button
+                      type="button"
                       key={idx}
                       className={clsx(
-                        "flex flex-col items-center justify-start p-4 rounded-xl cursor-pointer group transition-all border outline-none",
+                        "flex flex-col items-center justify-start p-4 rounded-xl cursor-pointer group transition-all border text-left focus-visible:outline-2 focus-visible:outline-[#E95420]",
                         isSelected
                           ? "bg-white border-[#E95420]/30 shadow-md scale-[1.02]"
                           : "border-transparent hover:bg-white hover:border-[#d7deea]",
@@ -516,14 +463,12 @@ export default function FileExplorerApp() {
                                 name: item.name,
                               });
                             }
-                          } else if (item.name.toLowerCase().endsWith(".pdf")) {
-                            // You could create a resume-viewer override or just open the existing Resume App and change its link if supported.
-                            if (item.link) {
-                              // If there's a link to the pdf, open it in browser or fallback.
-                              // Wait, we have the ResumeApp, but it's hardcoded for CV right now.
-                              // Let's just open in new tab for generics
-                              window.open(item.link, "_blank");
-                            }
+                          } else if (item.name === "Damindu_De_Silva_CV.pdf") {
+                            openWindow("resume");
+                          } else if (item.name === "About_me.deb") {
+                            openWindow("about");
+                          } else if (item.name === "technologies.html") {
+                            openWindow("skills");
                           }
                         }
                       }}
@@ -552,7 +497,7 @@ export default function FileExplorerApp() {
                       >
                         {item.name.replace(/_/g, " ")}
                       </span>
-                    </article>
+                    </button>
                   );
                 })}
               </div>
@@ -561,7 +506,7 @@ export default function FileExplorerApp() {
               {filteredFiles.length === 0 && (
                 <div className="text-slate-400 text-center w-full mt-20 flex flex-col items-center">
                   <FiSearch size={40} className="mb-4 opacity-20" />
-                  <p className="text-sm">No files matching "{searchQuery}"</p>
+                  <p className="text-sm">{currentPath === "recent" && !searchQuery ? "No recently opened items yet. Open a file or folder to see it here." : `No items matching "${searchQuery}"`}</p>
                 </div>
               )}
             </div>

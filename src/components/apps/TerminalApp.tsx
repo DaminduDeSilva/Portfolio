@@ -2,6 +2,8 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Window from "../desktop/Window";
+import { profile } from "@/data/profile";
+import { currentProjects } from "@/data/currentProjects";
 
 interface OutputLine {
   id: number;
@@ -74,28 +76,26 @@ export default function TerminalApp() {
             },
             {
               id: Date.now() + 2,
-              text: "I have a strong interest in cybersecurity and full-stack web development.",
+              text: "I focus on cybersecurity, DevOps, and backend development. I am based in Kuliyapitiya, Sri Lanka.",
             },
           );
           break;
         case "projects":
           newOutput.push(
             { id: Date.now() + 1, text: <span className="text-[#729fcf] font-bold">projects/</span> },
-            { id: Date.now() + 2, text: "  ├── CTF Competitions (Cybershield 4.0, CryptX)" },
-            { id: Date.now() + 3, text: "  ├── CSE 40 Cyber Rush Dev Team" },
-            { id: Date.now() + 4, text: "  └── IESL Robogames 2024" },
+            ...currentProjects.map((project, index) => ({ id: Date.now() + 2 + index, text: `  ${index === currentProjects.length - 1 ? "└" : "├"}── ${project.title}` })),
           );
           break;
         case "skills":
           newOutput.push(
-            { id: Date.now() + 1, text: "Languages   : Java, Python, JavaScript" },
-            { id: Date.now() + 2, text: "Frameworks  : Node.js, React" },
-            { id: Date.now() + 3, text: "Databases   : MySQL" },
+            { id: Date.now() + 1, text: "Languages   : Python, Java, C, C++, JavaScript" },
+            { id: Date.now() + 2, text: "Fields      : Cybersecurity, DevOps, Backend Development" },
+            { id: Date.now() + 3, text: "Databases   : MongoDB, MySQL, PostgreSQL" },
           );
           break;
         case "contact":
           newOutput.push(
-            { id: Date.now() + 1, text: "Email    : desilva.wdt@gmail.com" },
+            { id: Date.now() + 1, text: `Email    : ${profile.email}` },
             { id: Date.now() + 2, text: "GitHub   : github.com/DaminduDeSilva" },
           );
           break;

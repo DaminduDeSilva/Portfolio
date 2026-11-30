@@ -70,12 +70,73 @@ export default function Taskbar() {
 
   return (
     <>
+      {/* ANDROID MOBILE FLOATING DOCK + GESTURE BAR (< sm) */}
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 flex flex-col items-center px-3 pb-2 pointer-events-none select-none">
+        <div
+          style={{
+            backgroundColor: chrome.barBg,
+            borderColor: chrome.edgeBorder,
+          }}
+          className="pointer-events-auto flex w-full max-w-sm items-center justify-around rounded-3xl border px-3 py-2 backdrop-blur-2xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] transition-colors duration-300"
+        >
+          {(
+            [
+              { id: "about", icon: <FiUser size={19} />, label: "About" },
+              { id: "showcase", icon: <FiFileText size={19} />, label: "Projects" },
+              { id: "projects", icon: <BsFolder2Open size={19} />, label: "Files" },
+              { id: "contact", icon: <FaEnvelope size={18} />, label: "Contact" },
+            ] as { id: AppId; icon: React.ReactElement; label: string }[]
+          ).map((item) => {
+            const isOpen = windows[item.id].isOpen;
+            const isActive = focusedWindow === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-label={`Open ${item.label}`}
+                onClick={() => openWindow(item.id)}
+                className={clsx(
+                  "relative flex h-11 w-11 items-center justify-center rounded-2xl transition-all active:scale-90",
+                  isActive
+                    ? "bg-[#E95420] text-white shadow-md"
+                    : isOpen
+                      ? "bg-white/15 text-white"
+                      : "bg-white/8 text-white/85",
+                )}
+              >
+                {item.icon}
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            aria-label="Open all apps"
+            aria-expanded={showMenu}
+            onClick={() => setShowMenu(!showMenu)}
+            className={clsx(
+              "flex h-11 w-11 items-center justify-center rounded-2xl transition-all active:scale-90",
+              showMenu ? "bg-[#E95420] text-white" : "bg-white/10 text-[#E95420]",
+            )}
+          >
+            <FaUbuntu size={21} />
+          </button>
+        </div>
+
+        {/* Android gesture pill */}
+        <div
+          aria-hidden="true"
+          className="mt-2 h-1 w-28 rounded-full bg-white/45"
+        />
+      </div>
+
+      {/* DESKTOP TASKBAR (>= sm) */}
       <div
         style={{
           backgroundColor: chrome.barBg,
           borderColor: chrome.edgeBorder,
         }}
-        className="h-14 w-full backdrop-blur-xl border-t flex flex-row items-center px-2 sm:px-4 z-50 text-white relative select-none transition-colors duration-300"
+        className="hidden sm:flex h-14 w-full backdrop-blur-xl border-t flex-row items-center px-4 z-50 text-white relative select-none transition-colors duration-300"
       >
         {/* Left side: empty so we can properly center the middle section */}
         <div className="hidden sm:flex flex-[1] items-center justify-start"></div>

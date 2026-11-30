@@ -189,28 +189,6 @@ export default function AboutSections({
             </ul>
           </motion.div>
         </div>
-
-        <motion.div {...revealProps(0.08)} className="mt-12">
-          <h3 className="text-sm font-bold text-[#61525d]">
-            Volunteering &amp; Leadership
-          </h3>
-          <div className="mt-3 divide-y divide-[#e4ddd8] border-y border-[#e4ddd8]">
-            {VOLUNTEERING.map((item) => (
-              <div
-                key={item.title}
-                className="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-6"
-              >
-                <div className="min-w-0">
-                  <p className="font-semibold text-[#2c001e]">{item.title}</p>
-                  <p className="mt-0.5 text-sm text-[#4b4248]">{item.detail}</p>
-                </div>
-                <span className="shrink-0 text-xs font-medium text-[#61525d]">
-                  {item.year}
-                </span>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </section>
 
       {/* EDUCATION */}
@@ -400,6 +378,31 @@ export default function AboutSections({
                 </li>
               ))}
             </ul>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* VOLUNTEERING & LEADERSHIP */}
+      <section className="scroll-mt-14">
+        <motion.div {...revealProps()}>
+          <h2 className="border-b border-[#e4ddd8] pb-3 text-2xl font-bold tracking-tight">
+            Volunteering &amp; Leadership
+          </h2>
+          <div className="mt-2 divide-y divide-[#e4ddd8]">
+            {VOLUNTEERING.map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+              >
+                <div className="min-w-0">
+                  <p className="font-semibold text-[#2c001e]">{item.title}</p>
+                  <p className="mt-0.5 text-sm text-[#4b4248]">{item.detail}</p>
+                </div>
+                <span className="shrink-0 text-xs font-medium text-[#61525d]">
+                  {item.year}
+                </span>
+              </div>
+            ))}
           </div>
         </motion.div>
       </section>

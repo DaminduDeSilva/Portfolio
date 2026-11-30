@@ -3,6 +3,11 @@
 :root {
   --background: #000000;
   --foreground: #ffffff;
+  --accent: #E95420;
+  --accent-hover: #cb4213;
+  --accent-text: #b3441d;
+  --accent-soft-text: #ffb59a;
+  --ink: #2c001e;
 }
 
 @theme inline {

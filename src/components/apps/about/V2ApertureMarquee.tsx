@@ -153,13 +153,13 @@ export default function V2ApertureMarquee() {
           ? { backgroundColor: "#f7f5f2" }
           : { backgroundColor: bgTransition }
       }
-      className="@container font-ubuntu relative h-full w-full overflow-y-auto overflow-x-hidden text-[#2c001e]"
+      className="@container font-ubuntu relative h-full w-full overflow-y-auto overflow-x-hidden text-[var(--ink)]"
     >
       <motion.div
         aria-hidden="true"
         style={{
           scaleX: shouldReduceMotion ? 0 : smoothProgress,
-          backgroundColor: "#E95420",
+          backgroundColor: "var(--accent)",
         }}
         className="sticky top-0 left-0 right-0 z-30 h-[3px] origin-left"
       />
@@ -179,7 +179,7 @@ export default function V2ApertureMarquee() {
               onClick={() => scrollToSection(s.id)}
               className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
                 isActive
-                  ? "bg-[#E95420] text-white shadow-sm"
+                  ? "bg-[var(--accent)] text-white shadow-sm"
                   : "bg-white/10 text-white/75 hover:bg-white/15 hover:text-white"
               }`}
             >
@@ -249,7 +249,7 @@ export default function V2ApertureMarquee() {
           </div>
 
           <div className="min-w-0 w-full text-center @2xl:text-left">
-            <p className="text-xs font-medium text-[#E95420] sm:text-sm">
+            <p className="text-xs font-medium text-[var(--accent)] sm:text-sm">
               {profile.role}
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl @2xl:text-5xl @4xl:text-6xl">
@@ -263,7 +263,7 @@ export default function V2ApertureMarquee() {
               <button
                 type="button"
                 onClick={() => scrollToSection("about")}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E95420] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#cb4213] focus-visible:outline-2 focus-visible:outline-white sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-white sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 <span>Explore</span>
                 <FiArrowDown size={14} />
@@ -311,12 +311,12 @@ export default function V2ApertureMarquee() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 @3xl:grid-cols-[220px_minmax(0,1fr)] @3xl:gap-12 @4xl:grid-cols-[250px_minmax(0,1fr)] @4xl:gap-16">
           <aside className="hidden @3xl:block @3xl:sticky @3xl:top-12 @3xl:self-start">
             <div className="border-b border-[#e4ddd8] pb-4">
-              <p className="text-sm font-bold text-[#2c001e]">{profile.name}</p>
+              <p className="text-sm font-bold text-[var(--ink)]">{profile.name}</p>
               <p className="mt-1 flex items-center gap-1.5 text-xs text-[#61525d]">
-                <FiMapPin size={11} className="shrink-0 text-[#E95420]" />
+                <FiMapPin size={11} className="shrink-0 text-[var(--accent)]" />
                 <span>{profile.location}</span>
               </p>
-              <p className="mt-2 text-xs font-medium text-[#a94a25]">
+              <p className="mt-2 text-xs font-medium text-[var(--accent-text)]">
                 UoM CSE · CGPA {profile.cgpa}
               </p>
             </div>
@@ -331,15 +331,15 @@ export default function V2ApertureMarquee() {
                         type="button"
                         onClick={() => scrollToSection(s.id)}
                         aria-current={isActive ? "location" : undefined}
-                        className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420] ${
+                        className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
                           isActive
-                            ? "font-bold text-[#2c001e]"
-                            : "text-[#61525d] hover:text-[#2c001e]"
+                            ? "font-bold text-[var(--ink)]"
+                            : "text-[#61525d] hover:text-[var(--ink)]"
                         }`}
                       >
                         <span
                           className={`h-2 w-2 rounded-full transition-colors ${
-                            isActive ? "bg-[#E95420]" : "bg-[#cfc5bf]"
+                            isActive ? "bg-[var(--accent)]" : "bg-[#cfc5bf]"
                           }`}
                         />
                         <span>{s.label}</span>
@@ -374,7 +374,7 @@ export default function V2ApertureMarquee() {
             transition={{ duration: 0.2 }}
             onClick={() => scrollToSection("intro")}
             aria-label="Back to top"
-            className="sticky bottom-5 float-right mr-6 mb-5 inline-flex items-center gap-1.5 rounded-full bg-[#300a24] px-3.5 py-2 text-xs font-medium text-white shadow-lg shadow-[#300a24]/25 transition-colors hover:bg-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+            className="sticky bottom-5 float-right mr-6 mb-5 inline-flex items-center gap-1.5 rounded-full bg-[#300a24] px-3.5 py-2 text-xs font-medium text-white shadow-lg shadow-[#300a24]/25 transition-colors hover:bg-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
           >
             <FiArrowUp size={13} />
             <span>Top</span>

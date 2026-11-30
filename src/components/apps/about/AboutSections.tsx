@@ -96,7 +96,7 @@ export default function AboutSections({
           </h2>
 
           {/* Editorial thesis pull-quote */}
-          <blockquote className="mt-6 border-l-2 border-[#E95420] pl-5 text-xl font-semibold leading-snug tracking-tight text-[#2c001e] sm:text-2xl">
+          <blockquote className="mt-6 border-l-2 border-[var(--accent)] pl-5 text-xl font-semibold leading-snug tracking-tight text-[var(--ink)] sm:text-2xl">
             Securing systems from the Linux kernel up to AI agents.
           </blockquote>
 
@@ -134,36 +134,36 @@ export default function AboutSections({
             <motion.div
               aria-hidden="true"
               style={{ scaleY: expLineScale }}
-              className="absolute top-2 bottom-2 left-[5px] w-[2px] origin-top bg-[#E95420]"
+              className="absolute top-2 bottom-2 left-[5px] w-[2px] origin-top bg-[var(--accent)]"
             />
           )}
 
           <motion.div {...revealProps(0.05)} className="relative">
             <span
               aria-hidden="true"
-              className="absolute top-1.5 -left-7 h-3 w-3 rounded-full border-2 border-[#f7f5f2] bg-[#E95420] ring-2 ring-[#E95420]/25"
+              className="absolute top-1.5 -left-7 h-3 w-3 rounded-full border-2 border-[#f7f5f2] bg-[var(--accent)] ring-2 ring-[var(--accent)]/25"
             />
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-bold text-[#2c001e]">
+              <h3 className="text-lg font-bold text-[var(--ink)]">
                 DevOps Engineer Intern
               </h3>
               <span className="text-sm font-medium text-[#61525d]">
                 Dec 2025 – May 2026
               </span>
             </div>
-            <p className="mt-0.5 text-sm font-semibold text-[#a94a25]">
+            <p className="mt-0.5 text-sm font-semibold text-[var(--accent-text)]">
               Sri Lanka Telecom PLC
             </p>
             <ul className="mt-4 max-w-[65ch] space-y-2.5 text-sm leading-relaxed text-[#4b4248]">
               <li className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E95420]/70" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70" />
                 <span>
                   Deployed web applications on Linux and Windows servers and
                   automated releases with GitHub Actions.
                 </span>
               </li>
               <li className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E95420]/70" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70" />
                 <span>
                   Expanded the MySLT dashboard with SNMP server metrics and
                   Fluent Bit logs; corrected inaccurate CPU readings and missing
@@ -171,7 +171,7 @@ export default function AboutSections({
                 </span>
               </li>
               <li className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E95420]/70" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70" />
                 <span>
                   Reworked MongoDB aggregation to count unique customers
                   correctly, reducing average dashboard response time from about
@@ -179,7 +179,7 @@ export default function AboutSections({
                 </span>
               </li>
               <li className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E95420]/70" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70" />
                 <span>
                   Set up Nagios alerts with n8n workflows and hardened
                   applications with security headers, restricted CORS, and rate
@@ -200,7 +200,7 @@ export default function AboutSections({
           <div className="mt-2 divide-y divide-[#e4ddd8]">
             <div className="py-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-bold text-[#2c001e]">
+                <h3 className="text-lg font-bold text-[var(--ink)]">
                   BSc. Engineering (Hons) in Computer Science and Engineering
                 </h3>
                 <span className="text-sm text-[#61525d]">2023 – Present</span>
@@ -208,14 +208,14 @@ export default function AboutSections({
               <p className="mt-1 text-sm font-medium text-[#4b4248]">
                 University of Moratuwa
               </p>
-              <p className="mt-2 text-sm font-semibold text-[#a94a25]">
+              <p className="mt-2 text-sm font-semibold text-[var(--accent-text)]">
                 CGPA {cgpa} · Cybersecurity specialization
               </p>
             </div>
 
             <div className="py-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-bold text-[#2c001e]">
+                <h3 className="text-lg font-bold text-[var(--ink)]">
                   G.C.E. Advanced Level Examination
                 </h3>
                 <span className="text-sm text-[#61525d]">2021 [2022]</span>
@@ -240,7 +240,7 @@ export default function AboutSections({
             <button
               type="button"
               onClick={() => openWindow("projects")}
-              className="text-sm font-medium text-[#a94a25] hover:underline focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              className="text-sm font-medium text-[var(--accent-text)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             >
               Browse all in Files
             </button>
@@ -255,10 +255,10 @@ export default function AboutSections({
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-bold text-[#E95420]">
+                    <span className="font-mono text-xs font-bold text-[var(--accent)]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-lg font-bold text-[#2c001e] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#b3441d]">
+                    <h3 className="text-lg font-bold text-[var(--ink)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent-text)]">
                       {project.title}
                     </h3>
                   </div>
@@ -274,7 +274,7 @@ export default function AboutSections({
                     {project.stack.split(" · ").map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full bg-[#ebe4df] px-2.5 py-0.5 text-[11px] font-medium text-[#4b4248] transition-colors group-hover:bg-[#e2d7d0] group-hover:text-[#2c001e]"
+                        className="rounded-full bg-[#ebe4df] px-2.5 py-0.5 text-[11px] font-medium text-[#4b4248] transition-colors group-hover:bg-[#e2d7d0] group-hover:text-[var(--ink)]"
                       >
                         {tech}
                       </span>
@@ -288,7 +288,7 @@ export default function AboutSections({
                                 initialPath: project.path,
                               })
                             }
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#61525d] transition-colors hover:text-[#2c001e] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#61525d] transition-colors hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                           >
                             <FiFolder size={13} />
                             <span>Open in Files</span>
@@ -298,7 +298,7 @@ export default function AboutSections({
                               href={project.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-sm font-semibold text-[#b3441d] hover:underline focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                              className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent-text)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                             >
                               <span>View source</span>
                               <FiArrowUpRight size={14} />
@@ -330,15 +330,15 @@ export default function AboutSections({
                     name: achievement.title,
                   })
                 }
-                className="group flex w-full items-center justify-between gap-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                className="group flex w-full items-center justify-between gap-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
                 <div className="flex min-w-0 items-start gap-3">
                   <FiAward
                     size={18}
-                    className="mt-0.5 shrink-0 text-[#E95420]"
+                    className="mt-0.5 shrink-0 text-[var(--accent)]"
                   />
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#2c001e] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#b3441d]">
+                    <p className="font-semibold text-[var(--ink)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent-text)]">
                       {achievement.title}
                     </p>
                     <p className="mt-0.5 text-sm text-[#61525d]">
@@ -346,7 +346,7 @@ export default function AboutSections({
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 text-xs font-semibold text-[#b3441d] opacity-80 transition-opacity group-hover:opacity-100">
+                <span className="shrink-0 text-xs font-semibold text-[var(--accent-text)] opacity-80 transition-opacity group-hover:opacity-100">
                   Certificate
                 </span>
               </button>
@@ -362,7 +362,7 @@ export default function AboutSections({
                     href={certificate.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 py-3.5 text-sm font-medium text-[#2c001e] hover:text-[#b3441d] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                    className="group flex items-center justify-between gap-4 py-3.5 text-sm font-medium text-[var(--ink)] hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                   >
                     <span>
                       {certificate.title}{" "}
@@ -372,7 +372,7 @@ export default function AboutSections({
                     </span>
                     <FiArrowUpRight
                       size={15}
-                      className="shrink-0 text-[#b3441d] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="shrink-0 text-[var(--accent-text)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </a>
                 </li>
@@ -395,7 +395,7 @@ export default function AboutSections({
                 className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
               >
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#2c001e]">{item.title}</p>
+                  <p className="font-semibold text-[var(--ink)]">{item.title}</p>
                   <p className="mt-0.5 text-sm text-[#4b4248]">{item.detail}</p>
                 </div>
                 <span className="shrink-0 text-xs font-medium text-[#61525d]">
@@ -417,7 +417,7 @@ export default function AboutSections({
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-full border border-[#cfc5bf] px-4 py-2 text-sm font-medium text-[#2c001e] transition-colors hover:border-[#2c001e] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#cfc5bf] px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             >
               {copied ? (
                 <>
@@ -434,14 +434,14 @@ export default function AboutSections({
             <button
               type="button"
               onClick={() => openWindow("skills")}
-              className="rounded-full border border-[#cfc5bf] px-4 py-2 text-sm font-medium text-[#2c001e] transition-colors hover:border-[#2c001e] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              className="rounded-full border border-[#cfc5bf] px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             >
               View Skills
             </button>
             <button
               type="button"
               onClick={() => openWindow("contact")}
-              className="inline-flex items-center gap-2 rounded-full bg-[#300a24] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#4a1238] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#300a24] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#4a1238] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             >
               <FiMail size={14} />
               <span>Get in touch</span>

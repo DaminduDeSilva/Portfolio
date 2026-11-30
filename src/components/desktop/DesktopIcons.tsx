@@ -32,7 +32,7 @@ const MATERIAL_YOU: Record<
     widgetBg: "rgba(56, 14, 42, 0.72)",
     widgetBorder: "rgba(233, 84, 32, 0.28)",
     tileBg: "rgba(66, 18, 50, 0.78)",
-    accentPill: "#E95420",
+    accentPill: "var(--accent)",
     pillBg: "rgba(44, 10, 32, 0.78)",
   },
   ubuntuPurple: {
@@ -46,7 +46,7 @@ const MATERIAL_YOU: Record<
     widgetBg: "rgba(30, 41, 59, 0.78)",
     widgetBorder: "rgba(148, 163, 184, 0.26)",
     tileBg: "rgba(38, 50, 68, 0.82)",
-    accentPill: "#E95420",
+    accentPill: "var(--accent)",
     pillBg: "rgba(15, 23, 42, 0.82)",
   },
 };
@@ -91,22 +91,22 @@ export default function DesktopIcons() {
       id: "about_me",
       label: "About_me.html",
       mobileLabel: "About Me",
-      icon: <FiUser size={34} className="text-[#E95420]" />,
-      mobileIcon: <FiUser size={24} className="text-[#ffb59a]" />,
+      icon: <FiUser size={34} className="text-[var(--accent)]" />,
+      mobileIcon: <FiUser size={24} className="text-[var(--accent-soft-text)]" />,
     },
     {
       id: "skills",
       label: "technologies.html",
       mobileLabel: "Tech Stack",
-      icon: <FiFileText size={40} className="text-[#E95420]" />,
-      mobileIcon: <FiFileText size={24} className="text-[#ffb59a]" />,
+      icon: <FiFileText size={40} className="text-[var(--accent)]" />,
+      mobileIcon: <FiFileText size={24} className="text-[var(--accent-soft-text)]" />,
     },
     {
       id: "projects",
       label: "Projects.html",
       mobileLabel: "Projects",
-      icon: <FiLayers size={34} className="text-[#E95420]" />,
-      mobileIcon: <FiLayers size={24} className="text-[#ffb59a]" />,
+      icon: <FiLayers size={34} className="text-[var(--accent)]" />,
+      mobileIcon: <FiLayers size={24} className="text-[var(--accent-soft-text)]" />,
     },
     {
       id: "achievements",
@@ -119,8 +119,8 @@ export default function DesktopIcons() {
       id: "contact",
       label: "Contact",
       mobileLabel: "Contact",
-      icon: <FiMail size={34} className="text-[#E95420]" />,
-      mobileIcon: <FiMail size={24} className="text-[#ffb59a]" />,
+      icon: <FiMail size={34} className="text-[var(--accent)]" />,
+      mobileIcon: <FiMail size={24} className="text-[var(--accent-soft-text)]" />,
     },
     {
       id: "files",
@@ -186,42 +186,42 @@ export default function DesktopIcons() {
 
           {/* Unified 4-column Android Launcher Grid (4x2 Widget + 4x1 Space + 4x1 Search + 1x1 Icons) */}
           <div className="grid w-full grid-cols-4 auto-rows-[74px] gap-3">
-            {/* 4x2 About Me Hero Widget */}
-            <div
-              style={{
-                backgroundColor: m3.widgetBg,
-                borderColor: m3.widgetBorder,
-              }}
-              className="col-span-4 row-span-2 flex items-center justify-between gap-4 rounded-[26px] border px-5 py-4 text-left backdrop-blur-2xl shadow-xl"
-            >
-              <button
-                type="button"
-                onClick={() => openWindow("about")}
-                className="min-w-0 flex-1 text-left active:opacity-80 transition-opacity"
+            {/* 4x2 About Me Hero Widget (inset slightly so left/right edges align with icon badges) */}
+            <div className="col-span-4 row-span-2 px-2.5">
+              <div
+                style={{
+                  backgroundColor: m3.widgetBg,
+                  borderColor: m3.widgetBorder,
+                }}
+                className="flex h-full w-full items-center justify-between gap-4 rounded-[26px] border px-5 py-4 text-left backdrop-blur-2xl shadow-xl"
               >
-                <p className="text-[11px] font-medium text-white/70">
-                  {dateStr}
-                </p>
-                <h2 className="mt-0.5 text-xl font-bold tracking-tight text-white truncate">
-                  Damindu De Silva
-                </h2>
-                <p className="mt-0.5 text-xs text-white/80 truncate">
-                  Cybersecurity · DevOps · UoM CSE
-                </p>
-                <span
-                  style={{ backgroundColor: m3.accentPill }}
-                  className="mt-2.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold text-white"
+                <button
+                  type="button"
+                  onClick={() => openWindow("about")}
+                  className="min-w-0 flex-1 text-left active:opacity-80 transition-opacity"
                 >
-                  <span>About Me</span>
-                  <FiArrowUpRight size={12} />
-                </span>
-              </button>
-              <div className="flex flex-col items-center gap-1.5 shrink-0">
+                  <p className="text-[11px] font-medium text-white/70">
+                    {dateStr}
+                  </p>
+                  <h2 className="mt-0.5 text-xl font-bold tracking-tight text-white truncate">
+                    Damindu De Silva
+                  </h2>
+                  <p className="mt-0.5 text-xs text-white/80 truncate">
+                    Cybersecurity · DevOps · UoM CSE
+                  </p>
+                  <span
+                    style={{ backgroundColor: m3.accentPill }}
+                    className="mt-2.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold text-white"
+                  >
+                    <span>About Me</span>
+                    <FiArrowUpRight size={12} />
+                  </span>
+                </button>
                 <button
                   type="button"
                   onClick={() => openWindow("about")}
                   aria-label="Open About Me"
-                  className="h-16 w-16 overflow-hidden rounded-full ring-2 ring-white/20 shadow-lg active:scale-95 transition-transform"
+                  className="h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-white/20 shadow-lg active:scale-95 transition-transform"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -230,22 +230,13 @@ export default function DesktopIcons() {
                     className="h-full w-full object-cover object-[50%_5%]"
                   />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => openWindow("settings")}
-                  aria-label="Change Wallpaper Theme"
-                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-white/85 active:scale-95 transition-transform"
-                >
-                  <FiSettings size={10} />
-                  <span>Theme</span>
-                </button>
               </div>
             </div>
 
             {/* 4x1 Empty Space */}
             <div className="col-span-4 row-span-1" aria-hidden="true" />
 
-            {/* 4x1 Search Bar (occupies 1 exact grid row, pill centered vertically) */}
+            {/* 4x1 Search Bar (inset to match About Me card & outer icon edges) */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -255,16 +246,16 @@ export default function DesktopIcons() {
                   openWindow(filteredMobileExtras[0].id);
                 }
               }}
-              className="col-span-4 row-span-1 flex items-center"
+              className="col-span-4 row-span-1 flex items-center px-2.5"
             >
               <div
                 style={{
                   backgroundColor: m3.pillBg,
                   borderColor: m3.widgetBorder,
                 }}
-                className="flex h-12 w-full items-center gap-2.5 rounded-full border px-4 text-xs text-white backdrop-blur-xl focus-within:border-[#E95420] transition-colors"
+                className="flex h-12 w-full items-center gap-2.5 rounded-full border px-4 text-xs text-white backdrop-blur-xl focus-within:border-[var(--accent)] transition-colors"
               >
-                <BsSearch size={13} className="shrink-0 text-[#E95420]" />
+                <BsSearch size={13} className="shrink-0 text-[var(--accent)]" />
                 <input
                   type="search"
                   value={mobileSearch}
@@ -286,21 +277,21 @@ export default function DesktopIcons() {
               </div>
             </form>
 
-            {/* 1x1 Equal-Height Android Circular App Icons */}
+            {/* 1x1 Equal-Height Android Squircle App Icons (matching bottom dock) */}
             {filteredMobileIcons.map((icon) => (
               <button
                 key={icon.id}
                 type="button"
                 aria-label={`Open ${icon.mobileLabel}`}
                 onClick={() => openIcon(icon.id)}
-                className="col-span-1 row-span-1 flex h-full w-full flex-col items-center justify-center gap-1.5 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                className="col-span-1 row-span-1 flex h-full w-full flex-col items-center justify-center gap-1.5 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
                 <div
                   style={{
                     backgroundColor: m3.tileBg,
                     borderColor: m3.widgetBorder,
                   }}
-                  className="flex h-12 w-12 items-center justify-center rounded-full border shadow-md backdrop-blur-xl"
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl border shadow-md backdrop-blur-xl"
                 >
                   {icon.mobileIcon}
                 </div>
@@ -318,14 +309,14 @@ export default function DesktopIcons() {
                   type="button"
                   aria-label={`Open ${extra.label}`}
                   onClick={() => openWindow(extra.id)}
-                  className="col-span-1 row-span-1 flex h-full w-full flex-col items-center justify-center gap-1.5 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                  className="col-span-1 row-span-1 flex h-full w-full flex-col items-center justify-center gap-1.5 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                 >
                   <div
                     style={{
                       backgroundColor: m3.tileBg,
                       borderColor: m3.widgetBorder,
                     }}
-                    className="flex h-12 w-12 items-center justify-center rounded-full border shadow-md backdrop-blur-xl"
+                    className="flex h-12 w-12 items-center justify-center rounded-2xl border shadow-md backdrop-blur-xl"
                   >
                     {extra.icon}
                   </div>
@@ -355,7 +346,7 @@ export default function DesktopIcons() {
             key={icon.id}
             type="button"
             aria-label={`Open ${icon.label}`}
-            className="relative flex-none flex flex-col items-center justify-center w-28 h-26 rounded-lg hover:bg-white/10 cursor-pointer transition-colors group select-none focus-visible:outline-2 focus-visible:outline-[#E95420]"
+            className="relative flex-none flex flex-col items-center justify-center w-28 h-26 rounded-lg hover:bg-white/10 cursor-pointer transition-colors group select-none focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             onClick={() => openIcon(icon.id)}
           >
             <div className="text-white drop-shadow-md group-hover:scale-105 transition-transform">

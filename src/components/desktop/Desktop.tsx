@@ -1,7 +1,8 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
-import { useSystemContext } from "@/contexts/SystemContext";
+import { useSystemContext, WALLPAPER_HERO } from "@/contexts/SystemContext";
 import Taskbar from "./Taskbar";
 
 // Import components
@@ -22,14 +23,26 @@ import MarkdownViewerApp from "../apps/MarkdownViewerApp";
 import UbuntuCyberWallpaper from "../3d/UbuntuCyberWallpaper";
 
 export default function Desktop() {
-  const { isLoggedIn, wallpaper } = useSystemContext();
+  const { isLoggedIn, wallpaper, wallpaperKey } = useSystemContext();
+  const theme = WALLPAPER_HERO[wallpaperKey] ?? WALLPAPER_HERO.ubuntuDefault;
 
   if (!isLoggedIn) {
     return <LoginScreen />;
   }
 
   return (
-    <div className="h-[100dvh] w-screen flex flex-col overflow-hidden relative select-none">
+    <div
+      style={
+        {
+          "--accent": theme.accent,
+          "--accent-hover": theme.accentHover,
+          "--accent-text": theme.accentText,
+          "--accent-soft-text": theme.accentSoftText,
+          "--ink": theme.ink,
+        } as React.CSSProperties
+      }
+      className="h-[100dvh] w-screen flex flex-col overflow-hidden relative select-none"
+    >
       {/* Background Image */}
       <div className="absolute inset-0 z-0 bg-[#2c001e]">
         <UbuntuCyberWallpaper />

@@ -106,7 +106,7 @@ const VFS: Record<string, FileNode[]> = {
         "### About Me\n\nInteractive web profile showcasing my background, experience, projects, and awards.",
       size: "18 KB",
       date: "Recent",
-      icon: <FiUser size={44} className="text-[#E95420] mb-2" />,
+      icon: <FiUser size={44} className="text-[var(--accent)] mb-2" />,
     },
     {
       type: "file",
@@ -116,7 +116,7 @@ const VFS: Record<string, FileNode[]> = {
         "### Technologies\n\nOpen the Skills app to browse my technical experience.",
       size: "12 KB",
       date: "Recent",
-      icon: <FiFileText size={44} className="text-[#E95420] mb-2" />,
+      icon: <FiFileText size={44} className="text-[var(--accent)] mb-2" />,
     },
     {
       type: "file",
@@ -126,7 +126,7 @@ const VFS: Record<string, FileNode[]> = {
         "### Projects Showcase\n\nInteractive showcase of my cybersecurity, DevOps, and full-stack builds.",
       size: "24 KB",
       date: "Recent",
-      icon: <FiLayers size={44} className="text-[#E95420] mb-2" />,
+      icon: <FiLayers size={44} className="text-[var(--accent)] mb-2" />,
     },
     {
       type: "file",
@@ -147,7 +147,7 @@ const VFS: Record<string, FileNode[]> = {
         "### Contact\n\nEmail, GitHub, LinkedIn, and website links.",
       size: "4 KB",
       date: "Recent",
-      icon: <FiMail size={44} className="text-[#E95420] mb-2" />,
+      icon: <FiMail size={44} className="text-[var(--accent)] mb-2" />,
     },
   ],
   "/Documents": [
@@ -260,7 +260,7 @@ const VFS: Record<string, FileNode[]> = {
         "### About Me\n\nInteractive web profile showcasing my background, experience, projects, and awards.",
       size: "18 KB",
       date: "Recent",
-      icon: <FiUser size={44} className="text-[#E95420] mb-2" />,
+      icon: <FiUser size={44} className="text-[var(--accent)] mb-2" />,
     },
     {
       type: "file",
@@ -372,7 +372,7 @@ export default function FileExplorerApp() {
 
   return (
     <Window id="projects" defaultSize={{ width: 1000, height: 700 }}>
-      <div className="font-ubuntu bg-[#f7f5f2] h-full w-full flex text-[#2c001e]">
+      <div className="font-ubuntu bg-[#f7f5f2] h-full w-full flex text-[var(--ink)]">
         {/* Wallpaper-synced Dark Sidebar */}
         <aside
           style={{ backgroundColor: sidebarBg }}
@@ -394,9 +394,9 @@ export default function FileExplorerApp() {
                 onClick={() => openPath(path)}
                 aria-current={currentPath === path ? "page" : undefined}
                 className={clsx(
-                  "w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                  "w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
                   currentPath === path
-                    ? "bg-[#E95420] text-white font-semibold shadow-sm"
+                    ? "bg-[var(--accent)] text-white font-semibold shadow-sm"
                     : "text-white/75 hover:bg-white/10 hover:text-white",
                 )}
               >
@@ -420,9 +420,9 @@ export default function FileExplorerApp() {
                 onClick={() => openPath(path)}
                 aria-current={currentPath === path ? "page" : undefined}
                 className={clsx(
-                  "w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                  "w-full rounded-lg px-3 py-2 text-left flex items-center gap-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
                   currentPath === path
-                    ? "bg-[#E95420] text-white font-semibold shadow-sm"
+                    ? "bg-[var(--accent)] text-white font-semibold shadow-sm"
                     : "text-white/75 hover:bg-white/10 hover:text-white",
                 )}
               >
@@ -439,7 +439,7 @@ export default function FileExplorerApp() {
           <header className="h-12 bg-[#f7f5f2] flex items-center px-4 border-b border-[#e4ddd8] space-x-2 shrink-0">
             <button
               type="button"
-              className="md:hidden rounded p-2 text-[#2c001e]"
+              className="md:hidden rounded p-2 text-[var(--ink)]"
               aria-label="Browse locations"
               aria-expanded={showMobileLocations}
               onClick={() => setShowMobileLocations(!showMobileLocations)}
@@ -453,7 +453,7 @@ export default function FileExplorerApp() {
                     className={clsx(
                       "px-2 py-1 rounded cursor-pointer transition-colors text-sm outline-none whitespace-nowrap",
                       idx === arr.length - 1
-                        ? "text-[#2c001e] font-bold"
+                        ? "text-[var(--ink)] font-bold"
                         : "text-[#61525d] hover:bg-[#ebe4df]",
                     )}
                     onClick={() => {
@@ -469,13 +469,13 @@ export default function FileExplorerApp() {
                     {crumb.replace(/_/g, " ")}
                   </button>
                   {idx < arr.length - 1 && (
-                    <FiChevronRight className="text-[#a94a25] text-xs shrink-0" />
+                    <FiChevronRight className="text-[var(--accent-text)] text-xs shrink-0" />
                   )}
                 </React.Fragment>
               ))}
             </nav>
 
-            <div className="ml-auto w-48 lg:w-64 h-8 rounded-full border border-[#d6cdc7] bg-white/80 flex items-center px-3 text-[#2c001e] text-sm hidden sm:flex focus-within:border-[#E95420]">
+            <div className="ml-auto w-48 lg:w-64 h-8 rounded-full border border-[#d6cdc7] bg-white/80 flex items-center px-3 text-[var(--ink)] text-sm hidden sm:flex focus-within:border-[var(--accent)]">
               <FiSearch className="mr-2 text-[#61525d] shrink-0" />
               <input
                 type="text"
@@ -505,9 +505,9 @@ export default function FileExplorerApp() {
                   key={path}
                   onClick={() => openPath(path)}
                   className={clsx(
-                    "rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                    "rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
                     currentPath === path
-                      ? "bg-[#E95420] text-white"
+                      ? "bg-[var(--accent)] text-white"
                       : "bg-white/10 text-white/85 hover:bg-white/20",
                   )}
                 >
@@ -531,7 +531,7 @@ export default function FileExplorerApp() {
                   style={{ background: heroTheme.heroGradient }}
                   className="-mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-6 px-6 py-7 text-white border-b border-[#e4ddd8]"
                 >
-                  <p className="text-xs font-medium text-[#E95420]">
+                  <p className="text-xs font-medium text-[var(--accent)]">
                     Honors &amp; Competitions
                   </p>
                   <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">
@@ -572,12 +572,12 @@ export default function FileExplorerApp() {
                             name: achievement.title,
                           });
                         }}
-                        className="group flex w-full items-center justify-between gap-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                        className="group flex w-full items-center justify-between gap-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                       >
                         <div className="flex min-w-0 items-start gap-3.5">
                           <FcApproval size={28} className="mt-0.5 shrink-0" />
                           <span className="min-w-0">
-                            <strong className="block text-base font-bold text-[#2c001e] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#b3441d]">
+                            <strong className="block text-base font-bold text-[var(--ink)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent-text)]">
                               {achievement.title}
                             </strong>
                             <span className="block text-sm text-[#61525d] mt-0.5">
@@ -585,7 +585,7 @@ export default function FileExplorerApp() {
                             </span>
                           </span>
                         </div>
-                        <span className="shrink-0 text-xs font-semibold text-[#b3441d] opacity-80 transition-opacity group-hover:opacity-100">
+                        <span className="shrink-0 text-xs font-semibold text-[var(--accent-text)] opacity-80 transition-opacity group-hover:opacity-100">
                           {"certificateLabel" in achievement
                             ? achievement.certificateLabel
                             : "View certificate"}
@@ -602,9 +602,9 @@ export default function FileExplorerApp() {
                         type="button"
                         key={idx}
                         className={clsx(
-                          "flex flex-col items-center justify-start p-3.5 rounded-xl cursor-pointer group transition-all border text-left focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                          "flex flex-col items-center justify-start p-3.5 rounded-xl cursor-pointer group transition-all border text-left focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
                           isSelected
-                            ? "bg-white/90 border-[#E95420]/50 shadow-sm scale-[1.02]"
+                            ? "bg-white/90 border-[var(--accent)]/50 shadow-sm scale-[1.02]"
                             : "border-transparent hover:bg-[#ebe4df]/70 hover:border-[#e4ddd8]",
                         )}
                         onClick={() => handleItemClick(item)}
@@ -628,8 +628,8 @@ export default function FileExplorerApp() {
                           className={clsx(
                             "text-xs text-center break-words w-full mt-1.5 transition-colors",
                             isSelected
-                              ? "text-[#E95420] font-bold"
-                              : "text-[#4b4248] group-hover:text-[#2c001e]",
+                              ? "text-[var(--accent)] font-bold"
+                              : "text-[#4b4248] group-hover:text-[var(--ink)]",
                           )}
                         >
                           {item.name.replace(/_/g, " ")}
@@ -661,7 +661,7 @@ export default function FileExplorerApp() {
                   <button
                     type="button"
                     onClick={() => setSelectedFile(null)}
-                    className="md:hidden text-sm font-semibold text-[#E95420] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                    className="md:hidden text-sm font-semibold text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                   >
                     ← Back to files
                   </button>
@@ -672,7 +672,7 @@ export default function FileExplorerApp() {
                     type="button"
                     aria-label="Close file details"
                     onClick={() => setSelectedFile(null)}
-                    className="hidden md:block text-[#61525d] hover:text-[#E95420] rounded-full p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                    className="hidden md:block text-[#61525d] hover:text-[var(--accent)] rounded-full p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                   >
                     <FiX />
                   </button>
@@ -689,13 +689,13 @@ export default function FileExplorerApp() {
                     </div>
                   </div>
 
-                  <h3 className="font-bold text-xl text-[#2c001e] text-center mb-1 leading-tight">
+                  <h3 className="font-bold text-xl text-[var(--ink)] text-center mb-1 leading-tight">
                     {selectedFile.name.replace(/_/g, " ")}
                   </h3>
                   <button
                     type="button"
                     onClick={() => openFile(selectedFile)}
-                    className="mt-4 mb-5 w-full rounded-full bg-[#E95420] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#cb4213] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E95420]"
+                    className="mt-4 mb-5 w-full rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                   >
                     {selectedFile.name === "Damindu_De_Silva_CV.pdf"
                       ? "Open PDF"
@@ -712,15 +712,15 @@ export default function FileExplorerApp() {
 
                   <div
                     className="text-sm text-[#4b4248] leading-relaxed border-t border-[#e4ddd8] pt-5 min-h-[100px] overflow-auto
-                    [&>h1]:text-xl [&>h1]:font-bold [&>h1]:mb-3 [&>h1]:text-[#2c001e]
-                    [&>h2]:text-lg [&>h2]:font-semibold [&>h2]:mt-4 [&>h2]:mb-2 [&>h2]:text-[#2c001e]
-                    [&>h3]:text-base [&>h3]:font-semibold [&>h3]:mt-3 [&>h3]:mb-1 [&>h3]:text-[#2c001e]
+                    [&>h1]:text-xl [&>h1]:font-bold [&>h1]:mb-3 [&>h1]:text-[var(--ink)]
+                    [&>h2]:text-lg [&>h2]:font-semibold [&>h2]:mt-4 [&>h2]:mb-2 [&>h2]:text-[var(--ink)]
+                    [&>h3]:text-base [&>h3]:font-semibold [&>h3]:mt-3 [&>h3]:mb-1 [&>h3]:text-[var(--ink)]
                     [&>p]:mb-3 [&>p]:leading-relaxed
                     [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-3 [&>ul>li]:mb-1
                     [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-3 [&>ol>li]:mb-1
-                    [&>a]:text-[#b3441d] [&>a]:underline [&>a:hover]:text-[#E95420]
+                    [&>a]:text-[var(--accent-text)] [&>a]:underline [&>a:hover]:text-[var(--accent)]
                     [&>pre]:bg-[#300a24] [&>pre]:p-3 [&>pre]:rounded-lg [&>pre]:overflow-x-auto [&>pre]:mb-3 [&>pre]:text-white/90
-                    [&>code]:bg-[#ebe4df] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-[#a94a25]
+                    [&>code]:bg-[#ebe4df] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-[var(--accent-text)]
                   "
                   >
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>

@@ -20,14 +20,14 @@ export default function MarkdownViewerApp() {
 
   return (
     <Window id="markdownviewer" defaultSize={{ width: 840, height: 620 }}>
-      <div className="font-ubuntu h-full w-full bg-[#f7f5f2] flex flex-col text-[#2c001e]">
+      <div className="font-ubuntu h-full w-full bg-[#f7f5f2] flex flex-col text-[var(--ink)]">
         {/* Wallpaper-Synced Toolbar */}
         <header
           style={{ background: heroTheme.heroGradient }}
           className="h-12 border-b border-white/10 flex items-center justify-between px-5 text-white z-10 shrink-0"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <FiFileText size={16} className="shrink-0 text-[#E95420]" />
+            <FiFileText size={16} className="shrink-0 text-[var(--accent)]" />
             <span className="text-sm font-semibold truncate">{name}</span>
           </div>
           <span className="hidden sm:inline text-[11px] font-medium text-white/60">
@@ -46,16 +46,16 @@ export default function MarkdownViewerApp() {
         >
           <article
             className="mx-auto max-w-3xl text-[#4b4248] leading-relaxed
-            [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:tracking-tight [&>h1]:mb-5 [&>h1]:pb-3 [&>h1]:border-b [&>h1]:border-[#e4ddd8] [&>h1]:text-[#2c001e]
-            [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:tracking-tight [&>h2]:mt-8 [&>h2]:mb-3 [&>h2]:text-[#2c001e]
-            [&>h3]:text-xl [&>h3]:font-bold [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:pb-2 [&>h3]:border-b [&>h3]:border-[#e4ddd8] [&>h3]:text-[#2c001e]
+            [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:tracking-tight [&>h1]:mb-5 [&>h1]:pb-3 [&>h1]:border-b [&>h1]:border-[#e4ddd8] [&>h1]:text-[var(--ink)]
+            [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:tracking-tight [&>h2]:mt-8 [&>h2]:mb-3 [&>h2]:text-[var(--ink)]
+            [&>h3]:text-xl [&>h3]:font-bold [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:pb-2 [&>h3]:border-b [&>h3]:border-[#e4ddd8] [&>h3]:text-[var(--ink)]
             [&>p]:mb-4 [&>p]:leading-relaxed
-            [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-5 [&>ul>li]:mb-2 [&>ul>li]:marker:text-[#E95420]
-            [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-5 [&>ol>li]:mb-2 [&>ol>li]:marker:text-[#E95420]
-            [&>a]:font-semibold [&>a]:text-[#b3441d] [&>a]:underline [&>a]:underline-offset-2 [&>a:hover]:text-[#E95420]
+            [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-5 [&>ul>li]:mb-2 [&>ul>li]:marker:text-[var(--accent)]
+            [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-5 [&>ol>li]:mb-2 [&>ol>li]:marker:text-[var(--accent)]
+            [&>a]:font-semibold [&>a]:text-[var(--accent-text)] [&>a]:underline [&>a]:underline-offset-2 [&>a:hover]:text-[var(--accent)]
             [&>pre]:bg-[#300a24] [&>pre]:text-white/90 [&>pre]:p-4 [&>pre]:rounded-xl [&>pre]:overflow-x-auto [&>pre]:mb-6 [&>pre]:text-sm
-            [&>code]:bg-[#ebe4df] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-[#a94a25] [&>code]:text-sm
-            [&>blockquote]:border-l-2 [&>blockquote]:border-[#E95420] [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-[#61525d] [&>blockquote]:my-5
+            [&>code]:bg-[#ebe4df] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-[var(--accent-text)] [&>code]:text-sm
+            [&>blockquote]:border-l-2 [&>blockquote]:border-[var(--accent)] [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-[#61525d] [&>blockquote]:my-5
           "
           >
             {content ? (

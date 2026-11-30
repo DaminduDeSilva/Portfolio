@@ -2,6 +2,8 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Window from "../desktop/Window";
+import { useWindowContext } from "@/contexts/WindowContext";
+import { useSystemContext, WALLPAPER_HERO } from "@/contexts/SystemContext";
 import { profile } from "@/data/profile";
 import { currentProjects } from "@/data/currentProjects";
 
@@ -17,6 +19,9 @@ const Prompt = () => (
 );
 
 export default function TerminalApp() {
+  const { closeWindow } = useWindowContext();
+  const { wallpaperKey } = useSystemContext();
+  const heroTheme = WALLPAPER_HERO[wallpaperKey] ?? WALLPAPER_HERO.ubuntuDefault;
   const [input, setInput] = useState("");
   const [output, setOutput] = useState<OutputLine[]>([
     { id: 1, text: "Ubuntu 24.04 LTS (GNU/Linux 6.8.0-31-generic x86_64)" },
@@ -38,6 +43,32 @@ export default function TerminalApp() {
   }, [output]);
 
   const handleCommand = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.ctrlKey && e.key.toLowerCase() === "c") {
+      const selected = window.getSelection()?.toString();
+      if (selected) return;
+      e.preventDefault();
+      setOutput((prev) => [
+        ...prev,
+        {
+          id: Date.now(),
+          text: (
+            <span>
+              <Prompt />
+              {input}^C
+            </span>
+          ),
+        },
+      ]);
+      setInput("");
+      return;
+    }
+
+    if (e.ctrlKey && e.key.toLowerCase() === "l") {
+      e.preventDefault();
+      setOutput([]);
+      return;
+    }
+
     if (e.key === "Enter") {
       const command = input.trim().toLowerCase();
 
@@ -66,8 +97,14 @@ export default function TerminalApp() {
             { id: Date.now() + 5, text: "  contact    Show contact information" },
             { id: Date.now() + 6, text: "  ls         List directory contents" },
             { id: Date.now() + 7, text: "  clear      Clear terminal output" },
+            { id: Date.now() + 8, text: "  exit       Close terminal" },
           );
           break;
+        case "exit":
+        case "quit":
+          setInput("");
+          closeWindow("terminal");
+          return;
         case "about":
           newOutput.push(
             {
@@ -165,7 +202,10 @@ export default function TerminalApp() {
           Background: `#300a24`
           Text: `#eeeeee`
       */}
-      <div className="w-full h-full min-h-0 bg-[#300a24] text-[#eeeeee] font-mono text-sm flex flex-col overflow-hidden">
+      <div
+        style={{ backgroundColor: heroTheme.heroBg }}
+        className="w-full h-full min-h-0 text-[#eeeeee] font-mono text-sm flex flex-col overflow-hidden transition-colors duration-300"
+      >
         <div
           ref={terminalScrollRef}
           className="flex-1 min-h-0 p-4 overflow-y-auto overflow-x-hidden cursor-text break-words"

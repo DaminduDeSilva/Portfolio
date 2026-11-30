@@ -110,7 +110,7 @@ export default function Taskbar() {
                 className={clsx(
                   "relative flex h-11 w-11 items-center justify-center rounded-2xl transition-all active:scale-90",
                   isActive
-                    ? "bg-[#E95420] text-white shadow-md"
+                    ? "bg-[var(--accent)] text-white shadow-md"
                     : isOpen
                       ? "bg-white/15 text-white"
                       : "bg-white/8 text-white/85",
@@ -128,7 +128,7 @@ export default function Taskbar() {
             onClick={() => setShowMenu(!showMenu)}
             className={clsx(
               "flex h-11 w-11 items-center justify-center rounded-2xl transition-all active:scale-90",
-              showMenu ? "bg-[#E95420] text-white" : "bg-white/10 text-[#E95420]",
+              showMenu ? "bg-[var(--accent)] text-white" : "bg-white/10 text-[var(--accent)]",
             )}
           >
             <FiGrid size={20} />
@@ -163,12 +163,12 @@ export default function Taskbar() {
             aria-expanded={showMenu}
             onClick={() => setShowMenu(!showMenu)}
             className={clsx(
-              "w-11 h-11 flex items-center justify-center rounded-md transition-all duration-200 hover:bg-white/10 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E95420]",
+              "w-11 h-11 flex items-center justify-center rounded-md transition-all duration-200 hover:bg-white/10 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
               showMenu && "bg-white/10",
             )}
             title="Applications"
           >
-            <div className="w-9 h-9 rounded-md flex items-center justify-center text-[#E95420]">
+            <div className="w-9 h-9 rounded-md flex items-center justify-center text-[var(--accent)]">
               <FiGrid size={21} />
             </div>
           </button>
@@ -188,7 +188,7 @@ export default function Taskbar() {
                 onClick={() => openWindow(app.id)}
                 className={clsx(
                   "group relative w-11 h-11 flex items-center justify-center rounded-md cursor-pointer transition-all duration-200",
-                  "hover:bg-white/10 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                  "hover:bg-white/10 active:scale-95 focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
                   !["resume", "about", "projects", "contact"].includes(app.id) && "hidden sm:flex",
                   isOpen ? "bg-white/5" : "",
                 )}
@@ -198,7 +198,7 @@ export default function Taskbar() {
                   className={clsx(
                     "w-8 h-8 rounded-md flex items-center justify-center transition-all duration-200",
                     isActive
-                      ? "text-[#ffd1bf] bg-[#E95420]/35 shadow-inner"
+                      ? "text-[#ffd1bf] bg-[var(--accent)]/35 shadow-inner"
                       : "text-gray-200 bg-white/5",
                   )}
                 >
@@ -208,9 +208,9 @@ export default function Taskbar() {
                 {isOpen && (
                   <div
                     className={clsx(
-                      "absolute bottom-0 h-1 bg-[#E95420] rounded-t-md transition-all duration-200",
+                      "absolute bottom-0 h-1 bg-[var(--accent)] rounded-t-md transition-all duration-200",
                       isActive
-                        ? "w-5 shadow-[0_0_8px_#E95420]"
+                        ? "w-5 shadow-[0_0_8px_var(--accent)]"
                         : "w-1.5 opacity-50",
                     )}
                   />
@@ -240,7 +240,7 @@ export default function Taskbar() {
                   onClick={() => openWindow(id)}
                   className={clsx(
                     "group relative w-11 h-11 flex items-center justify-center rounded-md cursor-pointer transition-all duration-200",
-                    "hover:bg-white/10 active:scale-95 bg-white/5 focus-visible:outline-2 focus-visible:outline-[#E95420]",
+                    "hover:bg-white/10 active:scale-95 bg-white/5 focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
                   )}
                   title={label}
                 >
@@ -248,7 +248,7 @@ export default function Taskbar() {
                     className={clsx(
                       "w-8 h-8 rounded-md flex items-center justify-center transition-all duration-200",
                       isActive
-                        ? "text-[#ffd1bf] bg-[#E95420]/35 shadow-inner"
+                        ? "text-[#ffd1bf] bg-[var(--accent)]/35 shadow-inner"
                         : "text-gray-200 bg-white/5",
                     )}
                   >
@@ -256,9 +256,9 @@ export default function Taskbar() {
                   </div>
                   <div
                     className={clsx(
-                      "absolute bottom-0 h-1 bg-[#E95420] rounded-t-md transition-all duration-200",
+                      "absolute bottom-0 h-1 bg-[var(--accent)] rounded-t-md transition-all duration-200",
                       isActive
-                        ? "w-5 shadow-[0_0_8px_#E95420]"
+                        ? "w-5 shadow-[0_0_8px_var(--accent)]"
                         : "w-1.5 opacity-50",
                     )}
                   />
@@ -328,8 +328,8 @@ export default function Taskbar() {
               </button>
             </div>
 
-            <div className="w-full h-11 bg-white/12 rounded-full border border-white/20 focus-within:border-[#E95420] flex items-center px-4 transition-colors">
-              <BsSearch size={14} className="text-[#E95420] mr-2.5 shrink-0" />
+            <div className="w-full h-11 bg-white/12 rounded-full border border-white/20 focus-within:border-[var(--accent)] flex items-center px-4 transition-colors">
+              <BsSearch size={14} className="text-[var(--accent)] mr-2.5 shrink-0" />
               <input
                 autoFocus
                 type="text"
@@ -373,21 +373,21 @@ export default function Taskbar() {
                         openWindow(app.id);
                         setShowMenu(false);
                       }}
-                      className="group relative flex h-full w-full flex-col items-center justify-center gap-2 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-90 focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                      className="group relative flex h-full w-full flex-col items-center justify-center gap-2 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-90 focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                     >
                       <div
                         className={clsx(
-                          "relative w-13 h-13 rounded-full flex items-center justify-center border transition-all shadow-md [&>svg]:w-5 [&>svg]:h-5",
+                          "relative w-12 h-12 rounded-2xl flex items-center justify-center border transition-all shadow-md [&>svg]:w-5 [&>svg]:h-5",
                           isActive
-                            ? "bg-[#E95420] border-[#E95420] text-white shadow-lg"
-                            : "bg-white/12 border-white/15 text-[#ffb59a] group-hover:bg-[#E95420] group-hover:border-[#E95420] group-hover:text-white",
+                            ? "bg-[var(--accent)] border-[var(--accent)] text-white shadow-lg"
+                            : "bg-white/12 border-white/15 text-[var(--accent-soft-text)] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-white",
                         )}
                       >
                         {app.icon}
                         {isOpen && (
                           <span
                             aria-hidden="true"
-                            className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#28071e] bg-[#E95420]"
+                            className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#28071e] bg-[var(--accent)]"
                           />
                         )}
                       </div>
@@ -433,7 +433,7 @@ export default function Taskbar() {
               type="button"
               aria-label="Log out and show OS login"
               onClick={logout}
-              className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer text-white/70 hover:text-[#E95420] transition-colors"
+              className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer text-white/70 hover:text-[var(--accent)] transition-colors"
               title="Lock / Log Out"
             >
               <svg

@@ -71,7 +71,7 @@ export default function ContactApp() {
 
   return (
     <Window id="contact" defaultSize={{ width: 900, height: 640 }}>
-      <div className="font-ubuntu relative flex h-full w-full flex-col overflow-y-auto overflow-x-hidden bg-[#f7f5f2] text-[#2c001e]">
+      <div className="font-ubuntu relative flex h-full w-full flex-col overflow-y-auto overflow-x-hidden bg-[#f7f5f2] text-[var(--ink)]">
         {/* Deep wallpaper-synced hero header */}
         <section
           onPointerMove={handlePointerMove}
@@ -87,7 +87,7 @@ export default function ContactApp() {
           )}
 
           <div className="relative mx-auto max-w-4xl">
-            <p className="text-xs font-medium text-[#E95420] sm:text-sm">
+            <p className="text-xs font-medium text-[var(--accent)] sm:text-sm">
               Contact · {profile.name}
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -98,7 +98,7 @@ export default function ContactApp() {
               collaborating on interesting systems projects.
             </p>
             <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-white/70">
-              <FiMapPin size={12} className="text-[#E95420]" />
+              <FiMapPin size={12} className="text-[var(--accent)]" />
               <span>{profile.location}</span>
             </p>
           </div>
@@ -118,12 +118,12 @@ export default function ContactApp() {
             <div className="group flex flex-wrap items-center justify-between gap-4 py-5">
               <a
                 href={`mailto:${profile.email}`}
-                className="flex min-w-0 items-center gap-4 focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                className="flex min-w-0 items-center gap-4 focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
-                <FiMail size={20} className="shrink-0 text-[#E95420]" />
+                <FiMail size={20} className="shrink-0 text-[var(--accent)]" />
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[#61525d]">Email</p>
-                  <p className="truncate text-lg font-bold text-[#2c001e] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#b3441d]">
+                  <p className="truncate text-lg font-bold text-[var(--ink)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent-text)]">
                     {profile.email}
                   </p>
                 </div>
@@ -133,7 +133,7 @@ export default function ContactApp() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#cfc5bf] bg-[#f7f5f2] px-3.5 py-1.5 text-xs font-semibold text-[#2c001e] transition-colors hover:border-[#2c001e] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#cfc5bf] bg-[#f7f5f2] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                 >
                   {copied ? (
                     <>
@@ -149,7 +149,7 @@ export default function ContactApp() {
                 </button>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#E95420] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#cb4213] focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                 >
                   <span>Send mail</span>
                   <FiArrowUpRight size={13} />
@@ -164,20 +164,20 @@ export default function ContactApp() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 py-5 transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
                 <div className="flex min-w-0 items-center gap-4">
-                  <Icon size={20} className="shrink-0 text-[#E95420]" />
+                  <Icon size={20} className="shrink-0 text-[var(--accent)]" />
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-[#61525d]">
                       {label}
                     </p>
-                    <p className="truncate text-lg font-bold text-[#2c001e] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#b3441d]">
+                    <p className="truncate text-lg font-bold text-[var(--ink)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent-text)]">
                       {value}
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#b3441d] opacity-80 transition-opacity group-hover:opacity-100">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--accent-text)] opacity-80 transition-opacity group-hover:opacity-100">
                   <span>Open</span>
                   <FiArrowUpRight
                     size={14}

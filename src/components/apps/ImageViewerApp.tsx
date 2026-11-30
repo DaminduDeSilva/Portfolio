@@ -36,21 +36,21 @@ export default function ImageViewerApp() {
 
   return (
     <Window id="imageviewer" defaultSize={{ width: 860, height: 640 }}>
-      <div className="font-ubuntu h-full w-full bg-[#f7f5f2] flex flex-col text-[#2c001e]">
+      <div className="font-ubuntu h-full w-full bg-[#f7f5f2] flex flex-col text-[var(--ink)]">
         {/* Wallpaper-Synced Toolbar */}
         <header
           style={{ background: heroTheme.heroGradient }}
           className="min-h-12 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-2 text-white z-10 shrink-0"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <FiImage size={16} className="shrink-0 text-[#E95420]" />
+            <FiImage size={16} className="shrink-0 text-[var(--accent)]" />
             <span className="text-sm font-semibold truncate">{name}</span>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setScale((prev) => Math.max(0.25, prev - 0.25))}
-              className="p-1.5 hover:bg-white/10 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              className="p-1.5 hover:bg-white/10 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               title="Zoom Out"
               aria-label="Zoom Out"
             >
@@ -62,7 +62,7 @@ export default function ImageViewerApp() {
             <button
               type="button"
               onClick={() => setScale((prev) => Math.min(3, prev + 0.25))}
-              className="p-1.5 hover:bg-white/10 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              className="p-1.5 hover:bg-white/10 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               title="Zoom In"
               aria-label="Zoom In"
             >
@@ -72,7 +72,7 @@ export default function ImageViewerApp() {
             <button
               type="button"
               onClick={() => setRotation((prev) => (prev + 90) % 360)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#E95420]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               title="Rotate Image"
             >
               <FiRotateCw size={13} />
@@ -82,7 +82,7 @@ export default function ImageViewerApp() {
               <a
                 href={link}
                 download={name}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#E95420] hover:bg-[#cb4213] text-white px-3.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-white"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-3.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-white"
               >
                 <FiDownload size={13} />
                 <span>Download</span>

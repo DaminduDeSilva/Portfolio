@@ -46,6 +46,11 @@ export const WALLPAPER_HERO: Record<
     heroGradient: string;
     spotlightRgba: string;
     portraitGlow: string;
+    accent: string;
+    accentHover: string;
+    accentText: string;
+    accentSoftText: string;
+    ink: string;
   }
 > = {
   ubuntuDefault: {
@@ -54,20 +59,35 @@ export const WALLPAPER_HERO: Record<
       "linear-gradient(135deg, #4f143b 0%, #340b26 52%, #5c2015 100%)",
     spotlightRgba: "rgba(233, 84, 32, 0.24)",
     portraitGlow: "rgba(233, 84, 32, 0.28)",
+    accent: "#E95420",
+    accentHover: "#cb4213",
+    accentText: "#b3441d",
+    accentSoftText: "#ffb59a",
+    ink: "#2c001e",
   },
   ubuntuPurple: {
     heroBg: "#38114f",
     heroGradient:
       "linear-gradient(135deg, #4f1970 0%, #2e0d43 52%, #5e227d 100%)",
-    spotlightRgba: "rgba(192, 132, 252, 0.24)",
-    portraitGlow: "rgba(192, 132, 252, 0.28)",
+    spotlightRgba: "rgba(192, 132, 252, 0.26)",
+    portraitGlow: "rgba(192, 132, 252, 0.30)",
+    accent: "#a855f7",
+    accentHover: "#9333ea",
+    accentText: "#7e22ce",
+    accentSoftText: "#e9d5ff",
+    ink: "#240a33",
   },
   darkminimal: {
     heroBg: "#1e293b",
     heroGradient:
       "linear-gradient(135deg, #2b3a50 0%, #182232 52%, #334155 100%)",
-    spotlightRgba: "rgba(148, 163, 184, 0.20)",
-    portraitGlow: "rgba(255, 255, 255, 0.14)",
+    spotlightRgba: "rgba(56, 189, 248, 0.22)",
+    portraitGlow: "rgba(56, 189, 248, 0.20)",
+    accent: "#0ea5e9",
+    accentHover: "#0284c7",
+    accentText: "#0369a1",
+    accentSoftText: "#bae6fd",
+    ink: "#0f172a",
   },
 };
 

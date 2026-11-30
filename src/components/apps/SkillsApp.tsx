@@ -181,27 +181,30 @@ function SkillsContent() {
         className="sticky top-0 left-0 right-0 z-30 h-[3px] origin-left bg-[#E95420]"
       />
 
-      {/* Mobile sticky category bar */}
-      <div
+      {/* Mobile sticky category pills */}
+      <nav
+        aria-label="Technology categories"
         style={{ backgroundColor: theme.heroBg }}
-        className="sticky top-[3px] z-20 flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5 text-white backdrop-blur-md @3xl:hidden"
+        className="sticky top-[3px] z-20 flex items-center gap-1.5 overflow-x-auto border-b border-white/10 px-4 py-2 text-white backdrop-blur-md @3xl:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <span className="truncate text-xs font-bold tracking-wide">
-          technologies.html
-        </span>
-        <select
-          aria-label="Jump to technology category"
-          value={activeCategory}
-          onChange={(e) => scrollTo(e.target.value)}
-          className="rounded-lg border border-white/20 bg-[#2c001e] px-2.5 py-1 text-xs font-medium text-white focus-visible:outline-2 focus-visible:outline-[#E95420]"
-        >
-          {CATEGORIES.map((c) => (
-            <option key={c.id} value={c.id}>
+        {CATEGORIES.map((c) => {
+          const isActive = activeCategory === c.id;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => scrollTo(c.id)}
+              className={`shrink-0 rounded-full px-3.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                isActive
+                  ? "bg-[#E95420] text-white shadow-sm"
+                  : "bg-white/10 text-white/75 hover:bg-white/15 hover:text-white"
+              }`}
+            >
               {c.label}
-            </option>
-          ))}
-        </select>
-      </div>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* DARK HERO */}
       <section

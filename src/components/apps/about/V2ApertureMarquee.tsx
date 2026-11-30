@@ -164,27 +164,30 @@ export default function V2ApertureMarquee() {
         className="sticky top-0 left-0 right-0 z-30 h-[3px] origin-left"
       />
 
-      {/* Mobile compact sticky section bar */}
-      <div
+      {/* Mobile compact sticky section pills */}
+      <nav
+        aria-label="About sections"
         style={{ backgroundColor: theme.heroBg }}
-        className="sticky top-[3px] z-20 flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5 text-white backdrop-blur-md @3xl:hidden"
+        className="sticky top-[3px] z-20 flex items-center gap-1.5 overflow-x-auto border-b border-white/10 px-4 py-2 text-white backdrop-blur-md @3xl:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <span className="truncate text-xs font-bold tracking-wide">
-          {profile.name}
-        </span>
-        <select
-          aria-label="Jump to section"
-          value={activeSection}
-          onChange={(e) => scrollToSection(e.target.value as AboutSectionId)}
-          className="rounded-lg border border-white/20 bg-[#2c001e] px-2.5 py-1 text-xs font-medium text-white focus-visible:outline-2 focus-visible:outline-[#E95420]"
-        >
-          {ABOUT_SECTIONS.map((s) => (
-            <option key={s.id} value={s.id}>
+        {ABOUT_SECTIONS.map((s) => {
+          const isActive = activeSection === s.id;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => scrollToSection(s.id)}
+              className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                isActive
+                  ? "bg-[#E95420] text-white shadow-sm"
+                  : "bg-white/10 text-white/75 hover:bg-white/15 hover:text-white"
+              }`}
+            >
               {s.label}
-            </option>
-          ))}
-        </select>
-      </div>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* DARK HERO MATCHED TO WALLPAPER */}
       <section

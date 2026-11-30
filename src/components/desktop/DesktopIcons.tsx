@@ -184,7 +184,7 @@ export default function DesktopIcons() {
             </div>
           </div>
 
-          {/* Pixel "At a Glance" + Material You Profile Bento Widget */}
+          {/* Pixel "At a Glance" + Material You Profile Hero Widget */}
           <button
             type="button"
             onClick={() => openWindow("about")}
@@ -192,21 +192,28 @@ export default function DesktopIcons() {
               backgroundColor: m3.widgetBg,
               borderColor: m3.widgetBorder,
             }}
-            className="w-full rounded-[24px] border p-3.5 text-left backdrop-blur-2xl shadow-xl active:scale-[0.99] transition-transform"
+            className="w-full rounded-[28px] border p-5 text-left backdrop-blur-2xl shadow-xl active:scale-[0.99] transition-transform"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-[11px] font-medium text-white/70">
+                <p className="text-xs font-medium text-white/70">
                   {dateStr}
                 </p>
-                <h2 className="mt-0.5 text-lg font-bold tracking-tight text-white truncate">
+                <h2 className="mt-1 text-2xl font-bold tracking-tight text-white truncate">
                   Damindu De Silva
                 </h2>
-                <p className="text-xs text-white/75 truncate">
+                <p className="mt-0.5 text-xs text-white/80 truncate">
                   Cybersecurity · DevOps · UoM CSE
                 </p>
+                <span
+                  style={{ backgroundColor: m3.accentPill }}
+                  className="mt-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold text-white"
+                >
+                  <span>About Me</span>
+                  <FiArrowUpRight size={12} />
+                </span>
               </div>
-              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-white/20 shadow-md">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-white/20 shadow-lg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/me.jpeg"
@@ -216,54 +223,6 @@ export default function DesktopIcons() {
               </div>
             </div>
           </button>
-
-          {/* Material You 2-Column Quick Widget Row */}
-          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => openWindow("showcase")}
-              style={{
-                backgroundColor: m3.widgetBg,
-                borderColor: m3.widgetBorder,
-              }}
-              className="flex flex-col justify-between rounded-[22px] border p-3 text-left backdrop-blur-2xl shadow-lg active:scale-95 transition-transform"
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  style={{ backgroundColor: m3.accentPill }}
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-white"
-                >
-                  <FiLayers size={14} />
-                </span>
-                <FiArrowUpRight size={14} className="text-white/60" />
-              </div>
-              <div className="mt-2">
-                <p className="text-sm font-bold text-white">Projects</p>
-                <p className="text-[11px] text-white/65">10 builds</p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => openWindow("contact")}
-              style={{
-                backgroundColor: m3.widgetBg,
-                borderColor: m3.widgetBorder,
-              }}
-              className="flex flex-col justify-between rounded-[22px] border p-3 text-left backdrop-blur-2xl shadow-lg active:scale-95 transition-transform"
-            >
-              <div className="flex items-center justify-between">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white">
-                  <FiMail size={14} />
-                </span>
-                <FiArrowUpRight size={14} className="text-white/60" />
-              </div>
-              <div className="mt-2">
-                <p className="text-sm font-bold text-white">Contact</p>
-                <p className="text-[11px] text-white/65">Get in touch</p>
-              </div>
-            </button>
-          </div>
 
           {/* Real Pixel Search Bar */}
           <form
@@ -279,7 +238,7 @@ export default function DesktopIcons() {
               backgroundColor: m3.pillBg,
               borderColor: m3.widgetBorder,
             }}
-            className="mt-2.5 mb-4 flex w-full items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs text-white backdrop-blur-xl focus-within:border-[#E95420] transition-colors"
+            className="mt-3.5 mb-5 flex w-full items-center gap-2.5 rounded-full border px-4 py-3 text-xs text-white backdrop-blur-xl focus-within:border-[#E95420] transition-colors"
           >
             <BsSearch size={13} className="shrink-0 text-[#E95420]" />
             <input

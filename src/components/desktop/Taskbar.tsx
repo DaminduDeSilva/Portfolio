@@ -9,6 +9,7 @@ import {
 } from "@/contexts/SystemContext";
 import {
   FiArrowLeft,
+  FiGrid,
   FiWifi,
   FiBattery,
   FiVolume2,
@@ -18,7 +19,7 @@ import {
   FiSettings,
   FiX,
 } from "react-icons/fi";
-import { FaEnvelope, FaTerminal, FaUbuntu } from "react-icons/fa";
+import { FaEnvelope, FaTerminal } from "react-icons/fa";
 import { BsFolder2Open, BsSearch, BsFiletypePdf } from "react-icons/bs";
 import { clsx } from "clsx";
 
@@ -130,7 +131,7 @@ export default function Taskbar() {
               showMenu ? "bg-[#E95420] text-white" : "bg-white/10 text-[#E95420]",
             )}
           >
-            <FaUbuntu size={21} />
+            <FiGrid size={20} />
           </button>
         </div>
 
@@ -155,7 +156,7 @@ export default function Taskbar() {
 
         {/* Middle: centered app icons with Ubuntu Menu Launcher at the start */}
         <div className="flex-1 sm:flex-[2] flex items-center justify-center gap-1 sm:gap-2 min-w-0">
-          {/* Ubuntu Menu Launcher */}
+          {/* Universal App Launcher */}
           <button
             type="button"
             aria-label="Open applications"
@@ -168,7 +169,7 @@ export default function Taskbar() {
             title="Applications"
           >
             <div className="w-9 h-9 rounded-md flex items-center justify-center text-[#E95420]">
-              <FaUbuntu size={24} />
+              <FiGrid size={21} />
             </div>
           </button>
 
@@ -292,13 +293,16 @@ export default function Taskbar() {
       {showMenu && (
         <div
           ref={menuRef}
-          style={{ borderColor: chrome.edgeBorder }}
-          className="font-ubuntu fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#f7f5f2] text-[#2c001e] sm:absolute sm:inset-auto sm:bottom-16 sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(540px,calc(100vw-24px))] sm:max-h-[calc(100dvh-84px)] sm:rounded-2xl sm:border sm:shadow-[0_28px_80px_-12px_rgba(0,0,0,0.85)]"
+          style={{
+            backgroundColor: chrome.menuBg,
+            borderColor: chrome.edgeBorder,
+          }}
+          className="font-ubuntu fixed inset-0 z-40 flex flex-col overflow-hidden backdrop-blur-2xl text-white sm:absolute sm:inset-auto sm:bottom-16 sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(540px,calc(100vw-24px))] sm:max-h-[calc(100dvh-84px)] sm:rounded-3xl sm:border sm:ring-1 sm:ring-white/15 sm:shadow-[0_28px_80px_-12px_rgba(0,0,0,0.85)] transition-colors duration-300"
         >
-          {/* Wallpaper-synced Dark Editorial Header */}
+          {/* Wallpaper-synced Header */}
           <div
             style={{ background: heroTheme.heroGradient }}
-            className="shrink-0 px-5 pt-4 pb-5 text-white"
+            className="shrink-0 border-b border-white/10 px-5 pt-4 pb-5 text-white"
           >
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -348,16 +352,9 @@ export default function Taskbar() {
             </div>
           </div>
 
-          {/* Warm Paper Dot-Grid App Grid */}
-          <div
-            className="flex-1 overflow-y-auto p-5 pb-24 sm:pb-5"
-            style={{
-              backgroundImage:
-                "radial-gradient(rgba(44, 0, 30, 0.045) 1px, transparent 1px)",
-              backgroundSize: "22px 22px",
-            }}
-          >
-            <div className="grid grid-cols-4 auto-rows-fr gap-3">
+          {/* Material You Dark Tonal App Grid */}
+          <div className="flex-1 overflow-y-auto p-5 pb-24 sm:pb-5">
+            <div className="grid grid-cols-4 auto-rows-[88px] gap-3">
               {apps
                 .filter((app) =>
                   app.label
@@ -376,32 +373,27 @@ export default function Taskbar() {
                         openWindow(app.id);
                         setShowMenu(false);
                       }}
-                      className={clsx(
-                        "group relative flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-2xl border p-2 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#E95420]",
-                        isActive
-                          ? "border-[#E95420]/50 bg-white shadow-md"
-                          : "border-[#e4ddd8] bg-white/75 hover:bg-white hover:border-[#cfc5bf]",
-                      )}
+                      className="group relative flex h-full w-full flex-col items-center justify-center gap-2 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-90 focus-visible:outline-2 focus-visible:outline-[#E95420]"
                     >
                       <div
                         className={clsx(
-                          "w-10 h-10 rounded-xl flex items-center justify-center transition-colors",
+                          "relative w-13 h-13 rounded-full flex items-center justify-center border transition-all shadow-md [&>svg]:w-5 [&>svg]:h-5",
                           isActive
-                            ? "bg-[#E95420] text-white"
-                            : "bg-[#f2ece7] text-[#2c001e] group-hover:bg-[#E95420] group-hover:text-white",
+                            ? "bg-[#E95420] border-[#E95420] text-white shadow-lg"
+                            : "bg-white/12 border-white/15 text-[#ffb59a] group-hover:bg-[#E95420] group-hover:border-[#E95420] group-hover:text-white",
                         )}
                       >
                         {app.icon}
+                        {isOpen && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#28071e] bg-[#E95420]"
+                          />
+                        )}
                       </div>
-                      <span className="max-w-full truncate text-[11px] font-semibold text-[#2c001e] text-center leading-tight">
+                      <span className="max-w-full truncate text-[11px] font-medium text-white/90 group-hover:text-white text-center leading-none">
                         {app.label}
                       </span>
-                      {isOpen && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#E95420]"
-                        />
-                      )}
                     </button>
                   );
                 })}
@@ -413,16 +405,16 @@ export default function Taskbar() {
                   .toLowerCase()
                   .includes(appSearch.trim().toLowerCase()),
             ) && (
-              <p className="py-8 text-center text-sm text-[#61525d]">
+              <p className="py-8 text-center text-sm text-white/60">
                 No apps found.
               </p>
             )}
           </div>
 
-          {/* Clean Footer (without Ubuntu Portfolio wording) */}
-          <div className="shrink-0 border-t border-[#e4ddd8] bg-[#f2eeea] flex items-center justify-between px-5 py-3">
+          {/* Clean Footer */}
+          <div className="shrink-0 border-t border-white/10 bg-black/20 flex items-center justify-between px-5 py-3">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-[#2c001e]/15 bg-[#300a24] shrink-0">
+              <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-white/25 bg-[#300a24] shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/me.jpeg"
@@ -431,17 +423,17 @@ export default function Taskbar() {
                 />
               </div>
               <div>
-                <p className="text-xs font-bold text-[#2c001e] leading-tight">
+                <p className="text-xs font-bold text-white leading-tight">
                   Damindu De Silva
                 </p>
-                <p className="text-[11px] text-[#61525d]">damindu.work</p>
+                <p className="text-[11px] text-white/60">damindu.work</p>
               </div>
             </div>
             <button
               type="button"
               aria-label="Log out and show OS login"
               onClick={logout}
-              className="w-8 h-8 rounded-full hover:bg-[#e4ddd8] flex items-center justify-center cursor-pointer text-[#61525d] hover:text-[#E95420] transition-colors"
+              className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer text-white/70 hover:text-[#E95420] transition-colors"
               title="Lock / Log Out"
             >
               <svg

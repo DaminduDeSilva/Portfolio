@@ -184,45 +184,44 @@ export default function DesktopIcons() {
             </div>
           </div>
 
-          {/* Pixel "At a Glance" + Material You Profile Hero Widget */}
-          <div
-            style={{
-              backgroundColor: m3.widgetBg,
-              borderColor: m3.widgetBorder,
-            }}
-            className="w-full rounded-[28px] border p-5 text-left backdrop-blur-2xl shadow-xl"
-          >
-            <div className="flex items-center justify-between gap-4">
+          {/* Unified 4-column Android Launcher Grid (4x2 Widget + 4x1 Space + 4x1 Search + 1x1 Icons) */}
+          <div className="grid w-full grid-cols-4 auto-rows-[74px] gap-3">
+            {/* 4x2 About Me Hero Widget */}
+            <div
+              style={{
+                backgroundColor: m3.widgetBg,
+                borderColor: m3.widgetBorder,
+              }}
+              className="col-span-4 row-span-2 flex items-center justify-between gap-4 rounded-[26px] border px-5 py-4 text-left backdrop-blur-2xl shadow-xl"
+            >
               <button
                 type="button"
                 onClick={() => openWindow("about")}
                 className="min-w-0 flex-1 text-left active:opacity-80 transition-opacity"
               >
-                <p className="text-xs font-medium text-white/70">
+                <p className="text-[11px] font-medium text-white/70">
                   {dateStr}
                 </p>
-                <h2 className="mt-1 text-2xl font-bold tracking-tight text-white truncate">
+                <h2 className="mt-0.5 text-xl font-bold tracking-tight text-white truncate">
                   Damindu De Silva
                 </h2>
                 <p className="mt-0.5 text-xs text-white/80 truncate">
                   Cybersecurity · DevOps · UoM CSE
                 </p>
-                <div className="mt-3 flex items-center gap-2">
-                  <span
-                    style={{ backgroundColor: m3.accentPill }}
-                    className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold text-white"
-                  >
-                    <span>About Me</span>
-                    <FiArrowUpRight size={12} />
-                  </span>
-                </div>
+                <span
+                  style={{ backgroundColor: m3.accentPill }}
+                  className="mt-2.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold text-white"
+                >
+                  <span>About Me</span>
+                  <FiArrowUpRight size={12} />
+                </span>
               </button>
-              <div className="flex flex-col items-center gap-2 shrink-0">
+              <div className="flex flex-col items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => openWindow("about")}
                   aria-label="Open About Me"
-                  className="h-20 w-20 overflow-hidden rounded-full ring-2 ring-white/20 shadow-lg active:scale-95 transition-transform"
+                  className="h-16 w-16 overflow-hidden rounded-full ring-2 ring-white/20 shadow-lg active:scale-95 transition-transform"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -242,66 +241,70 @@ export default function DesktopIcons() {
                 </button>
               </div>
             </div>
-          </div>
 
-          {/* Free breathing space before search & 4x2 grid */}
-          <div className="h-6" aria-hidden="true" />
+            {/* 4x1 Empty Space */}
+            <div className="col-span-4 row-span-1" aria-hidden="true" />
 
-          {/* Real Pixel Search Bar (flush left & right with 4x2 grid) */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (filteredMobileIcons.length > 0) {
-                openIcon(filteredMobileIcons[0].id);
-              } else if (filteredMobileExtras.length > 0) {
-                openWindow(filteredMobileExtras[0].id);
-              }
-            }}
-            style={{
-              backgroundColor: m3.pillBg,
-              borderColor: m3.widgetBorder,
-            }}
-            className="mb-4 flex w-full items-center gap-2.5 rounded-full border px-4 py-3 text-xs text-white backdrop-blur-xl focus-within:border-[#E95420] transition-colors"
-          >
-            <BsSearch size={13} className="shrink-0 text-[#E95420]" />
-            <input
-              type="search"
-              value={mobileSearch}
-              onChange={(e) => setMobileSearch(e.target.value)}
-              placeholder="Search apps (Resume, Projects, Contact...)"
-              aria-label="Search apps"
-              className="w-full min-w-0 bg-transparent text-xs text-white placeholder:text-white/55 outline-none"
-            />
-            {mobileSearch && (
-              <button
-                type="button"
-                aria-label="Clear search"
-                onClick={() => setMobileSearch("")}
-                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-white/80 hover:bg-white/25"
+            {/* 4x1 Search Bar (occupies 1 exact grid row, pill centered vertically) */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (filteredMobileIcons.length > 0) {
+                  openIcon(filteredMobileIcons[0].id);
+                } else if (filteredMobileExtras.length > 0) {
+                  openWindow(filteredMobileExtras[0].id);
+                }
+              }}
+              className="col-span-4 row-span-1 flex items-center"
+            >
+              <div
+                style={{
+                  backgroundColor: m3.pillBg,
+                  borderColor: m3.widgetBorder,
+                }}
+                className="flex h-12 w-full items-center gap-2.5 rounded-full border px-4 text-xs text-white backdrop-blur-xl focus-within:border-[#E95420] transition-colors"
               >
-                <FiX size={12} />
-              </button>
-            )}
-          </form>
+                <BsSearch size={13} className="shrink-0 text-[#E95420]" />
+                <input
+                  type="search"
+                  value={mobileSearch}
+                  onChange={(e) => setMobileSearch(e.target.value)}
+                  placeholder="Search apps (Resume, Projects, Contact...)"
+                  aria-label="Search apps"
+                  className="w-full min-w-0 bg-transparent text-xs text-white placeholder:text-white/55 outline-none"
+                />
+                {mobileSearch && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => setMobileSearch("")}
+                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-white/80 hover:bg-white/25"
+                  >
+                    <FiX size={12} />
+                  </button>
+                )}
+              </div>
+            </form>
 
-          {/* 4x2 Equal-Height, Flush-Aligned App Grid */}
-          <div className="grid w-full grid-cols-4 auto-rows-fr gap-3">
+            {/* 1x1 Equal-Height Android Circular App Icons */}
             {filteredMobileIcons.map((icon) => (
               <button
                 key={icon.id}
                 type="button"
                 aria-label={`Open ${icon.mobileLabel}`}
                 onClick={() => openIcon(icon.id)}
-                style={{
-                  backgroundColor: m3.tileBg,
-                  borderColor: m3.widgetBorder,
-                }}
-                className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 rounded-[20px] border p-2 shadow-md backdrop-blur-xl active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                className="col-span-1 row-span-1 flex h-full w-full flex-col items-center justify-center gap-1.5 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
               >
-                <div className="flex h-7 w-7 items-center justify-center">
+                <div
+                  style={{
+                    backgroundColor: m3.tileBg,
+                    borderColor: m3.widgetBorder,
+                  }}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border shadow-md backdrop-blur-xl"
+                >
                   {icon.mobileIcon}
                 </div>
-                <span className="max-w-full truncate text-[10px] font-medium text-white/95">
+                <span className="max-w-full truncate text-[11px] font-medium text-white/95 drop-shadow leading-none">
                   {icon.mobileLabel}
                 </span>
               </button>
@@ -315,16 +318,18 @@ export default function DesktopIcons() {
                   type="button"
                   aria-label={`Open ${extra.label}`}
                   onClick={() => openWindow(extra.id)}
-                  style={{
-                    backgroundColor: m3.tileBg,
-                    borderColor: m3.widgetBorder,
-                  }}
-                  className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 rounded-[20px] border p-2 shadow-md backdrop-blur-xl active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
+                  className="col-span-1 row-span-1 flex h-full w-full flex-col items-center justify-center gap-1.5 active:scale-90 transition-transform focus-visible:outline-2 focus-visible:outline-[#E95420]"
                 >
-                  <div className="flex h-7 w-7 items-center justify-center">
+                  <div
+                    style={{
+                      backgroundColor: m3.tileBg,
+                      borderColor: m3.widgetBorder,
+                    }}
+                    className="flex h-12 w-12 items-center justify-center rounded-full border shadow-md backdrop-blur-xl"
+                  >
                     {extra.icon}
                   </div>
-                  <span className="max-w-full truncate text-[10px] font-medium text-white/95">
+                  <span className="max-w-full truncate text-[11px] font-medium text-white/95 drop-shadow leading-none">
                     {extra.label}
                   </span>
                 </button>

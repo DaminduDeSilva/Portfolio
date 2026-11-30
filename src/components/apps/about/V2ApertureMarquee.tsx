@@ -259,21 +259,21 @@ export default function V2ApertureMarquee() {
               Engineering resilient Linux infrastructure, DevOps pipelines, and
               intent-aware eBPF security enforcement.
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 @2xl:mt-8 @2xl:justify-start">
+            <div className="mt-6 flex flex-nowrap items-center justify-center gap-2 sm:gap-3 @2xl:mt-8 @2xl:justify-start">
               <button
                 type="button"
                 onClick={() => scrollToSection("about")}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E95420] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#cb4213] focus-visible:outline-2 focus-visible:outline-white"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E95420] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#cb4213] focus-visible:outline-2 focus-visible:outline-white sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 <span>Explore</span>
-                <FiArrowDown size={15} />
+                <FiArrowDown size={14} />
               </button>
               <button
                 type="button"
                 onClick={() => openWindow("resume")}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-white"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-white sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
               >
-                <FiFileText size={15} />
+                <FiFileText size={14} />
                 <span>Resume</span>
               </button>
               <a
@@ -281,18 +281,18 @@ export default function V2ApertureMarquee() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-white"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-white sm:h-10 sm:w-10"
               >
-                <FiGithub size={17} />
+                <FiGithub size={16} />
               </a>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-white"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-white sm:h-10 sm:w-10"
               >
-                <FiLinkedin size={17} />
+                <FiLinkedin size={16} />
               </a>
             </div>
           </div>

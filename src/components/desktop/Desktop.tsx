@@ -29,7 +29,7 @@ export default function Desktop() {
   }
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden relative select-none">
+    <div className="h-[100dvh] w-screen flex flex-col overflow-hidden relative select-none">
       {/* Background Image */}
       <div className="absolute inset-0 z-0 bg-[#2c001e]">
         <UbuntuCyberWallpaper />
@@ -45,9 +45,9 @@ export default function Desktop() {
       </div>
 
       {/* Main Area */}
-      <div className="flex-1 flex relative z-10 w-full" id="main-desktop-area">
+      <div className="flex-1 min-h-0 flex relative z-10 w-full overflow-hidden" id="main-desktop-area">
         {/* Desktop / Window Area */}
-        <div className="flex-1 relative">
+        <div className="flex-1 min-h-0 relative overflow-hidden">
           <DesktopIcons />
           <ContextMenu />
 

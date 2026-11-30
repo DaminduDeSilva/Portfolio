@@ -162,11 +162,9 @@ export default function TerminalApp() {
           Background: `#300a24`
           Text: `#eeeeee`
       */}
-      <div className="w-full h-full bg-[#300a24] text-[#eeeeee] font-mono text-sm flex flex-col">
-        {/* No fake tab bar needed because we redesigned the window border, but let's keep a subtle transparent dark bar to look like gnome-terminal tabs if wanted, or just nothing. Let's make it look like a clean single terminal window without tabs to match simple ubuntu */}
-
+      <div className="w-full h-full min-h-0 bg-[#300a24] text-[#eeeeee] font-mono text-sm flex flex-col overflow-hidden">
         <div
-          className="flex-1 p-4 overflow-auto cursor-text"
+          className="flex-1 min-h-0 p-4 overflow-auto cursor-text"
           onClick={() => inputRef.current?.focus()}
         >
           {output.map((line) => (
@@ -186,7 +184,6 @@ export default function TerminalApp() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleCommand}
               className="flex-1 bg-transparent outline-none border-none text-[#eeeeee] selection:bg-white/30 selection:text-white"
-              autoFocus
               spellCheck={false}
               autoComplete="off"
             />

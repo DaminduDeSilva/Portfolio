@@ -288,7 +288,7 @@ export default function Window({
           backgroundColor: chrome.titleBarBg,
           borderColor: chrome.edgeBorder,
         }}
-        className="sm:hidden relative h-12 w-full flex items-center gap-2 px-3 select-none text-white shrink-0 border-b transition-colors duration-300"
+        className="sm:hidden sticky top-0 z-30 h-12 w-full flex items-center gap-2 px-3 select-none text-white shrink-0 border-b transition-colors duration-300"
       >
         <button
           type="button"
@@ -379,7 +379,7 @@ export default function Window({
 
       {/* Content Area */}
       <div
-        className="flex-1 overflow-auto relative bg-[#2c001e]/70"
+        className="flex-1 min-h-0 overflow-auto relative bg-[#2c001e]/70"
         onPointerDown={() => {
           focusWindow(id);
         }}

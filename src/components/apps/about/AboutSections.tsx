@@ -108,10 +108,9 @@ export default function AboutSections({
               engineering, infrastructure automation, and security tooling.
             </p>
             <p>
-              I enjoy working close to the Linux kernel and production
-              environments—whether that means hardening web services, tracing
-              telemetry pipelines, or compiling intent-aware eBPF policies to
-              constrain AI agent tool execution.
+              I enjoy working with Linux systems and production environments,
+              from securing web services and monitoring application health to
+              designing access rules for AI agent tool execution.
             </p>
           </div>
         </motion.div>
@@ -158,32 +157,31 @@ export default function AboutSections({
               <li className="flex gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70" />
                 <span>
-                  Deployed web applications on Linux and Windows servers and
-                  automated releases with GitHub Actions.
+                  Built and deployed a MySLT monitoring dashboard that brings
+                  server health metrics and application logs together in one view.
                 </span>
               </li>
               <li className="flex gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70" />
                 <span>
-                  Expanded the MySLT dashboard with SNMP server metrics and
-                  Fluent Bit logs; corrected inaccurate CPU readings and missing
-                  logs.
+                  Collected MySLT server metrics through SNMP and forwarded
+                  application logs with Fluent Bit to the monitoring server for
+                  processing and display.
                 </span>
               </li>
               <li className="flex gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70" />
                 <span>
-                  Reworked MongoDB aggregation to count unique customers
-                  correctly, reducing average dashboard response time from about
-                  7 seconds to 1 second.
+                  Deployed SLT Career Portal and ProHub on IIS, resolved
+                  authentication and routing issues, and automated releases
+                  with GitHub Actions.
                 </span>
               </li>
               <li className="flex gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70" />
                 <span>
-                  Set up Nagios alerts with n8n workflows and hardened
-                  applications with security headers, restricted CORS, and rate
-                  limits.
+                  Configured Nagios Core to monitor system health and
+                  integrated n8n workflows for automated alerts.
                 </span>
               </li>
             </ul>
@@ -218,7 +216,7 @@ export default function AboutSections({
                 <h3 className="text-lg font-bold text-[var(--ink)]">
                   G.C.E. Advanced Level Examination
                 </h3>
-                <span className="text-sm text-[#61525d]">2021 [2022]</span>
+                <span className="text-sm text-[#61525d]">2021</span>
               </div>
               <p className="mt-1 text-sm font-medium text-[#4b4248]">
                 Maliyadeva College, Kurunegala
@@ -226,6 +224,9 @@ export default function AboutSections({
               <p className="mt-2 text-sm text-[#61525d]">
                 Physical Science Stream — 3 As (Distinction) · Z-score 2.3958 ·
                 Island Rank 262
+              </p>
+              <p className="mt-1 text-sm text-[#61525d]">
+                G.C.E. O/L 2018 — 9 As
               </p>
             </div>
           </div>

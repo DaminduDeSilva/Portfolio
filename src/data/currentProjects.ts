@@ -1,10 +1,10 @@
 export const currentProjects = [
   {
-    title: "eBPF Agent Security Framework",
-    dates: "Nov 2026 – Present",
+    title: "eBPF-Based Agentic AI Security Framework",
+    dates: "May 2026 – Present",
     category: "Cybersecurity",
     stack: "Python · eBPF · Linux · C",
-    description: "Researching intent-aware authorization that connects MCP tool requests to operating-system actions. Designing a just-in-time policy compiler and eBPF enforcer for per-invocation file and network access.",
+    description: "Developing an intent-based security framework that checks AI agent actions against user authorization. Designing a policy pipeline to derive and verify per-tool-call access rules from the user's instruction before eBPF enforcement.",
     path: "/Projects/Cyber_Security",
   },
   {
@@ -12,9 +12,9 @@ export const currentProjects = [
     dates: "Aug – Oct 2026",
     category: "Cybersecurity",
     stack: "Rust · WebAssembly · React · BBS+ · Bulletproofs",
-    description: "Built a selective-disclosure identity prototype and an animated QR proof exchange with Base45 encoding, image decoding, and CRC validation.",
+    description: "Built a Rust/WebAssembly identity verification system for selective disclosure using BBS+ signatures and Bulletproofs, with animated QR proof exchange, Base45 encoding, and CRC validation.",
     path: "/Projects/Cyber_Security",
-    url: "https://github.com/DaminduDeSilva/zk-proof",
+    url: "https://github.com/ashanuk/zk",
   },
   {
     title: "Blockchain-Based Healthcare Management System",
@@ -32,14 +32,14 @@ export const currentProjects = [
     stack: "Node.js · Express · React · Supabase · PostgreSQL",
     description: "Built backend APIs for salon administration, stylist schedules, services, and bookings; integrated Supabase OAuth and PostgreSQL.",
     path: "/Projects/Full_Stack",
-    url: "https://github.com/Vivora-Solutions",
+    url: "https://github.com/Vivora-Solutions/backend",
   },
   {
     title: "Medical Supplies Division Security Review",
-    dates: "Oct – Nov 2026",
+    dates: "Aug 2026 – Present",
     category: "Cybersecurity",
-    stack: "Network architecture · Risk assessment · Firewall design",
-    description: "Reviewed network and data-centre designs for Sri Lanka's Medical Supplies Division; proposed segmentation, firewall rules, and a phased implementation plan in a team report.",
+    stack: "Network architecture · Risk assessment · Firewall policy design",
+    description: "Reviewed network and data centre designs for the Ministry of Health's Medical Supplies Division, identified security and resilience risks, and proposed a phased plan covering network segmentation and firewall policies.",
     path: "/Projects/Cyber_Security",
   },
 ] as const;

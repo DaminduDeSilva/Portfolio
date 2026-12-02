@@ -3,7 +3,7 @@ export const profile = {
   role: "Final-year Computer Science & Engineering student",
   focus: "Cybersecurity, DevOps & backend development",
   location: "Kuliyapitiya, Sri Lanka",
-  email: "desilva.wdt@gmail.com",
+  email: "damindu.22@cse.mrt.ac.lk",
   github: "https://github.com/DaminduDeSilva",
   linkedin: "https://www.linkedin.com/in/damindu-de-silva-3110142b1/",
   website: "https://damindu.work",

@@ -65,7 +65,7 @@ const CATEGORIES: {
     label: "Frontend",
     title: "Frontend Engineering",
     description:
-      "Crafting responsive interfaces for security dashboards, identity prototypes, and web platforms.",
+      "Crafting responsive interfaces for security dashboards, identity verification, and web platforms.",
     items: [
       { name: "React.js", icon: "react", note: "Component architectures" },
       { name: "Next.js", icon: "nextjs", note: "App Router & SSR" },

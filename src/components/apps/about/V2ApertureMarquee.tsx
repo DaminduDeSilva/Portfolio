@@ -256,8 +256,8 @@ export default function V2ApertureMarquee() {
               {profile.name}
             </h1>
             <p className="mx-auto mt-4 max-w-[58ch] text-sm leading-relaxed text-white/80 sm:text-base @2xl:mx-0 @2xl:mt-5 @2xl:text-lg">
-              Engineering resilient Linux infrastructure, DevOps pipelines, and
-              intent-aware eBPF security enforcement.
+              Building secure infrastructure and DevOps pipelines while
+              researching intent-aware controls for AI agent actions.
             </p>
             <div className="mt-6 flex flex-nowrap items-center justify-center gap-2 sm:gap-3 @2xl:mt-8 @2xl:justify-start">
               <button

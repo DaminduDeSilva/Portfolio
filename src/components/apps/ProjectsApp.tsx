@@ -113,7 +113,7 @@ const PROJECT_GROUPS: {
     label: "Cybersecurity",
     title: "Cybersecurity & Research",
     description:
-      "Kernel-level eBPF enforcement, zero-knowledge identity verification, offensive recon, and risk assessments.",
+      "Intent-aware AI agent security, zero-knowledge identity verification, offensive recon, and risk assessments.",
     items: ALL_PROJECTS.filter((p) => p.path === "/Projects/Cyber_Security"),
   },
   {

@@ -52,14 +52,23 @@ export default function MarkdownViewerApp() {
             [&>p]:mb-4 [&>p]:leading-relaxed
             [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-5 [&>ul>li]:mb-2 [&>ul>li]:marker:text-[var(--accent)]
             [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-5 [&>ol>li]:mb-2 [&>ol>li]:marker:text-[var(--accent)]
-            [&>a]:font-semibold [&>a]:text-[var(--accent-text)] [&>a]:underline [&>a]:underline-offset-2 [&>a:hover]:text-[var(--accent)]
-            [&>pre]:bg-[#300a24] [&>pre]:text-white/90 [&>pre]:p-4 [&>pre]:rounded-xl [&>pre]:overflow-x-auto [&>pre]:mb-6 [&>pre]:text-sm
-            [&>code]:bg-[#ebe4df] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-[var(--accent-text)] [&>code]:text-sm
+            [&_a]:font-semibold [&_a]:text-[var(--accent-text)] [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-[var(--accent)]
+            [&_pre]:bg-[#300a24] [&_pre]:text-white/90 [&_pre]:p-4 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_pre]:mb-6 [&_pre]:text-sm
+            [&_code]:bg-[#ebe4df] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[var(--accent-text)] [&_code]:text-sm
             [&>blockquote]:border-l-2 [&>blockquote]:border-[var(--accent)] [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-[#61525d] [&>blockquote]:my-5
           "
           >
             {content ? (
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  a: ({ children, ...props }) => (
+                    <a {...props} target="_blank" rel="noopener noreferrer">
+                      {children} ↗
+                    </a>
+                  ),
+                }}
+              >
                 {content}
               </ReactMarkdown>
             ) : (

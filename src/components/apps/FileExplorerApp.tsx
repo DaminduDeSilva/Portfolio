@@ -718,12 +718,21 @@ export default function FileExplorerApp() {
                     [&>p]:mb-3 [&>p]:leading-relaxed
                     [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-3 [&>ul>li]:mb-1
                     [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-3 [&>ol>li]:mb-1
-                    [&>a]:text-[var(--accent-text)] [&>a]:underline [&>a:hover]:text-[var(--accent)]
-                    [&>pre]:bg-[#300a24] [&>pre]:p-3 [&>pre]:rounded-lg [&>pre]:overflow-x-auto [&>pre]:mb-3 [&>pre]:text-white/90
-                    [&>code]:bg-[#ebe4df] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-[var(--accent-text)]
+                    [&_a]:font-semibold [&_a]:text-[var(--accent-text)] [&_a]:underline [&_a:hover]:text-[var(--accent)]
+                    [&_pre]:bg-[#300a24] [&_pre]:p-3 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre]:mb-3 [&_pre]:text-white/90
+                    [&_code]:bg-[#ebe4df] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[var(--accent-text)]
                   "
                   >
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        a: ({ children, ...props }) => (
+                          <a {...props} target="_blank" rel="noopener noreferrer">
+                            {children} ↗
+                          </a>
+                        ),
+                      }}
+                    >
                       {selectedFile.content || "Empty file."}
                     </ReactMarkdown>
                   </div>

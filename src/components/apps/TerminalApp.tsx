@@ -24,12 +24,8 @@ export default function TerminalApp() {
   const heroTheme = WALLPAPER_HERO[wallpaperKey] ?? WALLPAPER_HERO.ubuntuDefault;
   const [input, setInput] = useState("");
   const [output, setOutput] = useState<OutputLine[]>([
-    { id: 1, text: "Ubuntu 24.04 LTS (GNU/Linux 6.8.0-31-generic x86_64)" },
-    { id: 2, text: " * Documentation:  https://help.ubuntu.com" },
-    { id: 3, text: " * Management:     https://landscape.canonical.com" },
-    { id: 4, text: " * Support:        https://ubuntu.com/pro" },
-    { id: 5, text: "" },
-    { id: 6, text: "Type 'help' to see available commands." },
+    { id: 1, text: "Portfolio Shell — damindu.work" },
+    { id: 2, text: "Type 'help' to see available commands." },
   ]);
   const terminalScrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);

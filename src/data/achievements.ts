@@ -1,5 +1,5 @@
 export const achievements = [
-  { title: "CTF Finalist - Torch Labs (2026)", organizer: "Torch Labs", year: "2026", certificate: "/certificates/torch-labs-ctf-finals-2026.jpg", filename: "Torch_Labs_CTF_Finals_2026.jpg", certificateLabel: "Finalist participation certificate" },
+  { title: "{PROXY} Maze '26 Finalist", organizer: "Torch Labs", year: "2026", certificate: "/certificates/proxy-maze-2026-finals.jpg", filename: "PROXY_Maze_2026_Finals.jpg", certificateLabel: "Finalist participation certificate" },
   { title: "Cybershield 4.0 Finalist", organizer: "IEEE Computer Society of SLIIT with Hashx", year: "2025", certificate: "/certificates/cybershield.png", filename: "Cybershield_4.0_Participation.png", certificateLabel: "Participation certificate" },
   { title: "CryptX Finalist", organizer: "Faculty of Technology, University of Sri Jayewardenepura", year: "2025", certificate: "/certificates/cryptx.png", filename: "CryptX_Participation.png", certificateLabel: "Participation certificate" },
   { title: "DEV{thon} 3.0 Second Runner-Up", organizer: "Rotaract Club of University of Moratuwa", year: "2026", certificate: "/certificates/devthon.jpg", filename: "Devthon_3.0_Runner_Up.jpg" },

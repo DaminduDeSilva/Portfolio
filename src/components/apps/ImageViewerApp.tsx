@@ -20,17 +20,18 @@ export default function ImageViewerApp() {
   const link = params?.link;
   const name = params?.name || "Image Viewer";
 
-  const [rotation, setRotation] = useState(0);
+  const defaultRotation = link === "/certificates/proxy-maze-zerotrace.jpg" ? 270 : 0;
+  const [rotation, setRotation] = useState(defaultRotation);
   const [scale, setScale] = useState(1);
 
   // Reset state when new image opens
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setRotation(0);
+      setRotation(defaultRotation);
       setScale(1);
     });
     return () => cancelAnimationFrame(frame);
-  }, [link]);
+  }, [link, defaultRotation]);
 
   if (!windows.imageviewer?.isOpen) return null;
 

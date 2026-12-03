@@ -8,6 +8,7 @@ export type AppId =
   | "about"
   | "projects"
   | "showcase"
+  | "achievements"
   | "skills"
   | "contact"
   | "settings"
@@ -71,6 +72,13 @@ const defaultWindows: Record<AppId, WindowData> = {
   showcase: {
     id: "showcase",
     title: "Projects.html — Selected Work",
+    isOpen: false,
+    isMinimized: false,
+    zIndex: 10,
+  },
+  achievements: {
+    id: "achievements",
+    title: "Achievements.html — Awards & Certifications",
     isOpen: false,
     isMinimized: false,
     zIndex: 10,

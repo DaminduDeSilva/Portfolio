@@ -4,6 +4,6 @@ export const achievements = [
   { title: "CryptX Finalist", organizer: "Faculty of Technology, University of Sri Jayewardenepura", year: "2025", certificate: "/certificates/cryptx.png", filename: "CryptX_Participation.png", certificateLabel: "Participation certificate" },
   { title: "DEV{thon} 3.0 Second Runner-Up", organizer: "Rotaract Club of University of Moratuwa", year: "2026", certificate: "/certificates/devthon.jpg", filename: "Devthon_3.0_Runner_Up.jpg" },
   { title: "GENZIPHER Hackathon 1st Runner Up", organizer: "CSSL GENZ Chapter of UCSC", year: "2026", certificate: "/certificates/genzipher.jpg", filename: "Gencipher_Runner_Up.jpg" },
-  { title: "Capture The Flag (CTF) Competition 1st Runner Up", organizer: "CICRA Holdings / Daily FT", year: "2025", certificate: "/certificates/cicra.jpg", filename: "CircraCTF_Runner_Up.jpg" },
+  { title: "Capture The Flag (CTF) Competition 1st Runner Up", organizer: "CICRA Holdings / Daily FT", year: "2025", certificate: "/certificates/cicra.jpg", filename: "cicractf_Runner_Up.jpg" },
   { title: "Cypher 3.0 Finalist - Inside a Hacker's Mind", organizer: "IEEE Student Branch of KDU", year: "2025", certificate: "/certificates/cypher.jpg", filename: "Cypher_3.0.jpg" },
 ] as const;

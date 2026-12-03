@@ -30,7 +30,7 @@ text = text.replace(
 )
 
 text = text.replace(
-    'name: "CircraCTF_Runner_Up.jpg", path: "/Desktop/Achievements", content: "### CircraCTF 1st Runner Up\\n\\nOrganized by Cicra Campus\\nYear: 2025", link: "/certificates/cicra.jpg"',
+    'name: "cicractf_Runner_Up.jpg", path: "/Desktop/Achievements", content: "### cicractf 1st Runner Up\\n\\nOrganized by Cicra Campus\\nYear: 2025", link: "/certificates/cicra.jpg"',
     'name: "CicraCTF_Runner_Up.jpg", path: "/Desktop/Achievements", content: "### Capture The Flag (CTF) Competition 1st Runner Up\\n\\nOrganized by CICRA Holdings / Daily FT\\nYear: 2025", link: "/certificates/cicra.jpg"'
 )
 

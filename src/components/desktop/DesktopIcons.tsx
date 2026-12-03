@@ -14,9 +14,10 @@ import {
   FiBattery,
   FiArrowUpRight,
   FiX,
+  FiAward,
 } from "react-icons/fi";
 import { FaTerminal } from "react-icons/fa";
-import { FcApproval, FcFolder } from "react-icons/fc";
+import { FcFolder } from "react-icons/fc";
 
 const MATERIAL_YOU: Record<
   WallpaperKey,
@@ -110,10 +111,10 @@ export default function DesktopIcons() {
     },
     {
       id: "achievements",
-      label: "Achievements",
+      label: "Achievements.html",
       mobileLabel: "Awards",
-      icon: <FcApproval size={38} className="drop-shadow-sm" />,
-      mobileIcon: <FcApproval size={26} />,
+      icon: <FiAward size={34} className="text-[var(--accent)]" />,
+      mobileIcon: <FiAward size={24} className="text-[var(--accent-soft-text)]" />,
     },
     {
       id: "contact",
@@ -152,8 +153,7 @@ export default function DesktopIcons() {
     if (id === "about_me") openWindow("about");
     if (id === "resume") openWindow("resume");
     if (id === "projects") openWindow("showcase");
-    if (id === "achievements")
-      openWindow("projects", { initialPath: "/Desktop/Achievements" });
+    if (id === "achievements") openWindow("achievements");
     if (id === "skills") openWindow("skills");
     if (id === "contact") openWindow("contact");
     if (id === "files") openWindow("projects", { initialPath: "/" });
@@ -345,14 +345,15 @@ export default function DesktopIcons() {
           <button
             key={icon.id}
             type="button"
+            title={icon.label}
             aria-label={`Open ${icon.label}`}
-            className="relative flex-none flex flex-col items-center justify-center w-28 h-26 rounded-lg hover:bg-white/10 cursor-pointer transition-colors group select-none focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+            className="relative flex-none flex flex-col items-center justify-center w-28 h-26 px-1 rounded-lg hover:bg-white/10 cursor-pointer transition-colors group select-none focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             onClick={() => openIcon(icon.id)}
           >
             <div className="text-white drop-shadow-md group-hover:scale-105 transition-transform">
               {icon.icon}
             </div>
-            <span className="mt-1 text-xs text-white drop-shadow-md text-center max-w-[108px] leading-tight font-medium px-1 rounded bg-black/20 break-words">
+            <span className="mt-1 text-xs text-white drop-shadow-md text-center max-w-full truncate leading-tight font-medium px-1.5 py-0.5 rounded bg-black/20">
               {icon.label}
             </span>
           </button>

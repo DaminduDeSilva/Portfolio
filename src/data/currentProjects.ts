@@ -21,7 +21,7 @@ export const currentProjects = [
     dates: "Apr – May 2025",
     category: "Full-stack",
     stack: "Spring Boot · Angular · Kafka · Hyperledger Fabric · Docker",
-    description: "Developed the Hyperledger Fabric subsystem for tamper-evident patient records in a healthcare microservices platform with appointment booking and video consultations.",
+    description: "Developed the Hyperledger Fabric subsystem to store patient record metadata and IPFS hashes as tamper-evident references to off-chain records. Connected the team's IPFS service to Fabric through Kafka messages and APIs, enabling records to be retrieved using their on-chain hashes.",
     path: "/Projects/Full_Stack",
     url: "https://github.com/DaminduDeSilva/Healthcare-Appointment-and-Management-System",
   },
@@ -36,7 +36,7 @@ export const currentProjects = [
   },
   {
     title: "Medical Supplies Division Security Review",
-    dates: "Aug 2026 – Present",
+    dates: "Oct – Dec 2026",
     category: "Cybersecurity",
     stack: "Network architecture · Risk assessment · Firewall policy design",
     description: "Reviewed network and data centre designs for the Ministry of Health's Medical Supplies Division, identified security and resilience risks, and proposed a phased plan covering network segmentation and firewall policies.",

@@ -20,7 +20,11 @@ export default function ImageViewerApp() {
   const link = params?.link;
   const name = params?.name || "Image Viewer";
 
-  const defaultRotation = link === "/certificates/proxy-maze-2026-finals.jpg" ? 270 : 0;
+  const defaultRotation =
+    link === "/certificates/proxy-maze-2026-finals.jpg" ||
+    link === "/certificates/bashaway-2026-winning-team.jpeg"
+      ? 270
+      : 0;
   const [rotation, setRotation] = useState(defaultRotation);
   const [scale, setScale] = useState(1);
 
